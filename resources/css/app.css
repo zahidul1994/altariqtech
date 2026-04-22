@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import '@fortawesome/fontawesome-free/css/all.css';
+@import './ckeditor.css';
+@custom-variant dark (&:where(.dark, .dark *));
+@layer utilities {
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 1) transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(100, 116, 139, 1);
+        border-radius: 4px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+    }
+
+
+
+}
+
+

@@ -1,0 +1,7 @@
+services:
+  sohibd_npm:
+    build: ./.docker/node
+    container_name: sohibd_npm
+    volumes:
+      - ./:/var/www/html/sohibd
+    command: npm install
