@@ -1,5 +1,5 @@
 @extends('backend.layouts.master')
-@section('title', 'Medicine  Edit')
+@section('title', 'Gallery  Duplicate')
 @section('content')
     <div class="container-fluid py-4">
         @include('partial.vue_load')

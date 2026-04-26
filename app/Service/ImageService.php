@@ -32,21 +32,30 @@ class ImageService
 public static function ajaxImageStore(string $photo): ?string
 {
     try {
-       $relativePath = 'public/files/shares/' . date('Y/m');
-       if (!Storage::exists($relativePath)) {
-            Storage::makeDirectory($relativePath);
-          }
+        $disk = Storage::disk('public');
+        $relativePath = 'files/shares/' . date('Y/m');
+
+        if (!$disk->exists($relativePath)) {
+            $disk->makeDirectory($relativePath);
+        }
+
         $imageData = preg_replace('#^data:image/\w+;base64,#i', '', $photo);
         $imageData = base64_decode($imageData);
+
         if (!$imageData) {
             Log::warning('Invalid image data provided for upload');
             return 'not-found.webp';
         }
-          $filename = time() . '_' . Str::random(8) . '.webp';
+
+        $filename = time() . '_' . Str::random(8) . '.webp';
+        $fullPath = "{$relativePath}/{$filename}";
+
         $image = Image::read($imageData);
-        $image->save(storage_path("app/{$relativePath}/{$filename}"));
-        Storage::setVisibility("{$relativePath}/{$filename}", 'public');
-       return url("storage/files/shares/" . date('Y/m') . "/{$filename}");
+        $image->save(storage_path("app/public/{$fullPath}"));
+
+        $disk->setVisibility($fullPath, 'public');
+
+        return $disk->url($fullPath);
     } catch (Exception $e) {
         Log::error('Failed to upload image', ['error' => $e->getMessage()]);
         return null;

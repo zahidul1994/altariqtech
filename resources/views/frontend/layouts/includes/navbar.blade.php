@@ -26,6 +26,11 @@
                     <i class="fas fa-shopping-cart text-sm"></i>
                     <span>{{ __('navbar.services') }}</span>
                 </a>
+                  <a href="{{ url('page/gallery') }}"
+                    class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
+                    <i class="fas fa-image text-sm"></i>
+                    <span>{{ __('navbar.gallery') }}</span>
+                </a>
                   <a href="{{ url('page/contact-us') }}"
                     class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
                     <i class="fas fa-envelope text-sm"></i>
@@ -97,13 +102,13 @@
                     </div>
                 </div>
 
-                @guest
-                    <a id="ctaButton" href="{{ url('login') }}"
-                        class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">{{ __('navbar.login') }}</a>
-                @else
+                @auth
                     <a id="ctaButton" href="{{ url('portal/dashboard') }}"
                         class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">{{ __('navbar.dashboard') }}</a>
-                @endguest
+                @else
+                    <a id="ctaButton" href="{{ url('login') }}"
+                        class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">{{ __('navbar.login') }}</a>
+                @endauth
             </div>
 
             <!-- Search Panel -->
@@ -150,6 +155,13 @@
             <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.services') }}</span>
         </a>
 
+
+
+        <a href="{{ url('/gallery') }}"
+            class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
+            <i class="fas fa-image mb-1 text-xl"></i>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.gallery') }}</span>
+        </a>
 
 
         <a href="{{ url('/login') }}"

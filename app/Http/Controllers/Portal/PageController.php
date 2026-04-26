@@ -81,7 +81,7 @@ class PageController extends Controller
             'keyword' => 'required',
             'language' => 'required',
             'page_link' => 'required|url|max:350',
-            'slug' => 'required|slug|max:191',
+            'slug' => 'required|string|max:191',
         ]);
         $keyword = $request->keyword;
         if (is_array($keyword)) {
@@ -162,7 +162,7 @@ class PageController extends Controller
             'keyword' => 'required',
             'language' => 'required',
             'page_link' => 'required|url|max:350',
-            'slug' => 'required|slug|max:191',
+            'slug' => 'required|string|max:191',
         ]);
         $keyword = $request->keyword;
         if (is_array($keyword)) {

@@ -50,12 +50,12 @@ deploy.sh
 /storage/framework
 /storage/debugbar
 /storage/app
-/bootstrap/cache
-# Ignore environment files
+/bootstrap/cache/*
+ package-lock.json
 .env
 .env.backup
 .env.production
-# Ignore PHPUnit cache and results
+composer.lock
 /.phpunit.cache
 .phpunit.result.cache     
 deploy.sh

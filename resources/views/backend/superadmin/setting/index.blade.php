@@ -357,16 +357,9 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <label class="form-label mt-4" for="github_link">Your GitHub Link</label>
+                            <label class="form-label mt-4" for="x_link">Your X Link</label>
                             <div class="input-group">
-                                {!! Form::text('github_link', @$profileInfo->profile->github_link?:null, ['class' => 'form-control','id' => 'github_link']) !!}
-                            </div>
-                        </div>
-                       
-                        <div class="col-12">
-                            <label class="form-label mt-4" for="upwork_link">Your Upwork Link</label>
-                            <div class="input-group">
-                                {!! Form::text('upwork_link', @$profileInfo->profile->upwork_link?:null, ['class' => 'form-control','id' => 'upwork_link']) !!}
+                                {!! Form::text('x_link', @$profileInfo->profile->x_link?:null, ['class' => 'form-control','id' => 'x_link']) !!}
                             </div>
                         </div>
                        
@@ -692,6 +685,12 @@
                             </div>
                         </div>
                         <div class="col-12 mt-3">
+                            <label class="form-label">WhatsApp Number</label>
+                            <div class="input-group">
+                                {!! Form::tel('whatsapp', null, ['class' => 'form-control']) !!}
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
                             <label class="form-label">Company Address *</label>
                             <div class="input-group">
                                 {!! Form::textarea('address', null, ['class' => 'form-control', 'rows' => 2, 'required']) !!}
@@ -732,7 +731,7 @@
                         <div class="col-4 mt-3">
                             <label class="form-label">Currency Name *</label>
                             <div class="input-group">
-                                {!! Form::select('currency_name', ['BDT'=>'BDT', 'TK'=>'TK', 'USD'=>'USD'], null, ['class' => 'form-control select2', 'required']) !!}
+                                {!! Form::select('currency_name', ['AED'=>'AED',  'USD'=>'USD'], null, ['class' => 'form-control select2', 'required']) !!}
                                 @if ($errors->has('currency_name')) <span class="text-danger alert">{{ $errors->first('currency_name') }}</span> @endif
                             </div>
                         </div>
@@ -740,7 +739,7 @@
                         <div class="col-4 mt-3">
                             <label class="form-label">Currency Icon *</label>
                             <div class="input-group">
-                                {!! Form::select('currency_icon', ['৳'=>'৳', '৲'=>'৲', '$'=>'$'], null, ['class' => 'form-control select2', 'required']) !!}
+                                {!! Form::select('currency_icon', ['د.إ'=>'د.إ', '৲'=>'৲', '$'=>'$'], null, ['class' => 'form-control select2', 'required']) !!}
                             </div>
                         </div>
                         <div class="col-3 mt-3">
@@ -750,15 +749,15 @@
                             </div>
                         </div>
                         <div class="col-12 mt-3">
-                            <label class="form-label">Hot URL *</label>
+                            <label class="form-label">Developer Link *</label>
                             <div class="input-group">
-                                {!! Form::text('hot_url', null, ['class' => 'form-control', 'required']) !!}
+                                {!! Form::text('developer_link', null, ['class' => 'form-control', 'required']) !!}
                             </div>
                         </div>
                         <div class="col-12 mt-3">
-                            <label class="form-label">calendar *</label>
+                            <label class="form-label">Developer Team *</label>
                             <div class="input-group">
-                                {!! Form::text('calendar_url', null, ['class' => 'form-control', 'required']) !!}
+                                {!! Form::text('developer_team', null, ['class' => 'form-control', 'required']) !!}
                             </div>
                         </div>
                     </div>
@@ -958,29 +957,14 @@
                             </div>
                         </div>
                         <div class="col-12 mt-3">
-                            <label class="form-label">Linkdin Link</label>
+                            <label class="form-label">LinkedIn Link</label>
                             <div class="input-group">
                                 {!! Form::text('linkedin', null, ['class' => 'form-control']) !!}
                             </div>
                         </div>
-                        <div class="col-12 mt-3">
-                            <label class="form-label">Github Link</label>
-                            <div class="input-group">
-                                {!! Form::text('github', null, ['class' => 'form-control']) !!}
-                            </div>
-                        </div>
-                        <div class="col-12 mt-3">
-                            <label class="form-label">Whatsapp Link</label>
-                            <div class="input-group">
-                                {!! Form::text('whatsapp', null, ['class' => 'form-control']) !!}
-                            </div>
-                        </div>
-                        <div class="col-12 mt-3">
-                            <label class="form-label">Upwork Link</label>
-                            <div class="input-group">
-                                {!! Form::text('upwork', null, ['class' => 'form-control']) !!}
-                            </div>
-                        </div>
+                  
+                     
+                        
                     </div>
 
                     <!-- Additional Settings -->

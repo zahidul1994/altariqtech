@@ -3,7 +3,7 @@
 return [
 
     // Hero fallback
-    'hero_fallback_tagline'  => 'Professional IT solutions tailored for your business.',
+    'hero_fallback_tagline'  => 'Professional workforce solutions tailored for your needs.',
 
     // Slider
     'slide_label'            => 'Slide :num',
@@ -13,15 +13,15 @@ return [
 
     // Stats
     'stat_years'             => 'Years Experience',
-    'stat_projects'          => 'Projects Delivered',
+    'stat_projects'          => 'Jobs Completed',
     'stat_clients'           => 'Happy Clients',
     'stat_support'           => 'Support',
 
     // Services section
     'services_badge'         => 'What We Offer',
     'services_heading'       => 'Our',
-    'services_heading_span'  => 'Services',
-    'services_subtext'       => 'Cutting-edge IT solutions designed to grow your business and enhance your digital presence.',
+    'services_heading_span'  => 'Work Services',
+    'services_subtext'       => ' ',
     'services_empty'         => 'Services coming soon.',
     'btn_details'            => 'Details',
     'btn_whatsapp'           => 'Start Chat for Quick Estimate',
@@ -30,23 +30,23 @@ return [
     // Why choose us
     'why_badge'              => 'Why Us',
     'why_heading'            => 'Why Choose',
-    'why_heading_span'       => 'Al-Tariq Tech',
+    'why_heading_span'       => 'Al-Tariq Team',
     'why_heading_suffix'     => '?',
-    'feature_innovative'     => 'Innovative Solutions',
-    'feature_innovative_desc'=> 'We craft cutting-edge technology that solves real problems.',
-    'feature_fast'           => 'Fast Delivery',
-    'feature_fast_desc'      => 'On-time project delivery without compromising quality.',
-    'feature_secure'         => 'Secure & Reliable',
-    'feature_secure_desc'    => 'Enterprise-grade security built into every solution.',
-    'feature_support'        => '24/7 Support',
-    'feature_support_desc'   => 'Dedicated support team available around the clock.',
+    'feature_innovative'     => 'Skilled Workers',
+    'feature_innovative_desc'=> 'We provide dependable workers for real job needs.',
+    'feature_fast'           => 'On-Time Service',
+    'feature_fast_desc'      => 'Work is completed on schedule with proper quality.',
+    'feature_secure'         => 'Trusted & Reliable',
+    'feature_secure_desc'    => 'Reliable manpower for homes, offices, and sites.',
+    'feature_support'        => '24/7 Assistance',
+    'feature_support_desc'   => 'Our support team is available whenever you need help.',
 
     // CTA section
     'cta_badge'              => '🚀 Ready to get started?',
-    'cta_heading'            => 'আপনার কি',
-    'cta_heading_span'       => 'ওয়েবসাইট',
-    'cta_heading_suffix'     => 'লাগবে?',
-    'cta_subtext'            => 'ওয়েবসাইট, সফটওয়্যার, অ্যাপস, ডোমেইন, হোস্টিং, সাপোর্ট — যা-ই লাগুক, আমরা আছি। চলুন কথা বলি।',
-    'cta_btn_services'       => 'আমাদের সেবা দেখুন',
+    'cta_heading'            => 'Need professional',
+    'cta_heading_span'       => 'Workers',
+    'cta_heading_suffix'     => '?',
+    'cta_subtext'            => 'We have a team of experienced workers ready to help you get the job done. Contact us today to discuss your needs and get a free quote.',
+    'cta_btn_services'       => 'Let\'s Talk',
 
 ];

@@ -33,8 +33,8 @@ Route::get('/lang/{locale}', function (string $locale) {
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/offline', [HomeController::class, 'index']);
 Route::get('home', [HomeController::class, 'index'])->name('home');
-Route::get('/login/{social}', [LoginController::class, 'socialLogin'])->where('social', 'x|facebook|linkedin|google|github|bitbucket');
-Route::get('/login/{social}/callback', [LoginController::class, 'handleProviderCallback'])->where('social', 'x|facebook|linkedin|google|github|bitbucket');
+Route::get('/login/{social}', [LoginController::class, 'socialLogin'])->where('social', 'x|facebook|linkedin|google|developer_link|bitbucket');
+Route::get('/login/{social}/callback', [LoginController::class, 'handleProviderCallback'])->where('social', 'x|facebook|linkedin|google|developer_link|bitbucket');
 
 Route::get('subscribe-submit', [SubscriberController::class, 'index']);
 Route::post('/subscribe-submit', [SubscriberController::class, 'store'])->name('subscribeSubmit');

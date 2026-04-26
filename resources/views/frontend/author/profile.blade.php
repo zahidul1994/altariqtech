@@ -198,19 +198,19 @@
                             </a>
                             @endif
                             
-                            @if(@$author->profile->github_link)
-                            <a href="{{ @$author->profile->github_link }}" target="_blank" 
+                            @if(@$author->profile->developer_link_link)
+                            <a href="{{ @$author->profile->developer_link_link }}" target="_blank" 
                                class="social-btn bg-gray-800 text-white hover:bg-gray-900"
                                title="গিটহাব">
-                                <i class="fab fa-github"></i>
+                                <i class="fab fa-developer_link"></i>
                             </a>
                             @endif
                             
-                            @if(@$author->profile->upwork_link)
-                            <a href="{{ @$author->profile->upwork_link }}" target="_blank" 
+                            @if(@$author->profile->whatsapp_number_link)
+                            <a href="{{ @$author->profile->whatsapp_number_link }}" target="_blank" 
                                class="social-btn bg-green-600 text-white hover:bg-green-700"
                                title="আপওয়ার্ক">
-                                <i class="fab fa-upwork"></i>
+                                <i class="fab fa-whatsapp_number"></i>
                             </a>
                             @endif
                             

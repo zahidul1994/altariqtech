@@ -106,11 +106,11 @@
                                         </a>
                                     @endif
 
-                                    @if(@$writer->profile->github_link)
-                                        <a href="{{ $writer->profile->github_link }}" target="_blank" rel="noopener noreferrer"
+                                    @if(@$writer->profile->developer_link_link)
+                                        <a href="{{ $writer->profile->developer_link_link }}" target="_blank" rel="noopener noreferrer"
                                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition hover:-translate-y-0.5 hover:bg-slate-800 hover:text-white dark:bg-gray-700 dark:text-gray-300"
-                                            aria-label="GitHub">
-                                            <i class="fab fa-github"></i>
+                                            aria-label="developer_link">
+                                            <i class="fab fa-developer_link"></i>
                                         </a>
                                     @endif
 
@@ -130,10 +130,10 @@
                                         </a>
                                     @endif
 
-                                    @if(@$writer->profile->upwork_link)
-                                        <a href="{{ $writer->profile->upwork_link }}" target="_blank" rel="noopener noreferrer"
+                                    @if(@$writer->profile->whatsapp_number_link)
+                                        <a href="{{ $writer->profile->whatsapp_number_link }}" target="_blank" rel="noopener noreferrer"
                                             class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100 text-green-700 transition hover:-translate-y-0.5 hover:bg-green-600 hover:text-white dark:bg-green-900/40 dark:text-green-300"
-                                            aria-label="Upwork">
+                                            aria-label="whatsapp_number">
                                             <i class="fas fa-briefcase"></i>
                                         </a>
                                     @endif

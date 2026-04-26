@@ -1,13 +1,13 @@
 // Select
 //
 // Replaces the browser default select with a custom one, mostly pulled from
-// https://primer.github.io/.
+// https://primer.developer_link.io/.
 
 .form-select {
   display: block;
   width: 100%;
   padding: $form-select-padding-y $form-select-indicator-padding $form-select-padding-y $form-select-padding-x;
-  -moz-padding-start: subtract($form-select-padding-x, 3px); // See https://github.com/twbs/bootstrap/issues/32636
+  -moz-padding-start: subtract($form-select-padding-x, 3px); // See https://developer_link.com/twbs/bootstrap/issues/32636
   font-family: $form-select-font-family;
   @include font-size($form-select-font-size);
   font-weight: $form-select-font-weight;

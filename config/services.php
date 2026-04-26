@@ -51,10 +51,10 @@ return [
         'client_secret' => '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',  
         'redirect' => 'https://www.sohibd.com/login/google/callback',
       ],
-      'github' => [
+      'developer_link' => [
         'client_id' => '73abb06060d5e89dbd7a',
         'client_secret' => '81c015ad1d02e9043984bc13b703fe1c66a567f1',
-        'redirect' => 'https://www.sohibd.com/login/github/callback',
+        'redirect' => 'https://www.sohibd.com/login/developer_link/callback',
     ],
  
  'twitter' => [

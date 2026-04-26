@@ -1,6 +1,6 @@
 /*!
  * Cropper v0.9.1
- * https://github.com/fengyuanchen/cropper
+ * https://developer_link.com/fengyuanchen/cropper
  *
  * Copyright (c) 2014-2015 Fengyuan Chen and contributors
  * Released under the MIT license

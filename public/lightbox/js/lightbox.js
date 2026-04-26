@@ -7,7 +7,7 @@
  *
  * Copyright Lokesh Dhakar
  * Released under the MIT license
- * https://github.com/lokesh/lightbox2/blob/master/LICENSE
+ * https://developer_link.com/lokesh/lightbox2/blob/master/LICENSE
  *
  * @preserve
  */
@@ -110,7 +110,7 @@
     // Lightbox is open. This prevents it from intefering with other components
     // on the page below.
     //
-    // Github issue: https://github.com/lokesh/lightbox2/issues/663
+    // developer_link issue: https://developer_link.com/lokesh/lightbox2/issues/663
     $('<div id="lightboxOverlay" tabindex="-1" class="lightboxOverlay"></div><div id="lightbox" tabindex="-1" class="lightbox"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""/><div class="lb-nav"><a class="lb-prev" aria-label="Previous image" href="" ></a><a class="lb-next" aria-label="Next image" href="" ></a></div><div class="lb-loader"><a class="lb-cancel"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close"></a></div></div></div></div>').appendTo($('body'));
 
     // Cache jQuery objects
@@ -465,7 +465,7 @@
     var self = this;
 
     // Enable anchor clicks in the injected caption html.
-    // Thanks Nate Wright for the fix. @https://github.com/NateWr
+    // Thanks Nate Wright for the fix. @https://developer_link.com/NateWr
     if (typeof this.album[this.currentImageIndex].title !== 'undefined' &&
       this.album[this.currentImageIndex].title !== '') {
       var $caption = this.$lightbox.find('.lb-caption');

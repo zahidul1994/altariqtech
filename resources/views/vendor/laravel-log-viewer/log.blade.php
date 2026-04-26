@@ -291,7 +291,7 @@
 
 <script>
 
-  // dark mode by https://github.com/coliff/dark-mode-switch
+  // dark mode by https://developer_link.com/coliff/dark-mode-switch
   const darkSwitch = document.getElementById('darkSwitch');
 
   // this is here so we can get the body dark mode before the page displays

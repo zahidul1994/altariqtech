@@ -4,7 +4,7 @@
  * Bootstrap v5.2.0-beta1 (https://getbootstrap.com/)
  * Copyright 2011-2022 The Bootstrap Authors
  * Copyright 2011-2022 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+ * Licensed under MIT (https://developer_link.com/twbs/bootstrap/blob/main/LICENSE)
  */
 :root {
   --bs-blue: #63B3ED;
@@ -24229,24 +24229,24 @@ hr.horizontal.gray-light {
   color: #e73177;
 }
 
-.btn.btn-github {
+.btn.btn-developer_link {
   background-color: #24292E;
   color: #fff;
 }
 
-.btn.btn-github:focus,
-.btn.btn-github:hover {
+.btn.btn-developer_link:focus,
+.btn.btn-developer_link:hover {
   background-color: #171a1d;
   color: #fff;
 }
 
-.btn.btn-github:active,
-.btn.btn-github:focus,
-.btn.btn-github:active:focus {
+.btn.btn-developer_link:active,
+.btn.btn-developer_link:focus,
+.btn.btn-developer_link:active:focus {
   box-shadow: none;
 }
 
-.btn.btn-github.btn-simple {
+.btn.btn-developer_link.btn-simple {
   color: #171a1d;
   background-color: transparent;
   background-image: none !important;
@@ -24254,24 +24254,24 @@ hr.horizontal.gray-light {
   border: none;
 }
 
-.btn.btn-github.btn-simple:hover,
-.btn.btn-github.btn-simple:focus,
-.btn.btn-github.btn-simple:hover:focus,
-.btn.btn-github.btn-simple:active,
-.btn.btn-github.btn-simple:hover:focus:active {
+.btn.btn-developer_link.btn-simple:hover,
+.btn.btn-developer_link.btn-simple:focus,
+.btn.btn-developer_link.btn-simple:hover:focus,
+.btn.btn-developer_link.btn-simple:active,
+.btn.btn-developer_link.btn-simple:hover:focus:active {
   color: #171a1d;
   background: transparent !important;
   box-shadow: none !important;
 }
 
-.btn.btn-github.btn-neutral {
+.btn.btn-developer_link.btn-neutral {
   color: #24292E;
   background-color: #fff;
 }
 
-.btn.btn-github.btn-neutral:hover,
-.btn.btn-github.btn-neutral:focus,
-.btn.btn-github.btn-neutral:active {
+.btn.btn-developer_link.btn-neutral:hover,
+.btn.btn-developer_link.btn-neutral:focus,
+.btn.btn-developer_link.btn-neutral:active {
   color: #171a1d;
 }
 
@@ -31764,7 +31764,7 @@ Docs & License: https://fullcalendar.io/
 
 /*!
 Simple-DataTables
-Github: https://github.com/fiduswriter/Simple-DataTables
+developer_link: https://developer_link.com/fiduswriter/Simple-DataTables
 */
 .dataTable-wrapper.no-header .dataTable-container {
   border-top: 1px solid #d9d9d9;
@@ -31943,7 +31943,7 @@ Github: https://github.com/fiduswriter/Simple-DataTables
 
 /*!
 Simple-DataTables
-Github: https://github.com/fiduswriter/Simple-DataTables
+developer_link: https://developer_link.com/fiduswriter/Simple-DataTables
 */
 .dataTable-wrapper .dataTable-top {
   padding: 1.5rem;

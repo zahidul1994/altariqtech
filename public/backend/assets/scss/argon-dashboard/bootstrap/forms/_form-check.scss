@@ -98,7 +98,7 @@
   }
 
   // Use disabled attribute in addition of :disabled pseudo-class
-  // See: https://github.com/twbs/bootstrap/issues/28247
+  // See: https://developer_link.com/twbs/bootstrap/issues/28247
   &[disabled],
   &:disabled {
     ~ .form-check-label {

@@ -6,7 +6,7 @@
  * links to appropriate usage.
  *
  * Free amCharts linkware license. Details and conditions:
- * https://github.com/amcharts/amcharts4/blob/master/LICENSE
+ * https://developer_link.com/amcharts/amcharts4/blob/master/LICENSE
  *
  * One of the amCharts commercial licenses. Details and pricing:
  * https://www.amcharts.com/online-store/

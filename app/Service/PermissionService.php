@@ -188,6 +188,27 @@ class PermissionService
        ]
     ],
 ],
+[
+    "path" => "#",
+    "name" => "Gallery",
+    "meta" => "gallery",
+    "icon" => "fas fa-images",
+    "color" => "text-primary",
+    "children" => [
+       [
+           "name" => "Gallery List",
+           "meta" => "gallery",
+           "icon" => "fas fa-images",
+           "color" => "text-info",
+           "permissions" => [
+               "gallery-list",
+               "gallery-create",
+               "gallery-edit",
+               "gallery-delete",
+           ]
+       ]
+    ],
+],
 
 
 [
@@ -198,13 +219,13 @@ class PermissionService
     "color" => "text-info",
     "children" => [
        [
-           "name" => "Accessory Order Report",
-           "meta" => "accessory-order-report",
+           "name" => "Order Report",
+           "meta" => "order-report",
            "icon" => "fas fa-cube",
            "color" => "text-info",
            "permissions" => [
                "reports",
-               "accessory-order-report-list",
+               "order-report-list",
               ]
        ],
        

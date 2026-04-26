@@ -47,8 +47,8 @@ class ProfileController extends Controller
         $this->validate($request, [
             'name' => 'required|min:1|max:190',
             'email' => 'required|email|unique:users,email,' . Auth::id(),
-            'phone' => 'required|min:9|max:30|unique:users,phone,' . Auth::id(), // Fixed unique column to phone
-            'username' => 'required|min:1|max:190|unique:users,username,' . Auth::id(), // Fixed unique column to username
+            'phone' => 'required|min:9|max:30|unique:users,phone,' . Auth::id(),
+            'username' => 'required|min:1|max:190|unique:users,username,' . Auth::id(),
             'gender' => 'required',
         ]);
 
@@ -74,11 +74,10 @@ class ProfileController extends Controller
 
             $profile->position = $request->position;
             $profile->gender = $request->gender;
-           $profile->facebook_link = $request->facebook_link;
+            $profile->facebook_link = $request->facebook_link;
             $profile->linkedin_link = $request->linkedin_link;
             $profile->youtube_link = $request->youtube_link;
-            $profile->github_link = $request->github_link;
-            $profile->upwork_link = $request->upwork_link;
+            $profile->x_link = $request->x_link;
             $profile->description = $request->description;
             $profile->save();
             
@@ -91,12 +90,7 @@ class ProfileController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Profile  $profile
-     * @return \Illuminate\Http\Response
-     */
+   
     public function passwordUpdate(Request $request)
     {
 

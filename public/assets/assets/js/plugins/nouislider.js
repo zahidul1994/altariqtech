@@ -172,7 +172,7 @@
                   };
     }
 
-    // https://github.com/WICG/EventListenerOptions/blob/gh-pages/explainer.md
+    // https://developer_link.com/WICG/EventListenerOptions/blob/gh-pages/explainer.md
     // Issue #785
     function getSupportsPassive() {
         var supportsPassive = false;

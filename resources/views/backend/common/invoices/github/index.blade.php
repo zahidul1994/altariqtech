@@ -1,5 +1,5 @@
 @extends('backend.layouts.master')
-@section('title', 'All Github Invoice List')
+@section('title', 'All developer_link Invoice List')
 @push('css')
 @endpush
 @section('content')

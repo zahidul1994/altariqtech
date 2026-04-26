@@ -5088,7 +5088,7 @@ span[class*="fi-ts-"]:before {
     content: "\f158";
 }
 
-.fi-brands-github:before {
+.fi-brands-developer_link:before {
     content: "\f159";
 }
 
@@ -15376,7 +15376,7 @@ span[class*="fi-ts-"]:before {
   .gi-trophy:before {
     content: "\f091";
   }
-  .gi-github-square:before {
+  .gi-developer_link-square:before {
     content: "\f092";
   }
   .gi-upload:before {
@@ -15404,7 +15404,7 @@ span[class*="fi-ts-"]:before {
   .gi-facebook:before {
     content: "\f09a";
   }
-  .gi-github:before {
+  .gi-developer_link:before {
     content: "\f09b";
   }
   .gi-unlock:before {
@@ -15722,7 +15722,7 @@ span[class*="fi-ts-"]:before {
   .gi-reply:before {
     content: "\f112";
   }
-  .gi-github-alt:before {
+  .gi-developer_link-alt:before {
     content: "\f113";
   }
   .gi-folder-o:before {

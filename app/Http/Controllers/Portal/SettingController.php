@@ -119,8 +119,6 @@ class SettingController extends Controller
             $setting->currency_name = $request->currency_name;
             $setting->currency_icon = $request->currency_icon;
             $setting->refer_amount = $request->refer_amount;
-            $setting->hot_url = $request->hot_url;
-            $setting->calendar_url = $request->calendar_url;
             $setting->print_headline = $request->print_headline;
             $setting->print_message = $request->print_message;
             $setting->print_first_note = $request->print_first_note;
@@ -141,8 +139,8 @@ class SettingController extends Controller
             $setting->youtube = $request->youtube;
             $setting->twitter = $request->twitter;
             $setting->instagram = $request->instagram;
-            $setting->github = $request->github;
-            $setting->upwork = $request->upwork;
+            $setting->developer_link = $request->developer_link;
+            $setting->developer_team = $request->developer_team;
             $setting->linkedin = $request->linkedin;
             $setting->whatsapp = $request->whatsapp;
             $setting->footer_information = $request->footer_information;

@@ -9,6 +9,7 @@ use App\Http\Controllers\Portal\DashboardController;
 use App\Http\Controllers\Portal\DatabackupController;
 use App\Http\Controllers\Portal\DistrictController;
 use App\Http\Controllers\Portal\DivisionController;
+use App\Http\Controllers\Portal\GalleryController;
 use App\Http\Controllers\Portal\GiftCardController;
 use App\Http\Controllers\Portal\HolidayCalendarController;
 use App\Http\Controllers\Portal\HolidayController;
@@ -79,7 +80,7 @@ Route::group(['as' => 'portal.', 'middleware' => ['auth']], function () {
     Route::resource('slider-management', SliderController::class);
     Route::get('duplicate-slider/{id}', [SliderController::class, 'duplicate'])->name('duplicateSlider');
     Route::post('slider-status', [SliderController::class, 'updateStatus'])->name('sliderStatus');
-    Route::post('fraud-checking', [SliderController::class, 'fraudDetails'])->name('fraudDetails');
+
 
     Route::resource('blog', BlogController::class);
     Route::get('duplicate-blog/{id}', [BlogController::class, 'duplicate']);
@@ -102,5 +103,10 @@ Route::group(['as' => 'portal.', 'middleware' => ['auth']], function () {
     Route::get('duplicate-order/{id}', [OrderController::class, 'duplicate']);
     Route::get('all-order', [OrderController::class, 'allOrder']);
     Route::get('all-customer', [OrderController::class, 'allCustomer']);
+
+        Route::resource('gallery', GalleryController::class);
+    Route::get('duplicate-gallery/{id}', [GalleryController::class, 'duplicate']);
+    Route::get('all-gallery', [GalleryController::class, 'allGallery']);
+
 
 });

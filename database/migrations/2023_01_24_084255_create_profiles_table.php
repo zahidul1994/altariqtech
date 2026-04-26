@@ -26,9 +26,7 @@ return new class extends Migration
             $table->unsignedBigInteger('thana_id')->nullable();
             $table->string('facebook_link', 300)->nullable();
             $table->string('x_link', 300)->nullable();
-            $table->string('github_link', 300)->nullable();
             $table->string('linkedin_link', 300)->nullable();
-            $table->string('upwork_link', 300)->nullable();
             $table->string('youtube_link', 300)->nullable();
             $table->text('description')->nullable();
             $table->timestamps();

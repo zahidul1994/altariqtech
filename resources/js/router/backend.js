@@ -18,6 +18,23 @@
         component: () => import("../components/backends/blog/Edit.vue"),
     },
     {
+        path: "/portal/gallery",
+        component: () => import("../components/backends/gallery/List.vue"),
+    },
+   
+   {
+        path: "/portal/gallery/create",
+        component: () => import("../components/backends/gallery/Add.vue"),
+    },
+   {
+        path: "/portal/duplicate-gallery/:id",
+        component: () => import("../components/backends/gallery/Duplicate.vue"),
+    },
+   {
+        path: "/portal/gallery/:id/edit",
+        component: () => import("../components/backends/gallery/Edit.vue"),
+    },
+    {
         path: "/portal/category",
         component: () => import("../components/backends/category/List.vue"),
     },

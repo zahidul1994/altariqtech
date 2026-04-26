@@ -1,8 +1,8 @@
 /**
- * @author qiao / https://github.com/qiao
+ * @author qiao / https://developer_link.com/qiao
  * @author mrdoob / http://mrdoob.com
  * @author alteredq / http://alteredqualia.com/
- * @author WestLangley / http://github.com/WestLangley
+ * @author WestLangley / http://developer_link.com/WestLangley
  * @author erich666 / http://erichaines.com
  */
 

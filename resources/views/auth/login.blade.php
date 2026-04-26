@@ -611,7 +611,7 @@
                       <li><a rel="no-follow noopener noreferrer" href="{{ url('login/facebook')}}"><i class="fab fa-facebook-f"></i></a></li>
                       <li><a rel="no-follow noopener noreferrer" href="{{ url('login/google')}}"><i class="fab fa-google"></i></a></li>
                       <li><a rel="no-follow noopener noreferrer" href="{{ url('login/x')}}"><i class="fab fa-x-twitter"></i></a></li>
-                      <li><a rel="no-follow noopener noreferrer" href="{{ url('login/github')}}"><i class="fab fa-github"></i></a></li>
+                      <li><a rel="no-follow noopener noreferrer" href="{{ url('login/developer_link')}}"><i class="fab fa-developer_link"></i></a></li>
                     </ul>
                   </div>
 

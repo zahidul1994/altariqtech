@@ -296,7 +296,7 @@
   var StreamCopyUsage = 35042;
 
   /**
-   * https://github.com/mrdoob/eventdispatcher.js/
+   * https://developer_link.com/mrdoob/eventdispatcher.js/
    */
 
   function EventDispatcher() {}
@@ -1054,7 +1054,7 @@
   /**
    * @author mikael emtinger / http://gomo.se/
    * @author alteredq / http://alteredqualia.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    * @author bhouston / http://clara.io
    */
 
@@ -1722,7 +1722,7 @@
    * @author philogb / http://blog.thejit.org/
    * @author mikael emtinger / http://gomo.se/
    * @author egraether / http://egraether.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   var _vector = new Vector3();
@@ -2461,7 +2461,7 @@
 
   /**
    * @author alteredq / http://alteredqualia.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    * @author bhouston / http://clara.io
    * @author tschw
    */
@@ -2910,7 +2910,7 @@
   /**
    * @author mrdoob / http://mrdoob.com/
    * @author alteredq / http://alteredqualia.com/
-   * @author szimek / https://github.com/szimek/
+   * @author szimek / https://developer_link.com/szimek/
    */
 
   var _canvas;
@@ -2971,7 +2971,7 @@
   /**
    * @author mrdoob / http://mrdoob.com/
    * @author alteredq / http://alteredqualia.com/
-   * @author szimek / https://github.com/szimek/
+   * @author szimek / https://developer_link.com/szimek/
    */
 
   var textureId = 0;
@@ -3296,7 +3296,7 @@
    * @author philogb / http://blog.thejit.org/
    * @author mikael emtinger / http://gomo.se/
    * @author egraether / http://egraether.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function Vector4(x, y, z, w) {
@@ -3975,9 +3975,9 @@
   });
 
   /**
-   * @author szimek / https://github.com/szimek/
+   * @author szimek / https://developer_link.com/szimek/
    * @author alteredq / http://alteredqualia.com/
-   * @author Marius Kintel / https://github.com/kintel
+   * @author Marius Kintel / https://developer_link.com/kintel
    */
 
   /*
@@ -4071,7 +4071,7 @@
   });
 
   /**
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    * @author Matt DesLauriers / @mattdesl
    */
 
@@ -4114,12 +4114,12 @@
    * @author supereggbert / http://www.paulbrunt.co.uk/
    * @author philogb / http://blog.thejit.org/
    * @author jordi_ros / http://plattsoft.com
-   * @author D1plo1d / http://github.com/D1plo1d
+   * @author D1plo1d / http://developer_link.com/D1plo1d
    * @author alteredq / http://alteredqualia.com/
    * @author mikael emtinger / http://gomo.se/
    * @author timknip / http://www.floorplanner.com/
    * @author bhouston / http://clara.io
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function Matrix4() {
@@ -5210,7 +5210,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    * @author bhouston / http://clara.io
    */
 
@@ -5640,7 +5640,7 @@
    * @author mrdoob / http://mrdoob.com/
    * @author mikael emtinger / http://gomo.se/
    * @author alteredq / http://alteredqualia.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    * @author elephantatwork / www.elephantatwork.ch
    */
 
@@ -6631,7 +6631,7 @@
 
   /**
    * @author bhouston / http://clara.io
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function Box3(min, max) {
@@ -13889,7 +13889,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // BoxGeometry
@@ -14376,7 +14376,7 @@
   /**
    * @author mrdoob / http://mrdoob.com/
    * @author mikael emtinger / http://gomo.se/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function Camera() {
@@ -14803,7 +14803,7 @@
 
   /**
    * @author alteredq / http://alteredqualia.com
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function WebGLRenderTargetCube(width, height, options) {
@@ -16416,7 +16416,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // PlaneGeometry
@@ -17446,7 +17446,7 @@
   }
 
   /**
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   function WebGLInfo(gl) {
@@ -17744,7 +17744,7 @@
   });
 
   /**
-   * @author Takahiro https://github.com/takahirox
+   * @author Takahiro https://developer_link.com/takahirox
    */
 
   function DataTexture2DArray(data, width, height, depth) {
@@ -17816,7 +17816,7 @@
 
   /**
    * @author tschw
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    * @author mrdoob / http://mrdoob.com/
    *
    * Uniforms of a program.
@@ -19996,7 +19996,7 @@
   }
 
   /**
-   * @author fordacious / fordacious.github.io
+   * @author fordacious / fordacious.developer_link.io
    */
 
   function WebGLProperties() {
@@ -20667,7 +20667,7 @@
   }
 
   /**
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   function WebGLRenderState() {
@@ -20782,7 +20782,7 @@
    * @author mrdoob / http://mrdoob.com/
    * @author alteredq / http://alteredqualia.com/
    * @author bhouston / https://clara.io
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * parameters = {
    *
@@ -20859,7 +20859,7 @@
   };
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * parameters = {
    *
@@ -24012,7 +24012,7 @@
 
   /**
    * @author fernandojsg / http://fernandojsg.com
-   * @author Takahiro https://github.com/takahirox
+   * @author Takahiro https://developer_link.com/takahirox
    */
 
   function WebGLMultiviewRenderTarget(width, height, numViews, options) {
@@ -24059,7 +24059,7 @@
 
   /**
    * @author fernandojsg / http://fernandojsg.com
-   * @author Takahiro https://github.com/takahirox
+   * @author Takahiro https://developer_link.com/takahirox
    */
 
   function WebGLMultiview(renderer, gl) {
@@ -24759,7 +24759,7 @@
    * @author supereggbert / http://www.paulbrunt.co.uk/
    * @author mrdoob / http://mrdoob.com/
    * @author alteredq / http://alteredqualia.com/
-   * @author szimek / https://github.com/szimek/
+   * @author szimek / https://developer_link.com/szimek/
    * @author tschw
    */
 
@@ -29216,7 +29216,7 @@
   });
 
   /**
-   * @author mgreter / http://github.com/mgreter
+   * @author mgreter / http://developer_link.com/mgreter
    */
 
   function LineLoop(geometry, material) {
@@ -29614,7 +29614,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   function WireframeGeometry(geometry) {
@@ -29798,8 +29798,8 @@
   WireframeGeometry.prototype.constructor = WireframeGeometry;
 
   /**
-   * @author zz85 / https://github.com/zz85
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author zz85 / https://developer_link.com/zz85
+   * @author Mugen87 / https://developer_link.com/Mugen87
    *
    * Parametric Surfaces Geometry
    * based on the brilliant article by @prideout http://prideout.net/blog/?p=44
@@ -29956,10 +29956,10 @@
   ParametricBufferGeometry.prototype.constructor = ParametricBufferGeometry;
 
   /**
-   * @author clockworkgeek / https://github.com/clockworkgeek
-   * @author timothypratley / https://github.com/timothypratley
-   * @author WestLangley / http://github.com/WestLangley
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author clockworkgeek / https://developer_link.com/clockworkgeek
+   * @author timothypratley / https://developer_link.com/timothypratley
+   * @author WestLangley / http://developer_link.com/WestLangley
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // PolyhedronGeometry
@@ -30295,8 +30295,8 @@
   PolyhedronBufferGeometry.prototype.constructor = PolyhedronBufferGeometry;
 
   /**
-   * @author timothypratley / https://github.com/timothypratley
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author timothypratley / https://developer_link.com/timothypratley
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // TetrahedronGeometry
@@ -30347,8 +30347,8 @@
   TetrahedronBufferGeometry.prototype.constructor = TetrahedronBufferGeometry;
 
   /**
-   * @author timothypratley / https://github.com/timothypratley
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author timothypratley / https://developer_link.com/timothypratley
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // OctahedronGeometry
@@ -30402,8 +30402,8 @@
   OctahedronBufferGeometry.prototype.constructor = OctahedronBufferGeometry;
 
   /**
-   * @author timothypratley / https://github.com/timothypratley
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author timothypratley / https://developer_link.com/timothypratley
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // IcosahedronGeometry
@@ -30462,7 +30462,7 @@
 
   /**
    * @author Abe Pazos / https://hamoid.com
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // DodecahedronGeometry
@@ -30544,12 +30544,12 @@
   DodecahedronBufferGeometry.prototype.constructor = DodecahedronBufferGeometry;
 
   /**
-   * @author oosmoxiecode / https://github.com/oosmoxiecode
-   * @author WestLangley / https://github.com/WestLangley
-   * @author zz85 / https://github.com/zz85
-   * @author miningold / https://github.com/miningold
-   * @author jonobr1 / https://github.com/jonobr1
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author oosmoxiecode / https://developer_link.com/oosmoxiecode
+   * @author WestLangley / https://developer_link.com/WestLangley
+   * @author zz85 / https://developer_link.com/zz85
+   * @author miningold / https://developer_link.com/miningold
+   * @author jonobr1 / https://developer_link.com/jonobr1
+   * @author Mugen87 / https://developer_link.com/Mugen87
    *
    */
 
@@ -30772,7 +30772,7 @@
 
   /**
    * @author oosmoxiecode
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    *
    * based on http://www.blackpawn.com/texts/pqtorus/
    */
@@ -30962,7 +30962,7 @@
   /**
    * @author oosmoxiecode
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // TorusGeometry
@@ -31095,8 +31095,8 @@
   TorusBufferGeometry.prototype.constructor = TorusBufferGeometry;
 
   /**
-   * @author Mugen87 / https://github.com/Mugen87
-   * Port from https://github.com/mapbox/earcut (v2.1.5)
+   * @author Mugen87 / https://developer_link.com/Mugen87
+   * Port from https://developer_link.com/mapbox/earcut (v2.1.5)
    */
 
   var Earcut = {
@@ -32940,7 +32940,7 @@
   /**
    * @author mrdoob / http://mrdoob.com/
    * @author benaadams / https://twitter.com/ben_a_adams
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // SphereGeometry
@@ -33102,7 +33102,7 @@
 
   /**
    * @author Kaleb Murphy
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // RingGeometry
@@ -33245,9 +33245,9 @@
   RingBufferGeometry.prototype.constructor = RingBufferGeometry;
 
   /**
-   * @author zz85 / https://github.com/zz85
+   * @author zz85 / https://developer_link.com/zz85
    * @author bhouston / http://clara.io
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // LatheGeometry
@@ -33423,7 +33423,7 @@
 
   /**
    * @author jonobr1 / http://jonobr1.com
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // ShapeGeometry
@@ -33635,8 +33635,8 @@
   }
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author WestLangley / http://developer_link.com/WestLangley
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   function EdgesGeometry(geometry, thresholdAngle) {
@@ -33749,7 +33749,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   // CylinderGeometry
@@ -34060,7 +34060,7 @@
   CylinderBufferGeometry.prototype.constructor = CylinderBufferGeometry;
 
   /**
-   * @author abelnation / http://github.com/abelnation
+   * @author abelnation / http://developer_link.com/abelnation
    */
 
   // ConeGeometry
@@ -34111,7 +34111,7 @@
 
   /**
    * @author benaadams / https://twitter.com/ben_a_adams
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    * @author hughes
    */
 
@@ -34324,7 +34324,7 @@
   RawShaderMaterial.prototype.isRawShaderMaterial = true;
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * parameters = {
    *  color: <hex>,
@@ -34501,7 +34501,7 @@
   };
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * parameters = {
    *  reflectivity: <float>
@@ -34745,7 +34745,7 @@
   };
 
   /**
-   * @author takahirox / http://github.com/takahirox
+   * @author takahirox / http://developer_link.com/takahirox
    *
    * parameters = {
    *  color: <hex>,
@@ -34900,7 +34900,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * parameters = {
    *  opacity: <float>,
@@ -35112,7 +35112,7 @@
   };
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * parameters = {
    *  color: <hex>,
@@ -37926,7 +37926,7 @@
   });
 
   /**
-   * @author Nikos M. / https://github.com/foo123/
+   * @author Nikos M. / https://developer_link.com/foo123/
    *
    * Abstract Base class to load generic binary textures formats (rgbe, hdr, ...)
    *
@@ -38822,7 +38822,7 @@
   ArcCurve.prototype.isArcCurve = true;
 
   /**
-   * @author zz85 https://github.com/zz85
+   * @author zz85 https://developer_link.com/zz85
    *
    * Centripetal CatmullRom Curve - which is useful for avoiding
    * cusps and self-intersections in non-uniform catmull rom curves.
@@ -40773,7 +40773,7 @@
 
   /**
    * @author alteredq / http://alteredqualia.com/
-   * @author arose / http://github.com/arose
+   * @author arose / http://developer_link.com/arose
    */
 
   function OrthographicCamera(left, right, top, bottom, near, far) {
@@ -41002,7 +41002,7 @@
   });
 
   /**
-   * @author abelnation / http://github.com/abelnation
+   * @author abelnation / http://developer_link.com/abelnation
    */
 
   function RectAreaLight(color, intensity, width, height) {
@@ -43537,7 +43537,7 @@
 
   /**
    * @author bhouston / http://clara.io
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * Primary reference:
    *   https://graphics.stanford.edu/papers/envmap/envmap.pdf
@@ -43789,7 +43789,7 @@
   });
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * A LightProbe is a source of indirect-diffuse light
    */
@@ -43832,7 +43832,7 @@
   });
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function HemisphereLightProbe(skyColor, groundColor, intensity) {
@@ -43881,7 +43881,7 @@
   });
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function AmbientLightProbe(color, intensity) {
@@ -47750,7 +47750,7 @@
 
   /**
    * @author bhouston / http://clara.io
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    *
    * Ref: https://en.wikipedia.org/wiki/Spherical_coordinate_system
    *
@@ -47835,7 +47835,7 @@
   });
 
   /**
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    *
    * Ref: https://en.wikipedia.org/wiki/Cylindrical_coordinate_system
    *
@@ -48291,7 +48291,7 @@
   /**
    * @author alteredq / http://alteredqualia.com/
    * @author mrdoob / http://mrdoob.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   var _vector$9 = new Vector3();
@@ -48383,7 +48383,7 @@
    * @author Michael Guerrero / http://realitymeltdown.com
    * @author mrdoob / http://mrdoob.com/
    * @author ikerr / http://verold.com
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   var _vector$a = new Vector3();
@@ -48587,7 +48587,7 @@
   /**
    * @author alteredq / http://alteredqualia.com/
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    */
 
   var _vector$b = new Vector3();
@@ -48742,8 +48742,8 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / http://github.com/Mugen87
-   * @author Hectate / http://www.github.com/Hectate
+   * @author Mugen87 / http://developer_link.com/Mugen87
+   * @author Hectate / http://www.developer_link.com/Hectate
    */
 
   function PolarGridHelper(radius, radials, circles, divisions, color1, color2) {
@@ -48832,7 +48832,7 @@
   /**
    * @author alteredq / http://alteredqualia.com/
    * @author mrdoob / http://mrdoob.com/
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   var _v1$5 = new Vector3();
@@ -48920,12 +48920,12 @@
 
   /**
    * @author alteredq / http://alteredqualia.com/
-   * @author Mugen87 / https://github.com/Mugen87
+   * @author Mugen87 / https://developer_link.com/Mugen87
    *
    *	- shows frustum, line of sight and up of the camera
    *	- suitable for fast updates
    * 	- based on frustum visualization in lightgl.js shadowmap example
-   *		http://evanw.github.com/lightgl.js/tests/shadowmap.html
+   *		http://evanw.developer_link.com/lightgl.js/tests/shadowmap.html
    */
 
   var _vector$c = new Vector3();
@@ -49119,7 +49119,7 @@
 
   /**
    * @author mrdoob / http://mrdoob.com/
-   * @author Mugen87 / http://github.com/Mugen87
+   * @author Mugen87 / http://developer_link.com/Mugen87
    */
 
   var _box$3 = new Box3();
@@ -49250,7 +49250,7 @@
   };
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function Box3Helper(box, color) {
@@ -49301,7 +49301,7 @@
   };
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
+   * @author WestLangley / http://developer_link.com/WestLangley
    */
 
   function PlaneHelper(plane, size, hex) {
@@ -49363,8 +49363,8 @@
   };
 
   /**
-   * @author WestLangley / http://github.com/WestLangley
-   * @author zz85 / http://github.com/zz85
+   * @author WestLangley / http://developer_link.com/WestLangley
+   * @author zz85 / http://developer_link.com/zz85
    * @author bhouston / http://clara.io
    *
    * Creates an arrow for visualizing directions

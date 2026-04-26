@@ -27,38 +27,38 @@
                     <a href="{{@Helper::setting()->instagram}}" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a href="{{@Helper::setting()->github}}" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="{{@Helper::setting()->upwork}}" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
-                        <i class="fab fa-upwork"></i>
-                    </a>
+                   
                 </div>
             </div>
             <div>
-                <h3 class="font-bold mb-4">আপনার জ্ঞাতার্থে</h3>
+                <h3 class="font-bold mb-4">{{ __('footer.know_us') }}</h3>
                 <ul class="space-y-3">
-                    <li><a href="{{url('blogs')}}" class="text-gray-400 hover:text-white transition-colors">ব্লগ</a></li>
-                    <li><a href="{{url('news')}}" class="text-gray-400 hover:text-white transition-colors">সংবাদ</a></li>
-                    <li><a href="{{url('gift-cards')}}" class="text-gray-400 hover:text-white transition-colors">গিফট কার্ড</a></li>
-                    <li><a href="{{url('tools')}}" class="text-gray-400 hover:text-white transition-colors">টুলস</a></li>
-                    <li><a href="{{url('medicines')}}" class="text-gray-400 hover:text-white transition-colors">মেডিসিন</a></li>
+                    <li><a href="{{url('/')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.home') }}</a></li>
+                    <li><a href="{{url('services')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.services') }}</a></li>
+                    <li><a href="{{url('order')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.order') }}</a></li>
                 </ul>
             </div>
             <div>
-                <h3 class="font-bold mb-4">আমাদের সম্পর্কে</h3>
+                <h3 class="font-bold mb-4">{{ __('footer.about_us') }}</h3>
                 <ul class="space-y-3">
 
-                    <li><a href="{{url('page/about-us')}}" class="text-gray-400 hover:text-white transition-colors">আমাদের সম্পর্কে</a></li>
-                    <li><a href="{{url('page/privacy-policy')}}" class="text-gray-400 hover:text-white transition-colors">গোপনীয়তা নীতি</a></li>
-                    <li><a href="{{url('page/terms-and-condition')}}" class="text-gray-400 hover:text-white transition-colors">শর্তাবলী এবং নিয়মাবলী</a></li>
-                    <li><a href="{{url('page/contact-us')}}" class="text-gray-400 hover:text-white transition-colors">যোগাযোগ</a></li>
-                    <li><a href="{{url('page/advertisement-on-sohibd')}}" class="text-gray-400 hover:text-white transition-colors">বিজ্ঞাপন</a></li>
+                    <li><a href="{{url('page/about-us')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.about_us') }}</a></li>
+                    <li><a href="{{url('page/privacy-policy')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.privacy_policy') }}</a></li>
+                    <li><a href="{{url('page/terms-and-condition')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.terms_and_conditions') }}</a></li>
+                    <li><a href="{{url('page/contact-us')}}" class="text-gray-400 hover:text-white transition-colors">{{ __('footer.contact') }}</a></li>
+                    
                 </ul>
             </div>
         </div>
-        <div class="pt-8 border-t border-gray-800 text-center text-gray-400">
-            <p>&copy;  {{ date('Y') }} {{@Helper::setting()->website_name}}. সর্বস্বত্ব সংরক্ষিত.</p>
+        <div class="pt-8 border-t border-gray-800">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <p class="text-gray-400 mb-4">&copy; {{ date('Y') }} {{@Helper::setting()->website_name}}. {{ __('footer.all_rights_reserved') }}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-gray-400 text-sm">{{ __('footer.developed_by') }} <a href="{{@Helper::setting()->developer_url ?? '#'}}" class="text-blue-400 hover:text-blue-300 transition-colors">{{@Helper::setting()->developer_team ?? 'Development Team'}}</a></p>
+                </div>
+            </div>
         </div>
     </div>
 </footer>

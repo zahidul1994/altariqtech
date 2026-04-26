@@ -15,8 +15,8 @@
   &.btn-dribbble {
     @include social-buttons-color($dribbble, $dribbble-states);
   }
-  &.btn-github {
-    @include social-buttons-color($github, $github-states);
+  &.btn-developer_link {
+    @include social-buttons-color($developer_link, $developer_link-states);
   }
   &.btn-youtube {
     @include social-buttons-color($youtube, $youtube-states);

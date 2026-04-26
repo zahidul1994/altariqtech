@@ -11,14 +11,14 @@ ALTER TABLE `holidays` ADD `holiday_note` VARCHAR(100) NULL AFTER `type`;
 
 
 
-ALTER TABLE `settings` ADD `whatsapp` VARCHAR(198) NULL AFTER `instagram`, ADD `linkedin` VARCHAR(300) NULL AFTER `whatsapp`, ADD `calendar_url` VARCHAR(300) NULL AFTER `linkedin`, ADD `github` VARCHAR(300) NULL AFTER `calendar_url`; 
+ALTER TABLE `settings` ADD `whatsapp` VARCHAR(198) NULL AFTER `instagram`, ADD `linkedin` VARCHAR(300) NULL AFTER `whatsapp`, ADD `calendar_url` VARCHAR(300) NULL AFTER `linkedin`, ADD `developer_link` VARCHAR(300) NULL AFTER `calendar_url`; 
 
 
 
 ALTER TABLE `contacts` ADD `phone` VARCHAR(30) NULL AFTER `name`; 
 
 
-ALTER TABLE `settings` ADD `upwork` VARCHAR(300) NOT NULL AFTER `github`; 
+ALTER TABLE `settings` ADD `whatsapp_number` VARCHAR(300) NOT NULL AFTER `developer_link`; 
 
 
 
@@ -27,7 +27,7 @@ ALTER TABLE `blogs` ADD `language` VARCHAR(10) NOT NULL DEFAULT 'bn' AFTER `titl
 ALTER TABLE `blogs` ADD `fp_post_id` VARCHAR(100) NULL AFTER `sequence`; 
 
 
-ALTER TABLE `profiles` ADD `facebook_link` VARCHAR(300) NULL AFTER `thana_id`, ADD `github_link` VARCHAR(300) NULL AFTER `facebook_link`, ADD `linkedin_link` VARCHAR(300) NULL AFTER `github_link`, ADD `upwork_link` VARCHAR(300) NULL AFTER `linkedin_link`, ADD `youtube_link` VARCHAR(300) NULL AFTER `upwork_link`, ADD `description` TEXT NULL AFTER `youtube_link`; 
+ALTER TABLE `profiles` ADD `facebook_link` VARCHAR(300) NULL AFTER `thana_id`, ADD `developer_link_link` VARCHAR(300) NULL AFTER `facebook_link`, ADD `linkedin_link` VARCHAR(300) NULL AFTER `developer_link_link`, ADD `whatsapp_number_link` VARCHAR(300) NULL AFTER `linkedin_link`, ADD `youtube_link` VARCHAR(300) NULL AFTER `whatsapp_number_link`, ADD `description` TEXT NULL AFTER `youtube_link`; 
 
 
 
