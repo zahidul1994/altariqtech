@@ -109,6 +109,7 @@ class GalleryController extends Controller
             }
             $list->faqs = json_encode($request->faqs);
             $list->images = json_encode($photos);
+            $list->meta_title = $request->meta_title;
             $list->meta_description = $request->meta_description;
             $list->keyword = $request->keyword;
             $list->canonical_tag = $request->canonical_tag;
@@ -195,6 +196,7 @@ class GalleryController extends Controller
             $list->meta_title = $request->meta_title ?: $request->title;
             $list->meta_description = $request->meta_description;
             $list->keyword = $request->keyword;
+            $list->meta_title = $request->meta_title;
             $list->canonical_tag = $request->canonical_tag;
             $list->json_schema = $request->json_schema ?: $schema;
             $list->status = $request->status;

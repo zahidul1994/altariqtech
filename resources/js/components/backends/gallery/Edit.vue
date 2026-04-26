@@ -66,6 +66,35 @@ const changeMultiplePhoto = (event, index) => {
     reader.readAsDataURL(file);
 };
 
+const changePhoto = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        form.photo = e.target.result;
+    };
+    reader.readAsDataURL(file);
+};
+
+const updateImage = () => {
+    const value = form.photo || form.photo_url || '';
+    if (!value) return '';
+
+    // already absolute URL or base64
+    if (
+        value.startsWith('http://') ||
+        value.startsWith('https://') ||
+        value.startsWith('data:image') ||
+        value.startsWith('/')
+    ) {
+        return value;
+    }
+
+    // fallback for stored relative file path
+    return `/uploads/${value}`;
+};
+
 const UpdateGallery = async () => {
     try {
 
