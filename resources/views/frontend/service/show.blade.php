@@ -124,9 +124,80 @@
         </div>
         @endif
 
-        @include('partial.frontend_vue_load')
+       
+        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+                <span class="inline-block w-1 h-6 rounded-full bg-gradient-to-b from-blue-500 to-indigo-600"></span>
+                {{ __('service.order_heading') }}
+            </h2>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">{{ __('service.order_sub') }}</p>
 
-        @php $faqs = json_decode($service->faqs, true); @endphp
+            @if(session('success'))
+            <div class="mb-6 flex items-center gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {{ session('success') }}
+            </div>
+            @endif
+
+            <form method="POST" action="{{ route('orderStore') }}">
+                @csrf
+
+                @if (session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                <input type="hidden" name="service_id" value="{{ $service->id }}">
+                <input type="hidden" name="service_name" value="{{ $service->service_name }}">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_name') }} <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required placeholder="{{ __('service.placeholder_name') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->name : old('name') }}">
+                        @error('name')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_phone') }} <span class="text-red-500">*</span></label>
+                        <input type="tel" name="phone" required placeholder="{{ __('service.placeholder_phone') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->phone : old('phone') }}">
+                        @error('phone')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_email') }}</label>
+                    <input type="email" name="email" placeholder="{{ __('service.placeholder_email') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->email : old('email') }}">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_budget') }} <span class="text-red-500">*</span></label>
+                    <input type="number" name="budget" required placeholder="{{ __('service.placeholder_budget') }}" class="order-input" value="{{ old('budget') }}" min="{{ $service->minimum_price }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_location') }}</label>
+                    <input type="text" name="location" placeholder="{{ __('service.placeholder_location') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->location : old('location') }}">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_message') }} <span class="text-red-500">*</span></label>
+                    <textarea name="message" required rows="4" placeholder="{{ __('service.placeholder_message') }}" class="order-input resize-none">{{ old('message') }}</textarea>
+                    @error('message')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                </div>
+
+                <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    {{ __('service.btn_submit_order') }}
+                </button>
+            </form>
+        </div>
+         @php $faqs = json_decode($service->faqs, true); @endphp
         @if(!empty($faqs))
         <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
@@ -152,61 +223,6 @@
         </div>
         @endif
 
-        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <span class="inline-block w-1 h-6 rounded-full bg-gradient-to-b from-blue-500 to-indigo-600"></span>
-                {{ __('service.order_heading') }}
-            </h2>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">{{ __('service.order_sub') }}</p>
-
-            @if(session('order_success'))
-            <div class="mb-6 flex items-center gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300">
-                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                {{ session('order_success') }}
-            </div>
-            @endif
-
-            <form action="{{ url('order/store') }}" method="POST" class="space-y-5">
-                @csrf
-                <input type="hidden" name="service_id" value="{{ $service->id }}">
-                <input type="hidden" name="service_name" value="{{ $service->service_name }}">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_name') }} <span class="text-red-500">*</span></label>
-                        <input type="text" name="name" required placeholder="{{ __('service.placeholder_name') }}" class="order-input" value="{{ old('name') }}">
-                        @error('name')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_phone') }} <span class="text-red-500">*</span></label>
-                        <input type="tel" name="phone" required placeholder="{{ __('service.placeholder_phone') }}" class="order-input" value="{{ old('phone') }}">
-                        @error('phone')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_email') }}</label>
-                    <input type="email" name="email" placeholder="{{ __('service.placeholder_email') }}" class="order-input" value="{{ old('email') }}">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_budget') }}</label>
-                    <input type="text" name="budget" placeholder="{{ __('service.placeholder_budget') }}" class="order-input" value="{{ old('budget') }}">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_message') }} <span class="text-red-500">*</span></label>
-                    <textarea name="message" required rows="4" placeholder="{{ __('service.placeholder_message') }}" class="order-input resize-none">{{ old('message') }}</textarea>
-                    @error('message')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
-                </div>
-
-                <button type="submit"
-                    class="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                    {{ __('service.btn_submit_order') }}
-                </button>
-            </form>
-        </div>
 
         @if(isset($relatedServices) && $relatedServices->count() > 0)
         <div class="mt-12 reveal">

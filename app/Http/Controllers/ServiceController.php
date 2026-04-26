@@ -2,11 +2,8 @@
 
 namespace App\Http\Controllers;
 use App\Models\Page;
-use App\Helpers\Helper;
-use App\Models\Holiday;
 use App\Service\SeoService;
 use Illuminate\Http\Request;
-use App\Models\HolidayCalendar;
 use App\Models\Service;
 
 class ServiceController extends Controller
@@ -18,7 +15,8 @@ class ServiceController extends Controller
         if ($data) {
             $data->increment('views');
             SeoService::showSeo($data, $path);
-            return view('frontend.service.index')->with('service', $data);
+            $services= Service::whereStatus(1)->whereLanguage(app()->getLocale())->orderBy('created_at', 'desc')->get(['id', 'service_name', 'slug', 'minimum_price']);
+            return view('frontend.service.index', compact('services'))->with('service', $data);
         } else {
             abort(404);
         }

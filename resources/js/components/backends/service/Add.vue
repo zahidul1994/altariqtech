@@ -7,9 +7,7 @@ import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
 import NoPermission from '@/pages/NoPermission.vue';
 import { useLanguageStore } from '@/stores/languageStore'
 import CommonSeo from '@/pages/CommonSeo.vue';
-
 const languageStore = useLanguageStore();
-
 const router = useRouter();
 const route = useRoute();
 
@@ -20,7 +18,6 @@ languageStore.getAllLanguage().then(() => {
 
 const form = reactive(new Form({
      service_name: '',
-     en_service_name: '',
      minimum_price: '',
      icon_name: '',
     slug: '',

@@ -5,14 +5,19 @@ import moment from 'moment'
 import { toast } from 'vue3-toastify';
 import { useRouter } from 'vue-router';
 import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
+import { useLanguageStore } from '@/stores/languageStore'
 import NoPermission from '@/pages/NoPermission.vue';
 import CommonSeo from '@/pages/CommonSeo.vue';
-
+const languageStore = useLanguageStore();
 const router = useRouter();
-
+languageStore.getAllLanguage().then(() => {
+    languageStore.languages
+   
+});
 const form = reactive(new Form({
     page_name: '',
     slug: '',
+    language: 'en',
     page_link: '',
     introduction: '',
     description: '',
@@ -140,7 +145,7 @@ const makeSlug = (text) => {
                                                 placeholder="holiday-slug">
                                             <HasError :form="form" field="slug" />
                                         </div>
-                                       
+                                         
                                         <div class="col-md-12 mb-3">
                                             <label for="page_link" class="form-label">Page Link</label>
                                             <input v-model="form.page_link" type="text" class="form-control" id="page_link"
@@ -182,15 +187,16 @@ const makeSlug = (text) => {
                                 <div class="card-body">
                                    
                                     <div class="mb-3">
-                                        <label for="type" class="form-label">Page Type</label>
-                                        <select v-model="form.type" class="form-select" id="type" required>
-                                            <option :value="'default'">Default</option>
-                                            <option :value="'tool'">Tool</option>
-                                            <option :value="'service'">Service</option>
-                                            <option :value="'external'">External</option>
-                                            <option :value="'order'">Order</option>
-                                        </select>
-                                        <HasError :form="form" field="type" />
+                                       
+                                             <label for="language" class="form-label">Language * </label>
+                                                    <v-select v-model="form.language"  
+                                                :options="languageStore.languages" label="language"
+                                                :reduce="language => language.shortname" required
+                                                id="language"
+                                                :class="{ 'is-invalid': form.errors.has('language') }" />
+                                                    
+                                                    <HasError :form="form" field="language" />
+                                               
                                     </div>
                                     <div class="mb-3">
                                         <label for="status" class="form-label">Status</label>

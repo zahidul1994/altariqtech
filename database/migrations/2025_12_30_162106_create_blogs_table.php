@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('blogs', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('language', 10)->default('bn');
+            $table->string('language', 10)->default('en');
             $table->string('fp_post_id', 100)->nullable();
             $table->seoFields();
             $table->json('category_ids')->nullable();
@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('views')->default(0);
             $table->integer('clicks')->default(0);
             $table->integer('sequence')->default(0);
+            $table->unique(['slug', 'language']);
             $table->commonFields();
         });
     }

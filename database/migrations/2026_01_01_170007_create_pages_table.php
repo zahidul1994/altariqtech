@@ -15,13 +15,15 @@ class CreatePagesTable extends Migration
     {
         Schema::create('pages', function (Blueprint $table) {
             $table->id();
-            $table->string('page_name')->unique();
+            $table->string('page_name');
+             $table->string('language', 10)->default('bn');
             $table->string('page_link', 350);
             $table->seoFields();
             $table->integer('views')->default(0);
             $table->integer('clicks')->default(0);
             $table->integer('sequence')->default(0);
             $table->enum('type', ['default', 'tool', 'service', 'external', 'order'])->default('default');
+            $table->unique(['page_name', 'language']);
             $table->commonFields();
         });
     }

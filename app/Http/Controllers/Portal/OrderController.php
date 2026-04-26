@@ -85,8 +85,8 @@ class OrderController extends Controller
             $order->discount = $request->discount ?? 0;
             $order->sub_total = $request->sub_total ?? 0;
             $order->payment_method = $request->payment_method;
-            $order->payment_details = $request->payment_details; // array casting handled in model
-            $order->working_address = $request->working_address; // array casting handled in model
+            $order->payment_details = $request->payment_details;
+            $order->working_address = $request->working_address; 
             $order->paid = $request->paid ?? 0;
             $order->due = $request->due ?? 0;
             $order->total_days = $request->total_days ?? 0;

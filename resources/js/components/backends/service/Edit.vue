@@ -8,12 +8,9 @@ import { useServiceStore } from '@/stores/serviceStore'
 import NoPermission from '@/pages/NoPermission.vue';
 import CommonSeo from '@/pages/CommonSeo.vue';
 import { useLanguageStore } from '@/stores/languageStore'
-
 const languageStore = useLanguageStore();
-
 const router = useRouter();
 const route = useRoute();
-
 languageStore.getAllLanguage().then(() => {
     languageStore.languages
 });
@@ -24,7 +21,7 @@ const form = reactive(new Form({
      minimum_price: '',
      icon_name: '',
     slug: '',
-    language: 'en',
+    language: '',
     introduction: '',
     description: '',
     photo: '',

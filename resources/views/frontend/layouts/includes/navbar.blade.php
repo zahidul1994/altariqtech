@@ -20,22 +20,16 @@
                     <i class="fas fa-home text-sm"></i>
                     <span>{{ __('navbar.home') }}</span>
                 </a>
-              <a href="{{ url('contact') }}"
+              
+              <a href="{{ url('services') }}"
+                    class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
+                    <i class="fas fa-shopping-cart text-sm"></i>
+                    <span>{{ __('navbar.services') }}</span>
+                </a>
+                  <a href="{{ url('page/contact-us') }}"
                     class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
                     <i class="fas fa-envelope text-sm"></i>
                     <span>{{ __('navbar.contact') }}</span>
-                </a>
-
-              <a href="{{ url('services') }}"
-                    class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
-                    <i class="fas fa-cogs text-sm"></i>
-                    <span>{{ __('navbar.services') }}</span>
-                </a>
-
-  <a href="{{ url('order') }}"
-                    class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
-                    <i class="fas fa-shopping-cart text-sm"></i>
-                    <span>{{ __('navbar.order') }}</span>
                 </a>
 
                 <ul>
@@ -105,10 +99,10 @@
 
                 @guest
                     <a id="ctaButton" href="{{ url('login') }}"
-                        class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">লগইন</a>
+                        class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">{{ __('navbar.login') }}</a>
                 @else
                     <a id="ctaButton" href="{{ url('portal/dashboard') }}"
-                        class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">ড্যাশবোর্ড</a>
+                        class="hidden transform rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg lg:block">{{ __('navbar.dashboard') }}</a>
                 @endguest
             </div>
 
@@ -119,12 +113,12 @@
                     <form action="{{ url('/search') }}" method="GET" class="flex items-center gap-2">
                         <div class="relative w-full">
                             <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                            <input type="text" name="q" placeholder="খুঁজুন..."
+                            <input type="text" name="q" placeholder="{{ __('Search...') }}"
                                 class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
                         </div>
                         <button type="submit"
                             class="rounded-lg bg-blue-600 px-4 py-2.5 font-medium text-white transition-colors hover:bg-blue-700">
-                            সার্চ
+                            {{ __('navbar.search') }}
                         </button>
                     </form>
                 </div>
@@ -142,38 +136,26 @@
         <a href="{{ url('/') }}"
             class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
             <i class="fas fa-home mb-1 text-xl"></i>
-            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">হোম</span>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.home') }}</span>
         </a>
 
-        <!-- Offers -->
-        <a href="{{ @Helper::setting()->calendar_url }}"
-            class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
-            <i class="fas fa-star mb-1 text-xl"></i>
-            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">ছুটি</span>
-        </a>
+    
 
-
-        <a href="{{ @Helper::setting()->hot_url }}"
+        <a href="{{{ url('/services') }}}"
             class="bottom-nav-item -mt-6 flex flex-1 flex-col items-center justify-center py-2">
             <div
                 class="mb-1 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-purple-600 shadow-lg">
                 <i class="fas fa-fire text-xl text-white"></i>
             </div>
-            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">হট </span>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.services') }}</span>
         </a>
 
-        <!-- Compare -->
-        <a href="{{ url('/news') }}"
-            class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
-            <i class="fas fa-newspaper mb-1 text-xl"></i>
-            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">নিউজ </span>
-        </a>
 
-        <!-- Reviews -->
-        <a href="{{ url('/salat-time') }}"
+
+        <a href="{{ url('/login') }}"
             class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
-            <i class="fas fa-clock mb-1 text-xl"></i>
-            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">সালাত</span>
+            <i class="fas fa-lock mb-1 text-xl"></i>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.login') }}</span>
         </a>
 
     </div>
@@ -184,7 +166,7 @@
     class="fixed bottom-16 left-0 right-0 z-40 hidden rounded-t-2xl border-t border-gray-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-950 lg:hidden">
     <div class="px-4 py-4">
         <div class="mb-3 flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">🔍 সার্চ করুন</h3>
+            <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">🔍 {{ __('navbar.search') }}</h3>
             <button onclick="toggleMobileSearch()"
                 class="rounded-lg p-1 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
                 <i class="fas fa-times text-gray-500 dark:text-gray-400"></i>
@@ -193,12 +175,12 @@
         <form action="{{ url('/search') }}" method="GET" class="flex items-center gap-2">
             <div class="relative w-full">
                 <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                <input id="mobileSearchInput" type="text" name="q" placeholder="কী খুঁজছেন?"
+                <input id="mobileSearchInput" type="text" name="q" placeholder="{{ __('navbar.search_placeholder') }}"
                     class="w-full rounded-xl border border-gray-300 bg-gray-50 py-2.5 pl-10 pr-4 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
             </div>
             <button type="submit"
                 class="whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 font-medium text-white transition-colors hover:bg-blue-700">
-                সার্চ
+                {{ __('navbar.search') }}
             </button>
         </form>
     </div>

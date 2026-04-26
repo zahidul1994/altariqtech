@@ -2,304 +2,291 @@
 
 @push('css')
 <style>
-      .faq-item {
-        position: relative;
-        overflow: hidden;
+    .gradient-text {
+        background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
     }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .faq-item::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 4px;
-        background: linear-gradient(to bottom, transparent, #8b5cf6, transparent);
-        opacity: 0;
-        transition: opacity 0.3s;
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-answer.open { max-height: 600px; }
+
+    .order-input {
+        width: 100%; border-radius: 0.75rem;
+        border: 1px solid #e5e7eb; background: #f9fafb;
+        padding: 0.625rem 1rem; font-size: 0.875rem;
+        color: #111827; transition: border 0.2s, box-shadow 0.2s; outline: none;
     }
-
-    .faq-item.active::before {
-        opacity: 1;
-    }
-
-    .faq-item.active {
-        background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05));
-    }
-
-  
+    .order-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
+    .dark .order-input { background: #1f2937; border-color: #374151; color: #f9fafb; }
+    .dark .order-input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,0.2); }
 </style>
 @endpush
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-950 dark:via-slate-900 dark:to-indigo-950">
-    
-    <!-- Hero Section -->
-    <section class="relative py-24 overflow-hidden">
-        <div class="absolute inset-0">
-            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-indigo-600/10 dark:from-cyan-500/20 dark:via-blue-500/20 dark:to-indigo-600/20 animate-gradient"></div>
-            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-pink-500/20 to-purple-600/20 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-blue-500/20 to-cyan-500/20 rounded-full blur-3xl"></div>
-        </div>
 
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center max-w-4xl mx-auto">
-               <h1 class="text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight">
-                    <span class="bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-700 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400 text-transparent bg-clip-text animate-gradient">
-                        আমাদের সার্ভিসসমূহ
-                    </span>
-                </h1>
+@php
+    $servicePrices = $services->pluck('minimum_price', 'id')->toJson();
+@endphp
 
-                <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-300 leading-relaxed">
-                   {{$service->introduction}}
-                </p>
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 pb-20">
+
+    {{-- Hero Banner --}}
+    <div class="relative w-full overflow-hidden" style="min-height:340px;">
+        <img src="{{ $service->photo }}" alt="{{ $service->service_name }}" class="absolute inset-0 w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-950/70 via-gray-950/60 to-gray-950"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center text-center px-4 py-24">
+            @if($service->icon_name)
+            <div class="mb-4 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-white text-sm font-semibold">
+                <i class="{{ $service->icon_name }}"></i>
+                <span>{{ $service->en_service_name ?? $service->service_name }}</span>
+            </div>
+            @endif
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4 drop-shadow-lg max-w-3xl">
+                {{ $service->service_name }}
+            </h1>
+            @if($service->introduction)
+            <p class="text-gray-300 text-lg max-w-2xl leading-relaxed">{{ $service->introduction }}</p>
+            @endif
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm">
+                    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span class="font-bold text-green-300" id="hero_min_price">{{ number_format($service->minimum_price) }}</span>
+                    <span class="text-white/70">{{ __('service.starting_from') }}</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm">
+                    <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span class="font-bold">{{ number_format($service->total_orders ?? 0) }}</span>
+                    <span class="text-white/70">{{ __('service.orders') }}</span>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Events Grid Section -->
-    <section class="py-20 relative">
-        <div class="container mx-auto px-4">
-           @include('partial.frontend_vue_load')
+    <div class="container mx-auto max-w-5xl px-4 -mt-6 relative z-10">
+
+        {{-- WhatsApp CTA --}}
+        @php
+            $waMsg  = urlencode(__('service.wa_message', ['title' => $service->service_name]));
+            $waBase = @Helper::setting()->whatsapp ?? 'https://wa.me/';
+            $waLink = rtrim($waBase, '/') . '?text=' . $waMsg;
+        @endphp
+        <div class="mb-8 reveal rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-green-500/20">
+            <div class="text-white">
+                <p class="font-bold text-lg">{{ __('service.wa_cta_heading') }}</p>
+                <p class="text-green-100 text-sm">{{ __('service.wa_cta_sub') }}</p>
+            </div>
+            <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer"
+               class="flex-shrink-0 inline-flex items-center gap-2 bg-white text-green-600 font-bold px-6 py-3 rounded-xl hover:bg-green-50 transition shadow">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2.003C6.465 2.003 2 6.468 2 12.007c0 1.76.455 3.442 1.243 4.914L2 22l5.236-1.208A9.978 9.978 0 0012.004 22c5.539 0 10.004-4.465 10.004-10.003S17.543 2.003 12.004 2.003zm0 18.33a8.297 8.297 0 01-4.232-1.158l-.303-.18-3.106.816.83-3.037-.197-.312A8.3 8.3 0 013.7 12.007c0-4.584 3.72-8.307 8.304-8.307 4.582 0 8.303 3.723 8.303 8.307 0 4.586-3.721 8.326-8.303 8.326z"/></svg>
+                {{ __('service.wa_cta_btn') }}
+            </a>
         </div>
-    </section>
 
+        {{-- Order Form --}}
+        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+                <span class="inline-block w-1 h-6 rounded-full bg-gradient-to-b from-blue-500 to-indigo-600"></span>
+                {{ __('service.order_heading') }}
+            </h2>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">{{ __('service.order_sub') }}</p>
 
-    <!-- FAQ Section -->
-    @if(@$service->faqs && is_array(json_decode(@$service->faqs, true)))
-    <section class="py-24 relative">
-        <!-- Background Decoration -->
-        <div class="absolute inset-0 overflow-hidden">
-            <div class="absolute top-1/4 right-0 w-72 h-72 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-1/4 left-0 w-72 h-72 bg-gradient-to-tr from-indigo-500/10 to-cyan-500/10 rounded-full blur-3xl"></div>
+            {{-- Success Alert --}}
+            @if(session('success'))
+            <div class="mb-6 flex items-center gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {{ session('success') }}
+            </div>
+            @endif
+
+            {{-- Error Alert --}}
+            @if(session('error'))
+            <div class="mb-6 flex items-center gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {{ session('error') }}
+            </div>
+            @endif
+
+            <form method="POST" action="{{ route('orderStore') }}" class="space-y-5">
+                @csrf
+
+                {{-- Service Select & Name --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            {{ __('service.select_service') }} <span class="text-red-500">*</span>
+                        </label>
+                        <select name="service_id" id="service_select" required class="order-input" onchange="updateMinPrice(this.value)">
+                            <option value="" disabled selected>{{ __('service.placeholder_select_service') }}</option>
+                            @foreach($services as $srv)
+                                <option value="{{ $srv->id }}" {{ old('service_id', $service->id) == $srv->id ? 'selected' : '' }}>
+                                    {{ $srv->service_name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('service_id')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            {{ __('service.label_name') }} <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="name" required placeholder="{{ __('service.placeholder_name') }}"
+                            class="order-input" value="{{ auth()->check() ? auth()->user()->name : old('name') }}">
+                        @error('name')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                </div>
+
+                {{-- Phone & Email --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            {{ __('service.label_phone') }} <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" name="phone" required placeholder="{{ __('service.placeholder_phone') }}"
+                            class="order-input" value="{{ auth()->check() ? auth()->user()->phone : old('phone') }}">
+                        @error('phone')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            {{ __('service.label_email') }}
+                        </label>
+                        <input type="email" name="email" placeholder="{{ __('service.placeholder_email') }}"
+                            class="order-input" value="{{ auth()->check() ? auth()->user()->email : old('email') }}">
+                        @error('email')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                </div>
+
+                {{-- Budget & Location --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            {{ __('service.label_budget') }} <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="budget_input" name="budget" required
+                            placeholder="{{ __('service.placeholder_budget') }}"
+                            class="order-input" value="{{ old('budget') }}"
+                            min="{{ $service->minimum_price }}">
+                        <p class="mt-1 text-xs text-indigo-500 font-medium">
+                            {{ __('service.min_price_hint') }}:
+                            <span id="min_price_value">{{ number_format($service->minimum_price) }}</span>
+                            {{ __('service.currency') }}
+                        </p>
+                        @error('budget')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                            {{ __('service.label_location') }}
+                        </label>
+                        <input type="text" name="location" placeholder="{{ __('service.placeholder_location') }}"
+                            class="order-input" value="{{ auth()->check() ? auth()->user()->location : old('location') }}">
+                    </div>
+                </div>
+
+                {{-- Message --}}
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
+                        {{ __('service.label_message') }} <span class="text-red-500">*</span>
+                    </label>
+                    <textarea name="message" required rows="4" placeholder="{{ __('service.placeholder_message') }}"
+                        class="order-input resize-none">{{ old('message') }}</textarea>
+                    @error('message')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                </div>
+
+                {{-- Submit --}}
+                <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    {{ __('service.btn_submit_order') }}
+                </button>
+            </form>
         </div>
 
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="max-w-4xl mx-auto">
-                <!-- Modern Section Header -->
-                <div class="text-center mb-20">
-                    <span class="inline-flex items-center px-6 py-3 mb-6 text-sm font-bold bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 text-white rounded-full shadow-2xl shadow-purple-500/50 backdrop-blur-xl border border-white/20 animate-pulse">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        {{-- FAQ Section --}}
+        @php $faqs = json_decode($service->faqs, true); @endphp
+        @if(!empty($faqs))
+        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                <span class="inline-block w-1 h-6 rounded-full bg-gradient-to-b from-purple-500 to-pink-500"></span>
+                {{ __('service.faq_heading') }}
+            </h2>
+            <div class="space-y-3">
+                @foreach($faqs as $i => $faq)
+                <div class="rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <button type="button" onclick="toggleFaq({{ $i }})"
+                        class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-gray-50 dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-gray-700 transition-colors">
+                        <span class="font-semibold text-gray-900 dark:text-white">{{ $faq['question'] ?? '' }}</span>
+                        <svg id="faq-icon-{{ $i }}" class="w-5 h-5 flex-shrink-0 text-gray-400 dark:text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
-                        প্রশ্ন ও উত্তর
-                    </span>
-                    <h2 class="text-5xl md:text-6xl font-black mb-6">
-                        <span class="bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 dark:from-purple-400 dark:via-pink-400 dark:to-rose-400 text-transparent bg-clip-text">
-                            সাধারণ জিজ্ঞাসা
-                        </span>
-                    </h2>
-                    <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                        ইভেন্ট সম্পর্কে আপনার সকল প্রশ্নের উত্তর এখানে পাবেন
-                    </p>
-                </div>
-
-                <!-- Enhanced FAQ Accordion -->
-                <div class="space-y-6 faq-container">
-                    @foreach (json_decode($service->faqs, true) as $index => $faq)
-                    <div class="faq-item group glass-effect rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden">
-                        <button type="button" 
-                            class="faq-question w-full text-left p-8 flex items-center justify-between hover:bg-gradient-to-r hover:from-purple-50/50 hover:to-pink-50/50 dark:hover:from-purple-900/10 dark:hover:to-pink-900/10 transition-all duration-300"
-                            onclick="toggleFaq({{ $index }})">
-                            <div class="flex items-start space-x-5 flex-1">
-                                <div class="flex-shrink-0 mt-1">
-                                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 via-pink-500 to-rose-500 dark:from-purple-600 dark:via-pink-600 dark:to-rose-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/50 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                                        <span class="text-white font-bold text-xl">{{ $index + 1 }}</span>
-                                    </div>
-                                </div>
-                                <h3 class="text-xl lg:text-2xl font-bold text-slate-800 dark:text-white pr-8 leading-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-300">
-                                    {{ $faq['question'] ?? '' }}
-                                </h3>
-                            </div>
-                            <div class="flex-shrink-0">
-                                <div class="w-10 h-10 bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/40 dark:to-pink-900/40 rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-purple-200 group-hover:to-pink-200 dark:group-hover:from-purple-800/60 dark:group-hover:to-pink-800/60 transition-all duration-300">
-                                    <svg class="faq-icon w-6 h-6 text-purple-600 dark:text-purple-400 transform transition-transform duration-300" 
-                                        fill="none" 
-                                        stroke="currentColor" 
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-                                    </svg>
-                                </div>
-                            </div>
-                        </button>
-                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
-                            <div class="p-8 pt-0 pl-24 lg:pl-28">
-                                <div class="relative">
-                                    <div class="absolute -left-16 top-0 w-1 h-full bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></div>
-                                    <div class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg prose dark:prose-invert max-w-none prose-headings:text-slate-800 dark:prose-headings:text-white prose-a:text-purple-600 dark:prose-a:text-purple-400 prose-strong:text-slate-900 dark:prose-strong:text-white prose-p:mb-4">
-                                        {{ $faq['answer'] ?? '' }}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                <!-- Enhanced Contact CTA -->
-                <div class="mt-20">
-                    <div class="relative rounded-3xl shadow-2xl overflow-hidden group">
-                        <!-- Animated Background -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-purple-600 via-pink-600 to-rose-600 dark:from-purple-700 dark:via-pink-700 dark:to-rose-700 animate-gradient"></div>
-                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-20"></div>
-                        
-                        <!-- Floating Icons -->
-                        <div class="absolute inset-0 overflow-hidden">
-                            <div class="absolute top-8 left-8 w-16 h-16 bg-white/10 rounded-full animate-bounce"></div>
-                            <div class="absolute bottom-8 right-8 w-12 h-12 bg-white/10 rounded-full animate-pulse"></div>
-                            <div class="absolute top-1/2 right-1/4 w-8 h-8 bg-white/10 rounded-full animate-ping"></div>
-                        </div>
-                        
-                        <div class="relative z-10 p-12 lg:p-16 text-center">
-                            <div class="inline-flex items-center justify-center w-20 h-20 bg-white/20 backdrop-blur-xl rounded-2xl mb-6 shadow-2xl group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
-                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                                </svg>
-                            </div>
-                            <h3 class="text-3xl lg:text-4xl font-black text-white mb-4">
-                                আপনার কি সাহায্য প্রয়োজন ?
-                            </h3>
-                            <p class="text-white/90 mb-8 text-xl max-w-2xl mx-auto">
-                                আমাদের সাথে যোগাযোগ করুন, আমরা ২৪/৭ সাহায্য করতে প্রস্তুত
-                            </p>
-                            <a href="{{ url('page/contact-us') }}" 
-                                class="inline-flex items-center px-10 py-5 bg-white hover:bg-slate-50 text-purple-600 font-bold rounded-2xl shadow-2xl hover:shadow-white/30 transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 group/btn">
-                                <svg class="w-6 h-6 mr-3 group-hover/btn:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
-                                <span class="text-lg">যোগাযোগ করুন</span>
-                                <svg class="w-5 h-5 ml-3 group-hover/btn:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                                </svg>
-                            </a>
-                        </div>
+                    </button>
+                    <div id="faq-answer-{{ $i }}" class="faq-answer px-5">
+                        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed py-4">{{ $faq['answer'] ?? '' }}</p>
                     </div>
                 </div>
+                @endforeach
             </div>
         </div>
-    </section>
-    @endif
-</div>
+        @endif
 
+    </div>
+</div>
 
 @endsection
 
 @push('js')
 <script>
-// FAQ Toggle Function
-function toggleFaq(index) {
-    const faqItems = document.querySelectorAll('.faq-item');
-    const currentItem = faqItems[index];
-    const isActive = currentItem.classList.contains('active');
-    
-    // Close all other FAQs
-    faqItems.forEach((item, i) => {
-        if (i !== index) {
-            item.classList.remove('active');
+    const servicePrices = {!! $servicePrices !!};
+
+    function updateMinPrice(serviceId) {
+        const min = servicePrices[serviceId] ?? 0;
+        const budgetInput = document.getElementById('budget_input');
+        const minPriceValue = document.getElementById('min_price_value');
+        const heroMinPrice = document.getElementById('hero_min_price');
+
+        budgetInput.min = min;
+        minPriceValue.textContent = min.toLocaleString();
+        if (heroMinPrice) heroMinPrice.textContent = min.toLocaleString();
+
+        if (budgetInput.value && parseFloat(budgetInput.value) < min) {
+            budgetInput.value = '';
         }
-    });
-   
-    // Toggle current FAQ
-    if (!isActive) {
-        currentItem.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Reveal animation
+        const revealEls = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => io.observe(el));
+
+        // Set min price on load
+        const select = document.getElementById('service_select');
+        if (select && select.value) updateMinPrice(select.value);
+
+        // Auto-dismiss alerts after 5s
         setTimeout(() => {
-            
-        }, 100);
-    } else {
-        currentItem.classList.remove('active');
-    }
-}
+            document.querySelectorAll('.alert-success-box, .alert-error-box').forEach(el => {
+                el.style.transition = 'opacity 0.5s ease';
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 500);
+            });
+        }, 5000);
+    });
 
-// Social Share Functions
-function shareOnSocial(platform) {
-    const url = encodeURIComponent(window.location.href);
-    const title = encodeURIComponent(document.title);
-    const description = encodeURIComponent('{{ $service->introduction ?? "Check out this service!" }}');
-    
-    let shareUrl = '';
-    
-    switch(platform) {
-        case 'facebook':
-            shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
-            break;
-        case 'twitter':
-            shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
-            break;
-        case 'whatsapp':
-            shareUrl = `https://wa.me/?text=${title}%20${url}`;
-            break;
-        case 'linkedin':
-            shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-            break;
-        case 'telegram':
-            shareUrl = `https://t.me/share/url?url=${url}&text=${title}`;
-            break;
-        case 'email':
-            shareUrl = `mailto:?subject=${title}&body=${description}%0A%0A${url}`;
-            break;
-        case 'pinterest':
-            shareUrl = `https://pinterest.com/pin/create/button/?url=${url}&description=${title}`;
-            break;
-    }
-    
-    if (shareUrl) {
-        window.open(shareUrl, '_blank', 'width=600,height=400,scrollbars=yes,resizable=yes');
-    }
-}
-
-// Copy Link Function
-function copyEventLink() {
-    const url = window.location.href;
-    
-    navigator.clipboard.writeText(url).then(() => {
-        showNotification();
-    }).catch(err => {
-        console.error('Failed to copy:', err);
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = url;
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            showNotification();
-        } catch (err) {
-            console.error('Fallback: Failed to copy', err);
+    function toggleFaq(index) {
+        const answer = document.getElementById('faq-answer-' + index);
+        const icon   = document.getElementById('faq-icon-' + index);
+        const isOpen = answer.classList.contains('open');
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('[id^="faq-icon-"]').forEach(i => i.style.transform = '');
+        if (!isOpen) {
+            answer.classList.add('open');
+            icon.style.transform = 'rotate(180deg)';
         }
-        document.body.removeChild(textArea);
-    });
-}
-
-// Show Copy Notification
-function showNotification() {
-    const notification = document.getElementById('copyNotification');
-    notification.classList.remove('opacity-0', 'pointer-events-none');
-    notification.classList.add('opacity-100');
-    
-    setTimeout(() => {
-        notification.classList.remove('opacity-100');
-        notification.classList.add('opacity-0', 'pointer-events-none');
-    }, 3000);
-}
-
-// Initialize - Open first FAQ by default
-document.addEventListener('DOMContentLoaded', function() {
-    const firstFaq = document.querySelector('.faq-item');
-    if (firstFaq) {
-        setTimeout(() => toggleFaq(0), 500);
     }
-    
-    // Add smooth reveal animation to social buttons
-    const socialButtons = document.querySelectorAll('.social-share-btn');
-    socialButtons.forEach((btn, index) => {
-        btn.style.opacity = '0';
-        btn.style.transform = 'translateY(20px)';
-        setTimeout(() => {
-            btn.style.transition = 'all 0.5s ease';
-            btn.style.opacity = '1';
-            btn.style.transform = 'translateY(0)';
-        }, index * 100);
-    });
-});
 </script>
 @endpush

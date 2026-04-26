@@ -1,18 +1,18 @@
 <?php
 
 namespace App\Http\Controllers\Portal;
-
 use Exception;
+use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Service\AuthService;
-use Illuminate\Http\Request;
 use App\Service\ImageService;
-use Sohibd\Laravelslug\Generate;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
+use Sohibd\Laravelslug\Generate;
 
 
 
@@ -67,13 +67,17 @@ class ServiceController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'service_name' => 'required|min:3|max:191|unique:services,service_name',
+            'service_name' => ['required', 'min:3', 'max:191', Rule::unique('services')->where(function ($query) use ($request) {
+                return $query->where('language', $request->language);
+            })],
             'description' => 'required',
             'meta_description' => 'required|min:3|max:260',
             'minimum_price' => 'required|numeric|min:0',
             'language' => 'required',
             'keyword' => 'required',
-            'slug' => 'required|unique:services,slug',
+            'slug' => ['required', Rule::unique('services')->where(function ($query) use ($request) {
+                return $query->where('language', $request->language);
+            })],
         ]);
         $keyword = $request->keyword;
         if (is_array($keyword)) {
@@ -142,13 +146,17 @@ class ServiceController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'service_name' => 'required|min:3|max:191|unique:services,service_name,' . $id,
+            'service_name' => ['required', 'min:3', 'max:191', Rule::unique('services')->where(function ($query) use ($request) {
+                return $query->where('language', $request->language);
+            })->ignore($id)],
             'description' => 'required',
             'meta_description' => 'required|min:3|max:260',
             'minimum_price' => 'required|numeric|min:0',
             'language' => 'required',
             'keyword' => 'required',
-            'slug' => 'required|unique:services,slug,' . $id,
+            'slug' => ['required', Rule::unique('services')->where(function ($query) use ($request) {
+                return $query->where('language', $request->language);
+            })->ignore($id)],
         ]);
         $keyword = $request->keyword;
         if (is_array($keyword)) {

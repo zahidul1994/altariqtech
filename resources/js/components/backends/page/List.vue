@@ -298,9 +298,6 @@ const updateType = async (page, newType) => {
                       class="form-select" style="max-width: 130px;"
                       :class="`type-sel-${page?.type}`">
                       <option value="default">Default</option>
-                      <option value="tool">Tool</option>
-                      <option value="service">Service</option>
-                      <option value="external">External</option>
                       <option value="order">Order</option>
                     </select>
                   </div>

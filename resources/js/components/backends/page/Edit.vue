@@ -8,13 +8,19 @@ import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
 import NoPermission from '@/pages/NoPermission.vue';
 import CommonSeo from '@/pages/CommonSeo.vue';
 import { usePageStore } from '@/stores/pageStore'
+import { useLanguageStore } from '@/stores/languageStore'
 const pageStore = usePageStore();
+const languageStore = useLanguageStore();
 const router = useRouter();
 const route = useRoute();
-
+languageStore.getAllLanguage().then(() => {
+    languageStore.languages
+   
+});
 const form = reactive(new Form({
     page_name: '',
     slug: '',
+    language: '',
     page_link: '',
     introduction: '',
     description: '',
@@ -197,15 +203,16 @@ const updatePage = async () => {
                                 </div>
                                 <div class="card-body">
                                           <div class="mb-3">
-                                        <label for="type" class="form-label">Page Type</label>
-                                        <select v-model="form.type" class="form-select" id="type" required>
-                                            <option :value="'default'">Default</option>
-                                            <option :value="'tool'">Tool</option>
-                                            <option :value="'service'">Service</option>
-                                            <option :value="'external'">External</option>
-                                            <option :value="'order'">Order</option>
-                                        </select>
-                                        <HasError :form="form" field="type" />
+                                       
+                                             <label for="language" class="form-label">Language * </label>
+                                                    <v-select v-model="form.language"  
+                                                :options="languageStore.languages" label="language"
+                                                :reduce="language => language.shortname" required
+                                                id="language"
+                                                :class="{ 'is-invalid': form.errors.has('language') }" />
+                                                    
+                                                    <HasError :form="form" field="language" />
+                                               
                                     </div>
                                     <div class="mb-3">
                                         <label for="status" class="form-label">Status</label>

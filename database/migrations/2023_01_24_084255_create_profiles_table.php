@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('position')->nullable();
             $table->enum('gender', ['Male', 'Female', 'Other'])->default('Male');
             $table->string('refer_code')->nullable();
-            $table->string('country')->default('Bangladesh');
+            $table->string('country')->default('UAE');
             $table->unsignedBigInteger('division_id')->nullable();
             $table->unsignedBigInteger('district_id')->nullable();
             $table->unsignedBigInteger('thana_id')->nullable();

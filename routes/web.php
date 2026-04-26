@@ -5,11 +5,11 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\VoteController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
@@ -61,5 +61,6 @@ Route::get('category/{slug}', [CategoryController::class, 'show']);
 
 Route::get('services', [ServiceController::class, 'index']);
 Route::get('service/{slug}', [ServiceController::class, 'show']);
+Route::post('order', [OrderController::class, 'store'])->name('orderStore');
 
 Route::get('search', [SearchController::class, 'index']);
