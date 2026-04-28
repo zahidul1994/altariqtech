@@ -3,9 +3,10 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriberController;
@@ -18,15 +19,11 @@ use UniSharp\LaravelFilemanager\Lfm;
 
 include __DIR__.'/sitemap.php';
 
-// Language Switcher
 Route::get('/lang/{locale}', function (string $locale) {
-
     if (! in_array($locale, ['en', 'ar'])) {
         abort(400);
     }
-
     Session::put('locale', $locale);
-
     return redirect()->back();
 })->name('lang.switch');
 
@@ -64,3 +61,6 @@ Route::get('service/{slug}', [ServiceController::class, 'show']);
 Route::post('order', [OrderController::class, 'store'])->name('orderStore');
 
 Route::get('search', [SearchController::class, 'index']);
+
+Route::get('gallery', [GalleryController::class, 'index']);
+Route::get('gallery/{slug}', [GalleryController::class, 'show']);

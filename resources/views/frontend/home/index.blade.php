@@ -340,6 +340,55 @@
         </div>
     </section>
 
+ <section class="bg-gray-50 px-4 py-20 dark:bg-gray-900">
+        <div class="mx-auto max-w-7xl">
+            <div class="reveal mb-14 text-center">
+                <span
+                    class="mb-4 inline-block rounded-full bg-pink-100 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-pink-700 dark:bg-pink-900/40 dark:text-pink-300">
+                    {{ __('home.latest_works_badge') }}
+                </span>
+                <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+                    {{ __('home.latest_works_heading') }} <span
+                        class="gradient-text">{{ __('home.latest_works_heading_span') }}</span>
+                </h2>
+            </div>
+
+            @if($latestWorks->count())
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach($latestWorks as $work)
+                        <a href="{{ url('gallery/' . $work->slug) }}"
+                           class="reveal group rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+                            <div class="relative mb-4 h-48 overflow-hidden rounded-md">
+                                <img src="{{ $work->photo }}" alt="{{ $work->title }}"
+                                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                     loading="lazy" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-transparent"></div>
+                            </div>
+                            <h3 class="mb-1 font-display text-lg font-bold text-gray-900 transition-colors group-hover:text-pink-600 dark:text-white dark:group-hover:text-pink-400">
+                                {{ $work->title }}
+                            </h3>
+                            <p class="text-sm leading-relaxed text-gray-500 dark:text-gray-400 line-clamp-3">
+                                {!! strip_tags($work->description) !!}
+                            </p>
+                        </a>
+                    @endforeach
+                </div>
+            @else
+                <div class="py-20 text-center">
+                    <div
+                        class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-pink-100 dark:bg-pink-900/30">
+                        <svg class="h-12 w-12 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <p class="text-lg text-gray-500 dark:text-gray-400">{{ __('home.latest_works_empty') }}</p>
+                </div>
+            @endif
+        </div>
+    </section>
+        
+
     <section id="ctaSection" class="relative overflow-hidden bg-gray-950 px-4 py-24">
 
         <div class="pointer-events-none absolute inset-0">

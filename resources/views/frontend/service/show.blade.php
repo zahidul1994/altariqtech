@@ -21,12 +21,29 @@
     .order-input {
         width: 100%; border-radius: 0.75rem;
         border: 1px solid #e5e7eb; background: #f9fafb;
-        padding: 0.625rem 1rem; font-size: 0.875rem;
+        padding: 0.75rem 1rem; font-size: 1rem;
         color: #111827; transition: border 0.2s, box-shadow 0.2s; outline: none;
     }
     .order-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
     .dark .order-input { background: #1f2937; border-color: #374151; color: #f9fafb; }
     .dark .order-input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,0.2); }
+
+    .form-label {
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.375rem;
+    }
+    .dark .form-label { color: #d1d5db; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.375rem; }
+
+    @media (max-width: 640px) {
+        .order-input { font-size: 16px; /* prevent zoom on iOS */ padding: 0.875rem 1rem; }
+        .order-section-card { padding: 1.25rem !important; border-radius: 1rem !important; }
+        .order-submit-btn { font-size: 1rem; padding: 1rem !important; }
+    }
 </style>
 @endpush
 
@@ -125,73 +142,95 @@
         @endif
 
        
-        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-5 sm:p-8 order-section-card">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
                 <span class="inline-block w-1 h-6 rounded-full bg-gradient-to-b from-blue-500 to-indigo-600"></span>
                 {{ __('service.order_heading') }}
             </h2>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">{{ __('service.order_sub') }}</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">{{ __('service.order_sub') }}</p>
 
             @if(session('success'))
-            <div class="mb-6 flex items-center gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300">
-                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="mb-5 flex items-start gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 text-sm">
+                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 {{ session('success') }}
             </div>
             @endif
 
-            <form method="POST" action="{{ route('orderStore') }}">
+            @if(session('error'))
+            <div class="mb-5 flex items-start gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
+                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {{ session('error') }}
+            </div>
+            @endif
+
+            <form method="POST" action="{{ route('orderStore') }}" class="space-y-4">
                 @csrf
-
-                @if (session('success'))
-                    <div class="alert alert-success">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div class="alert alert-danger">
-                        {{ session('error') }}
-                    </div>
-                @endif
-
                 <input type="hidden" name="service_id" value="{{ $service->id }}">
                 <input type="hidden" name="service_name" value="{{ $service->service_name }}">
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_name') }} <span class="text-red-500">*</span></label>
-                        <input type="text" name="name" required placeholder="{{ __('service.placeholder_name') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->name : old('name') }}">
-                        @error('name')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                {{-- Name & Phone --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">{{ __('service.label_name') }} <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required
+                            placeholder="{{ __('service.placeholder_name') }}"
+                            class="order-input @error('name') border-red-400 @enderror"
+                            value="{{ auth()->check() ? auth()->user()->name : old('name') }}">
+                        @error('name')<p class="text-xs text-red-500 mt-0.5">{{ $message }}</p>@enderror
                     </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_phone') }} <span class="text-red-500">*</span></label>
-                        <input type="tel" name="phone" required placeholder="{{ __('service.placeholder_phone') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->phone : old('phone') }}">
-                        @error('phone')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                    <div class="form-group">
+                        <label class="form-label">{{ __('service.label_phone') }} <span class="text-red-500">*</span></label>
+                        <input type="tel" name="phone" required
+                            placeholder="{{ __('service.placeholder_phone') }}"
+                            class="order-input @error('phone') border-red-400 @enderror"
+                            value="{{ auth()->check() ? auth()->user()->phone : old('phone') }}">
+                        @error('phone')<p class="text-xs text-red-500 mt-0.5">{{ $message }}</p>@enderror
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_email') }}</label>
-                    <input type="email" name="email" placeholder="{{ __('service.placeholder_email') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->email : old('email') }}">
+                {{-- Email --}}
+                <div class="form-group">
+                    <label class="form-label">{{ __('service.label_email') }}</label>
+                    <input type="email" name="email"
+                        placeholder="{{ __('service.placeholder_email') }}"
+                        class="order-input"
+                        value="{{ auth()->check() ? auth()->user()->email : old('email') }}">
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_budget') }} <span class="text-red-500">*</span></label>
-                    <input type="number" name="budget" required placeholder="{{ __('service.placeholder_budget') }}" class="order-input" value="{{ old('budget') }}" min="{{ $service->minimum_price }}">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_location') }}</label>
-                    <input type="text" name="location" placeholder="{{ __('service.placeholder_location') }}" class="order-input" value="{{ auth()->check() ? auth()->user()->location : old('location') }}">
+                {{-- Budget & Location --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">{{ __('service.label_budget') }} <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-semibold pointer-events-none">$</span>
+                            <input type="number" name="budget" required
+                                placeholder="{{ __('service.placeholder_budget') }}"
+                                class="order-input pl-7 @error('budget') border-red-400 @enderror"
+                                value="{{ old('budget') }}"
+                                min="{{ $service->minimum_price }}">
+                        </div>
+                        @error('budget')<p class="text-xs text-red-500 mt-0.5">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">{{ __('service.label_location') }}</label>
+                        <input type="text" name="location"
+                            placeholder="{{ __('service.placeholder_location') }}"
+                            class="order-input"
+                            value="{{ auth()->check() ? auth()->user()->location : old('location') }}">
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">{{ __('service.label_message') }} <span class="text-red-500">*</span></label>
-                    <textarea name="message" required rows="4" placeholder="{{ __('service.placeholder_message') }}" class="order-input resize-none">{{ old('message') }}</textarea>
-                    @error('message')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+                {{-- Message --}}
+                <div class="form-group">
+                    <label class="form-label">{{ __('service.label_message') }} <span class="text-red-500">*</span></label>
+                    <textarea name="message" required rows="4"
+                        placeholder="{{ __('service.placeholder_message') }}"
+                        class="order-input resize-none @error('message') border-red-400 @enderror">{{ old('message') }}</textarea>
+                    @error('message')<p class="text-xs text-red-500 mt-0.5">{{ $message }}</p>@enderror
                 </div>
 
                 <button type="submit"
-                    class="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+                    class="order-submit-btn w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-500/25 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     {{ __('service.btn_submit_order') }}
                 </button>

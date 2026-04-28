@@ -26,7 +26,7 @@
                     <i class="fas fa-shopping-cart text-sm"></i>
                     <span>{{ __('navbar.services') }}</span>
                 </a>
-                  <a href="{{ url('page/gallery') }}"
+                  <a href="{{ url('/gallery') }}"
                     class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
                     <i class="fas fa-image text-sm"></i>
                     <span>{{ __('navbar.gallery') }}</span>

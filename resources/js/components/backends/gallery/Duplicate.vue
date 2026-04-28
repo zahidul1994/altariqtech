@@ -5,6 +5,7 @@ import moment from 'moment'
 import { toast } from 'vue3-toastify';
 import { useRouter, useRoute } from 'vue-router';
 import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
+import MultiplePhoto from '@/components/backends/gallery/MultiplePhoto.vue';
 import NoPermission from '@/pages/NoPermission.vue';
 import CommonSeo from '@/pages/CommonSeo.vue';
 import { useGalleryStore } from '@/stores/galleryStore'
@@ -20,6 +21,7 @@ languageStore.getAllLanguage().then(() => {
 const form = reactive(new Form({
     title: '',
     slug: '',
+    oldPhotos: [],
     images: [],
     introduction: '',
     description: '',
@@ -40,31 +42,43 @@ galleryStore.editGallery(route.params.id).then(() => {
 
     if (galleryStore.gallery.keyword) {
         form.keyword = galleryStore.gallery.keyword.split(',');
+    }   
+           if (galleryStore.gallery.images) {
+        try {
+            const parsedPhotos = JSON.parse(galleryStore.gallery.images);
+            if (Array.isArray(parsedPhotos)) {
+                form.oldPhotos = parsedPhotos;
+            } else {
+                form.oldPhotos = [];
+            }
+        } catch (error) {
+            form.images = [];
+            form.oldPhotos = [];
+        }
+    } else {
+        form.oldPhotos = [];
+        form.images = [];
     }
-
-    form.images = normalizeImages(galleryStore.gallery.images);
+        
 });
 
-const addImageUrls = () => {
-    // same as form.photo: string
-    form.images.push('');
+
+const updateImage = () => {
+    return form.photo;
 };
 
-const removeImage = (index) => {
-    form.images.splice(index, 1);
-};
 
-const changeMultiplePhoto = (event, index) => {
+const changePhoto = (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
     reader.onload = (e) => {
-        // same as form.photo => base64 string
-        form.images[index] = e.target.result;
+        form.photo = e.target.result;
     };
     reader.readAsDataURL(file);
 };
+
 
 const DuplicateGallery = async () => {
     try {
@@ -96,48 +110,6 @@ const makeSlug = (text) => {
     }
 };
 
-const normalizeImages = (raw) => {
-    if (!raw) return [];
-
-    // already array
-    if (Array.isArray(raw)) {
-        return raw
-            .map((img) => {
-                if (typeof img === 'string') return img;
-                if (img && typeof img === 'object') return img.url || img.path || '';
-                return '';
-            })
-            .filter(Boolean);
-    }
-
-    // string (json / single url / comma-separated)
-    if (typeof raw === 'string') {
-        const val = raw.trim();
-        if (!val) return [];
-
-        // try json first
-        try {
-            const parsed = JSON.parse(val);
-            return normalizeImages(parsed);
-        } catch (_) {
-           
-            if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('/')) {
-                return [val];
-            }
-
-            // fallback comma-separated
-            return val.split(',').map(v => v.trim()).filter(Boolean);
-        }
-    }
-
-    // object fallback
-    if (typeof raw === 'object') {
-        const one = raw.url || raw.path || '';
-        return one ? [one] : [];
-    }
-
-    return [];
-};
 
 </script>
 
@@ -201,42 +173,8 @@ const normalizeImages = (raw) => {
                                             <HasError :form="form" field="introduction" />
                                         </div>
 
-                                        <!-- Multiple Image Upload -->
                                         <div class="col-md-12 mb-3">
-                                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                                <label class="form-label mb-0">Gallery Images</label>
-                                                <button type="button" class="btn btn-sm btn-outline-primary" @click="addImageUrls">
-                                                    <i class="fas fa-plus me-1"></i> Add Image
-                                                </button>
-                                            </div>
-                                            <HasError :form="form" field="images" />
-
-                                            <div v-for="(image, index) in form.images" :key="index" class="border rounded p-3 mb-2">
-                                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                                    <span class="fw-semibold text-muted small">Image {{ index + 1 }}</span>
-                                                    <button type="button" class="btn btn-sm btn-outline-danger" @click="removeImage(index)">
-                                                        <i class="fas fa-times"></i>
-                                                    </button>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-12 mb-2">
-                                                        <label class="form-label small">Upload File</label>
-                                                        <input type="file" class="form-control form-control-sm"
-                                                            @change="changeMultiplePhoto($event, index)" accept="image/*">
-                                                    </div>
-                                                    
-                                                </div>
-                                                <div v-if="image" class="mt-2 text-center">
-                                                    <img :src="image" alt="Preview"
-                                                        class="img-fluid rounded border"
-                                                        style="max-height: 150px; object-fit: cover;">
-                                                </div>
-                                            </div>
-
-                                            <div v-if="form.images.length === 0" class="text-center py-3 border rounded text-muted">
-                                                <i class="fas fa-images fa-2x mb-2"></i>
-                                                <p class="mb-0 small">No images added. Click "Add Image" to start.</p>
-                                            </div>
+                                           <MultiplePhoto :form="form" :HasError="HasError" />
                                         </div>
 
                                     </div>

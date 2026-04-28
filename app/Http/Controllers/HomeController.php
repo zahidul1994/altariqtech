@@ -3,11 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\Helper;
-use App\Models\Blog;
-use App\Models\Page;
+use App\Models\Gallery;
 use App\Models\Service;
 use App\Models\Slider;
-use App\Models\Subscriber;
 use App\Service\SeoService;
 use Illuminate\Http\Request;
 
@@ -29,7 +27,8 @@ class HomeController extends Controller
             SeoService::indexSeo($data, $path);
             $sliders = Slider::whereStatus(1)->inRandomOrder()->get();
             $services = Service::whereStatus(1)->whereLanguage(app()->getLocale())->get();
-             return view('frontend.home.index', compact('sliders', 'services'));
+            $latestWorks=Gallery::whereStatus(1)->whereLanguage(app()->getLocale())->latest()->take(8)->get();
+             return view('frontend.home.index', compact('sliders', 'services', 'latestWorks'));
         } else {
             return abort(404);
         }

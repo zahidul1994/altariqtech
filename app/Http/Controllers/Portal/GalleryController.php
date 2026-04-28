@@ -85,10 +85,11 @@ class GalleryController extends Controller
             $request->merge(['keyword' => implode(',', $keyword)]);
         }
         $photos=array();
-        $images = $request->images;
-        foreach ($images as $index => $image) {
-            $photos[] = ImageService::ajaxImageStore($image);       
-                
+        $imagesData = $request->input('images', []);
+        if(is_array($imagesData)){
+            for ($i = 0; $i < count($imagesData); $i++) {
+                $photos[] = ImageService::ajaxImageStore($imagesData[$i]['encoded']);
+            };
         }
         $slug = Generate::Bnslug($request->slug);
         $path = url('/gallery/' . $slug);
@@ -169,15 +170,15 @@ class GalleryController extends Controller
         }
 
          $photos=array();
-        $images = $request->images;
-        foreach ($images as $index => $image) {
-            $photos[] = ImageService::ajaxImageStore($image);      
-                
-        }
+         $newImage=array();
+        $imagesData = $request->input('images', []);
+            for ($i = 0; $i < count($imagesData); $i++) {
+                $newImage[] = ImageService::ajaxImageStore($imagesData[$i]['encoded']);
+            };
         $slug = Generate::Bnslug($request->slug);
         $path = url('/gallery/' . $slug);
         $schema = $this->makeSchemaMarkup($request->all(), $path);
-
+$photos = array_merge($list->images ? json_decode($list->images, true) : [], $newImage);
         try {
             DB::beginTransaction();
            
@@ -221,7 +222,7 @@ class GalleryController extends Controller
     public function destroy($id)
     {
         try {
-            $gallery = Service::findOrFail($id);
+            $gallery = Gallery::findOrFail($id);
             $gallery->delete();
             return response()->json([
                 'success' => true,
@@ -273,5 +274,28 @@ class GalleryController extends Controller
         ];
 
         return json_encode($schema);
+    }
+
+
+    public function deleteGalleryPhoto(Request $request)
+    {
+        $photo = $request->input('photo');
+        try {
+            $gallery = Gallery::whereJsonContains('images', $photo)->first();
+            if ($gallery) {
+                $photos = json_decode($gallery->images, true);
+                if (($key = array_search($photo, $photos)) !== false) {
+                    unset($photos[$key]);
+                    $gallery->images = json_encode(array_values($photos));
+                    $gallery->save();
+                    ImageService::deleteImage($photo);
+                    return response()->json(['message' => 'Photo deleted successfully']);
+                }
+            }
+            return response()->json(['message' => 'Photo not found'], 404);
+        } catch (Exception $e) {
+            Log::error('Error deleting photo: ' . $e->getMessage());
+            return response()->json(['message' => 'An error occurred while deleting the photo'], 500);
+        }
     }
 }

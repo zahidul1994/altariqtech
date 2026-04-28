@@ -105,8 +105,9 @@ Route::group(['as' => 'portal.', 'middleware' => ['auth']], function () {
     Route::get('all-customer', [OrderController::class, 'allCustomer']);
 
         Route::resource('gallery', GalleryController::class);
-    Route::get('duplicate-gallery/{id}', [GalleryController::class, 'duplicate']);
-    Route::get('all-gallery', [GalleryController::class, 'allGallery']);
+    Route::get('duplicate-gallery/{id}', [GalleryController::class, 'duplicate'])->name('duplicateGallery');
+    Route::post('delete-gallery-photo', [GalleryController::class, 'deleteGalleryPhoto'])->name('deleteGalleryPhoto');
+    Route::get('all-gallery', [GalleryController::class, 'allGallery'])->name('allGallery');
 
 
 });

@@ -40,6 +40,11 @@ return [
     'feature_secure_desc'    => 'Reliable manpower for homes, offices, and sites.',
     'feature_support'        => '24/7 Assistance',
     'feature_support_desc'   => 'Our support team is available whenever you need help.',
+    //latest works
+    'latest_works_badge'     => 'Latest Works',
+    'latest_works_heading'   => 'Our',
+    'latest_works_heading_span'=> 'Recent Projects',
+    'latest_works_empty'     => 'No recent works available.',
 
     // CTA section
     'cta_badge'              => '🚀 Ready to get started?',
