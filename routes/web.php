@@ -56,7 +56,7 @@ Route::get('/author/{username}', [UserController::class, 'author'])->name('autho
 Route::get('categories', [CategoryController::class, 'index']);
 Route::get('category/{slug}', [CategoryController::class, 'show']);
 
-Route::get('services', [ServiceController::class, 'index']);
+Route::get('service', [ServiceController::class, 'index']);
 Route::get('service/{slug}', [ServiceController::class, 'show']);
 Route::post('order', [OrderController::class, 'store'])->name('orderStore');
 

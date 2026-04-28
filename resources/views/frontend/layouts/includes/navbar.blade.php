@@ -21,7 +21,7 @@
                     <span>{{ __('navbar.home') }}</span>
                 </a>
               
-              <a href="{{ url('services') }}"
+              <a href="{{ url('service') }}"
                     class="nav-link inline-flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
                     <i class="fas fa-shopping-cart text-sm"></i>
                     <span>{{ __('navbar.services') }}</span>
@@ -146,7 +146,7 @@
 
     
 
-        <a href="{{{ url('/services') }}}"
+        <a href="{{{ url('/service') }}}"
             class="bottom-nav-item -mt-6 flex flex-1 flex-col items-center justify-center py-2">
             <div
                 class="mb-1 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-purple-600 shadow-lg">
@@ -164,11 +164,7 @@
         </a>
 
 
-        <a href="{{ url('/login') }}"
-            class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
-            <i class="fas fa-lock mb-1 text-xl"></i>
-            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.login') }}</span>
-        </a>
+       
 
     </div>
 </nav>
