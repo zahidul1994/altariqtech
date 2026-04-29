@@ -4,9 +4,9 @@
             <div class="md:col-span-2">
                 <div class="flex items-center space-x-2 mb-4">
                     <div class="w-8 h-8 bg-gradient-to-br from-white-600 to-purple-600 rounded-lg flex items-center justify-center">
-                      <img src="{{ Storage::url(@Helper::setting()->favicon) }}" alt="{{@Helper::setting()->website_name}}" class="text-white text-sm">
+                      <img src="{{ Helper::setting()->logo }}" alt="{{ Helper::setting()->website_name }}" class="text-white text-sm">
                     </div>
-                    <span class="text-xl font-bold">{{@Helper::setting()->website_name}}</span>
+                    <span class="text-xl font-bold">{{ Helper::setting()->website_name }}</span>
                 </div>
                 <p class="text-gray-400 mb-6">
                     {{ @Helper::setting()->footer_information }}
@@ -99,7 +99,7 @@
 })();
 </script>
 
-<!-- ══ Floating WhatsApp Button (global) ══ -->
+
 <style>
     #wa-float {
         position: fixed;
