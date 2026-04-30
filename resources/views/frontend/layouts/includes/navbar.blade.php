@@ -5,12 +5,11 @@
             <!-- Logo -->
             <a href="{{ url('/') }}" class="group flex items-center space-x-2">
                 <div id="logoIcon"
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-purple-600">
-                    <img src="{{ (@Helper::setting()->logo) }}"
-                        alt="{{ @Helper::setting()->website_name }}" class="text-sm text-white">
+                    class="flex h-8 w-8 items-center justify-center rounded-lg">
+                    <img src="{{ Storage::url(@Helper::setting()->logo) }}"
+                        alt="{{Helper::setting()->website_name }}" class="img-fluid">
                 </div>
-                <span
-                    class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-xl font-bold text-transparent">{{ @Helper::setting()->website_name }}</span>
+               
             </a>
 
             <!-- Desktop Menu -->

@@ -3,10 +3,10 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div class="md:col-span-2">
                 <div class="flex items-center space-x-2 mb-4">
-                    <div class="w-8 h-8 bg-gradient-to-br from-white-600 to-purple-600 rounded-lg flex items-center justify-center">
-                      <img src="{{ Helper::setting()->logo }}" alt="{{ Helper::setting()->website_name }}" class="text-white text-sm">
+                    <div class="w-8 h-8  rounded-lg flex items-center justify-center">
+                      <img src="{{ Storage::url(@Helper::setting()->logo) }}" alt="{{ @Helper::setting()->website_name }}" class="img-fluid">
                     </div>
-                    <span class="text-xl font-bold">{{ Helper::setting()->website_name }}</span>
+                    
                 </div>
                 <p class="text-gray-400 mb-6">
                     {{ @Helper::setting()->footer_information }}
@@ -68,8 +68,8 @@
     id="scrollToTop"
     title="Back to top"
     aria-label="Scroll to top"
-    class="fixed bottom-8 right-8 z-50 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg hover:shadow-purple-500/40"
-    style="width:48px; height:48px; opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity 0.3s ease, transform 0.3s ease; display:grid; place-items:center;"
+    class="hidden lg:grid fixed bottom-8 right-8 z-50 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg hover:shadow-purple-500/40 place-items-center"
+    style="width:48px; height:48px; opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity 0.3s ease, transform 0.3s ease;"
 >
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="display:block; margin:auto;">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>

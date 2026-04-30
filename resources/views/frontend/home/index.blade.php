@@ -2,14 +2,11 @@
 
 @push('css')
     <style>
-        .carousel-slide {
-            display: none;
-        }
+        /* ── Carousel ── */
+        .carousel-slide { display: none; }
+        .carousel-slide.active { display: block; }
 
-        .carousel-slide.active {
-            display: block;
-        }
-
+        /* ── Gradient text ── */
         .gradient-text {
             background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
             -webkit-background-clip: text;
@@ -17,80 +14,83 @@
             background-clip: text;
         }
 
+        /* ── Parallax hero layer ── */
+        #heroParallaxBg {
+            will-change: transform;
+            transition: transform 0.05s linear;
+        }
+
+        /* ── Blob ── */
         @keyframes blobMove {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33%      { transform: translate(30px,-20px) scale(1.05); }
+            66%      { transform: translate(-20px,10px) scale(0.97); }
+        }
+        .blob       { animation: blobMove 8s ease-in-out infinite; }
+        .blob-delay { animation-delay: 3s; }
 
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
+        /* ── Service card ── */
+        .service-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+        .service-card:hover { transform: translateY(-8px); }
 
-            33% {
-                transform: translate(30px, -20px) scale(1.05);
-            }
-
-            66% {
-                transform: translate(-20px, 10px) scale(0.97);
-            }
+        /* ── Stats glass card ── */
+        .stat-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 1rem;
+            padding: 1.25rem 0.75rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.25);
         }
 
-        .blob {
-            animation: blobMove 8s ease-in-out infinite;
+        /* ── Counter number ── */
+        @keyframes countFadeIn {
+            from { opacity:0; transform:translateY(10px); }
+            to   { opacity:1; transform:translateY(0); }
         }
+        .counter-num { animation: countFadeIn 0.6s ease forwards; }
 
-        .blob-delay {
-            animation-delay: 3s;
-        }
-
-        .service-card {
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-6px);
-        }
-
-        @keyframes countUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .stat-value {
-            animation: countUp 0.6s ease forwards;
-        }
-
+        /* ── Shimmer button ── */
         @keyframes shimmer {
-            0% {
-                background-position: -200% center;
-            }
-
-            100% {
-                background-position: 200% center;
-            }
+            0%   { background-position: -200% center; }
+            100% { background-position:  200% center; }
         }
-
         .shimmer-btn {
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+            background: linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899,#3b82f6);
             background-size: 200% auto;
             animation: shimmer 3s linear infinite;
         }
 
+        /* ── Reveal on scroll ── */
         .reveal {
             opacity: 0;
             transform: translateY(40px);
             transition: opacity 0.7s ease, transform 0.7s ease;
         }
-
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* ── Mobile: add bottom padding so content isn't behind bottom nav ── */
+        @media (max-width: 1023px) {
+            body { padding-bottom: 4.5rem; }
+        }
+
+        /* ── Mobile hero min-height fix ── */
+        @media (max-width: 480px) {
+            #heroCarousel { min-height: 220px !important; }
+        }
+
+        /* ── Feature icon hover ── */
+        .feature-icon {
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .group:hover .feature-icon { transform: scale(1.18) rotate(-6deg); }
     </style>
 @endpush
 
@@ -165,22 +165,29 @@
         </div>
     </section>
 
-    <section class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 px-4 py-8">
-        <div class="mx-auto max-w-5xl">
-            <div class="grid grid-cols-2 gap-6 text-center text-white md:grid-cols-4">
+    {{-- ═══ Stats / Counter Section ═══ --}}
+    <section id="statsSection" class="relative bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 px-4 py-12 overflow-hidden">
+        {{-- decorative orbs --}}
+        <div class="pointer-events-none absolute -top-16 -left-16 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-5xl">
+            <div class="grid grid-cols-2 gap-4 text-center text-white md:grid-cols-4 md:gap-6">
                 @php
                     $stats = [
-                        ['value' => '5+', 'label' => __('home.stat_years'), 'icon' => '🏆'],
-                        ['value' => '200+', 'label' => __('home.stat_projects'), 'icon' => '🚀'],
-                        ['value' => '50+', 'label' => __('home.stat_clients'), 'icon' => '😊'],
-                        ['value' => '24/7', 'label' => __('home.stat_support'), 'icon' => '🛡️'],
+                        ['num' => 5,   'suffix' => '+',   'label' => __('home.stat_years'),    'icon' => '🏆'],
+                        ['num' => 200, 'suffix' => '+',   'label' => __('home.stat_projects'),  'icon' => '🚀'],
+                        ['num' => 50,  'suffix' => '+',   'label' => __('home.stat_clients'),   'icon' => '😊'],
+                        ['num' => 0,   'suffix' => '24/7','label' => __('home.stat_support'),   'icon' => '🛡️'],
                     ];
                 @endphp
                 @foreach ($stats as $stat)
-                    <div class="stat-value">
-                        <div class="mb-1 text-2xl">{{ $stat['icon'] }}</div>
-                        <div class="font-display text-3xl font-black tracking-tight md:text-4xl">{{ $stat['value'] }}</div>
-                        <div class="mt-1 text-sm font-medium text-white/80">{{ $stat['label'] }}</div>
+                    <div class="stat-card">
+                        <div class="mb-2 text-3xl">{{ $stat['icon'] }}</div>
+                        <div class="counter-num font-display text-3xl font-black tracking-tight md:text-4xl"
+                             data-target="{{ $stat['num'] }}"
+                             data-suffix="{{ $stat['suffix'] }}">{{ $stat['num'] > 0 ? '0' : $stat['suffix'] }}</div>
+                        <div class="mt-1 text-xs font-semibold uppercase tracking-wider text-white/75">{{ $stat['label'] }}</div>
                     </div>
                 @endforeach
             </div>
@@ -427,63 +434,90 @@
 
 @push('js')
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
 
-            const revealEls = document.querySelectorAll('.reveal');
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) {
-                        e.target.classList.add('visible');
-                        io.unobserve(e.target);
+        /* ── 1. Reveal on scroll ── */
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        /* ── 2. Animated Number Counter ── */
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            if (!target) { el.textContent = suffix; return; }
+            const duration = 1800;
+            const step = Math.ceil(target / (duration / 16));
+            let current = 0;
+            const tick = setInterval(() => {
+                current = Math.min(current + step, target);
+                el.textContent = current + suffix;
+                if (current >= target) clearInterval(tick);
+            }, 16);
+        }
+        const counterIO = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    animateCounter(e.target);
+                    counterIO.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('.counter-num[data-target]').forEach(el => counterIO.observe(el));
+
+        /* ── 3. Hero Parallax ── */
+        const heroSection = document.getElementById('hero');
+        const activeSlideImg = () => document.querySelector('.carousel-slide.active img');
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!heroSection) return;
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrolled = window.scrollY;
+                    const img = activeSlideImg();
+                    if (img && scrolled < heroSection.offsetHeight) {
+                        img.style.transform = 'translateY(' + (scrolled * 0.35) + 'px) scale(1.05)';
                     }
+                    ticking = false;
                 });
-            }, {
-                threshold: 0.12
-            });
-            revealEls.forEach(el => io.observe(el));
-
-            const slides = document.querySelectorAll('.carousel-slide');
-            const dots = document.querySelectorAll('.dot');
-            const prevBtn = document.getElementById('heroPrev');
-            const nextBtn = document.getElementById('heroNext');
-            if (!slides.length) return;
-
-            let current = 0,
-                timer;
-
-            function goTo(n) {
-                slides[current].classList.remove('active');
-                dots[current]?.classList.replace('bg-white', 'bg-white/40');
-                dots[current]?.classList.remove('scale-125');
-                current = (n + slides.length) % slides.length;
-                slides[current].classList.add('active');
-                dots[current]?.classList.replace('bg-white/40', 'bg-white');
-                dots[current]?.classList.add('scale-125');
+                ticking = true;
             }
+        }, { passive: true });
 
-            function startAuto() {
-                timer = setInterval(() => goTo(current + 1), 5000);
-            }
+        /* ── 4. Hero Carousel ── */
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots   = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('heroPrev');
+        const nextBtn = document.getElementById('heroNext');
+        if (!slides.length) return;
+        let current = 0, timer;
 
-            function resetAuto() {
-                clearInterval(timer);
-                startAuto();
-            }
+        function goTo(n) {
+            // reset parallax on previous slide
+            const prevImg = slides[current].querySelector('img');
+            if (prevImg) prevImg.style.transform = '';
+            slides[current].classList.remove('active');
+            dots[current]?.classList.replace('bg-white', 'bg-white/40');
+            dots[current]?.classList.remove('scale-125');
+            current = (n + slides.length) % slides.length;
+            slides[current].classList.add('active');
+            dots[current]?.classList.replace('bg-white/40', 'bg-white');
+            dots[current]?.classList.add('scale-125');
+        }
 
-            prevBtn?.addEventListener('click', () => {
-                goTo(current - 1);
-                resetAuto();
-            });
-            nextBtn?.addEventListener('click', () => {
-                goTo(current + 1);
-                resetAuto();
-            });
-            dots.forEach(d => d.addEventListener('click', () => {
-                goTo(+d.dataset.dot);
-                resetAuto();
-            }));
+        function startAuto() { timer = setInterval(() => goTo(current + 1), 5000); }
+        function resetAuto()  { clearInterval(timer); startAuto(); }
 
-            startAuto();
-        });
+        prevBtn?.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+        nextBtn?.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+        dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.dot); resetAuto(); }));
+        startAuto();
+    });
     </script>
 @endpush

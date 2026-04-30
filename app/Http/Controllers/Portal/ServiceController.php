@@ -177,9 +177,10 @@ class ServiceController extends Controller
             $list->slug = $slug;
             $list->introduction = $request->introduction;
             $list->description = $request->description;
-            if (filled($request->photo)) {
+             if (filled($request->photo) && $request->photo != $list->photo) {
                 $list->photo =  ImageService::ajaxImageStore($request->photo);
-            } else {
+            }
+             if(filled($request->photo_url)) {
                 $list->photo = $request->photo_url;
             }
             $list->faqs = json_encode($request->faqs);

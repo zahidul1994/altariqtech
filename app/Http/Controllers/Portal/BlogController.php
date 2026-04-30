@@ -162,13 +162,12 @@ class BlogController extends Controller
             $list->slug = $slug;
             $list->introduction = $request->introduction;
             $list->description = $request->description;
-            if ($list->photo !== $request->photo) {
+            if (filled($request->photo) && $request->photo != $list->photo) {
                 $list->photo =  ImageService::ajaxImageStore($request->photo);
             }
-            if (filled($request->photo_url)) {
-                ImageService::deleteImage($list->photo);
+             if(filled($request->photo_url)) {
                 $list->photo = $request->photo_url;
-            }
+            }        
 
             $list->publish_date = $request->publish_date;
             $list->meta_title = $request->meta_title ?: $request->title;
