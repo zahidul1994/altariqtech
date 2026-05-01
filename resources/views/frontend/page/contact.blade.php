@@ -108,7 +108,7 @@
                             </div>
                         </div>
                         
-                        <form id="contactForm" method="POST" class="space-y-6">
+                        <form id="contactForm"  class="space-y-6">
                             @csrf
                             
                             <!-- Name -->
@@ -235,7 +235,7 @@
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">{{ __('contact.phone') }}</h3>
                                     <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-                                       <a href="tel:{{ @Helper::setting()->office_phone ?? '+৮৮০ ১৭xxxxxxxx' }}">{{ @Helper::setting()->office_phone ?? '+৮৮০ ১৭xxxxxxxx' }}</a><br>
+                                       <a href="tel:{{ @Helper::setting()->office_phone ?? 'xxxxxxxx' }}">{{ @Helper::setting()->office_phone ?? '+৮৮০ ১৭xxxxxxxx' }}</a><br>
                                         <span class="text-sm">{{ __('contact.office_hours') }}</span>
                                     </p>
                                 </div>
@@ -427,98 +427,70 @@
 
 @push('js')
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    // Hero Section Animations
-    gsap.from('#heroBadge', {
-        scale: 0,
-        opacity: 0,
-        duration: 0.6,
-        ease: 'back.out(1.7)'
-    });
+document.addEventListener('DOMContentLoaded', function () {
 
-    gsap.from('.container h1', {
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        delay: 0.2
-    });
+    // ── GSAP Animations (run only when GSAP is available) ──────────────────
+    (function waitForGsap() {
+        if (typeof window.gsap === 'undefined') {
+            return setTimeout(waitForGsap, 50);
+        }
+        const gsap = window.gsap;
 
-    gsap.from('.container p', {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        delay: 0.4
-    });
+        gsap.from('#heroBadge', { scale: 0, opacity: 0, duration: 0.6, ease: 'back.out(1.7)' });
+        gsap.from('.container h1', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.2 });
+        gsap.from('.container p', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.4 });
+        gsap.from('.form-group', { x: -50, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', delay: 0.6 });
+    })();
 
-    // Form Animation with stagger
-    gsap.from('.form-group', {
-        x: -50,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: 'power2.out',
-        delay: 0.6
-    });
-
-    // Modal functionality
-    const chatModal = $('#chatModal');
+    // ── Modal functionality ─────────────────────────────────────────────────
+    const chatModal        = $('#chatModal');
     const openChatModalBtn = $('#openChatModal');
-    const closeChatModalBtn = $('#closeChatModal');
-    const modalOverlay = chatModal.find('.modal-overlay');
+    const closeChatModalBtn= $('#closeChatModal');
+    const modalOverlay     = chatModal.find('.modal-overlay');
 
-    // Open modal
-    openChatModalBtn.on('click', function() {
+    openChatModalBtn.on('click', function () {
         chatModal.removeClass('hidden');
         $('body').css('overflow', 'hidden');
     });
 
-    // Close modal
     const closeModal = () => {
-        gsap.to('.modal-content', {
-            y: 100,
-            opacity: 0,
-            duration: 0.3,
-            ease: 'power2.in',
-            onComplete: () => {
-                chatModal.addClass('hidden');
-                $('body').css('overflow', '');
-            }
-        });
+        if (typeof window.gsap !== 'undefined') {
+            window.gsap.to('.modal-content', {
+                y: 100, opacity: 0, duration: 0.3, ease: 'power2.in',
+                onComplete: () => { chatModal.addClass('hidden'); $('body').css('overflow', ''); }
+            });
+        } else {
+            chatModal.addClass('hidden');
+            $('body').css('overflow', '');
+        }
     };
 
     closeChatModalBtn.on('click', closeModal);
     modalOverlay.on('click', closeModal);
-
-    // Close on ESC key
-    $(document).on('keydown', function(e) {
-        if (e.key === 'Escape' && !chatModal.hasClass('hidden')) {
-            closeModal();
-        }
+    $(document).on('keydown', function (e) {
+        if (e.key === 'Escape' && !chatModal.hasClass('hidden')) closeModal();
     });
 
-    // jQuery AJAX Form Submission
-    const contactForm = $('#contactForm');
-    const submitBtn = $('#submitBtn');
-    const btnText = $('#btnText');
-    const btnLoading = $('#btnLoading');
-    const successMessage = $('#successMessage');
-    const errorMessage = $('#errorMessage');
+    // ── Contact Form AJAX Submission ────────────────────────────────────────
+    const contactForm        = $('#contactForm');
+    const submitBtn          = $('#submitBtn');
+    const btnText            = $('#btnText');
+    const btnLoading         = $('#btnLoading');
+    const successMessage     = $('#successMessage');
+    const errorMessage       = $('#errorMessage');
     const successMessageText = $('#successMessageText');
-    const errorMessageText = $('#errorMessageText');
+    const errorMessageText   = $('#errorMessageText');
 
-    // Clear error messages on input
-    $('input, textarea').on('input', function() {
-        const errorSpan = $(this).parent().find('.error-message');
-        errorSpan.addClass('hidden').text('');
+    // Clear field errors on input
+    $('input, textarea').on('input', function () {
+        $(this).parent().find('.error-message').addClass('hidden').text('');
         $(this).removeClass('border-red-500 dark:border-red-500');
     });
 
-    contactForm.on('submit', function(e) {
+    contactForm.on('submit', function (e) {
         e.preventDefault();
 
-        // Clear previous messages
+        // Hide previous messages
         successMessage.addClass('hidden');
         errorMessage.addClass('hidden');
         $('.error-message').addClass('hidden').text('');
@@ -530,104 +502,82 @@ document.addEventListener('DOMContentLoaded', () => {
         btnLoading.removeClass('hidden').addClass('flex');
 
         $.ajax({
-            type: "POST",
-            url: "{{ url('contact-store') }}",
-            data: {
-                _token: '{{ csrf_token() }}',
-                name: $('#name').val(),
-                email: $('#email').val(),
-                phone: $('#phone').val(),
+            type    : 'POST',
+            url     : '{{ url('/contact-store') }}',
+            headers : { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            data    : {
+                name   : $('#name').val(),
+                email  : $('#email').val(),
+                phone  : $('#phone').val(),
                 subject: $('#subject').val(),
                 message: $('#message').val()
             },
-            dataType: "json",
-            success: function(response) {
+            dataType: 'json',
+
+            success: function (response) {
                 if (response.success) {
-                    // Success
                     successMessageText.text(response.message || '{{ __("contact.message_sent_successfully") }}');
                     successMessage.removeClass('hidden');
-                    
-                    // Animate success message
-                    gsap.from(successMessage[0], {
-                        y: -20,
-                        opacity: 0,
-                        duration: 0.5,
-                        ease: 'power2.out'
-                    });
 
-                    // Reset form
+                    if (typeof window.gsap !== 'undefined') {
+                        window.gsap.from(successMessage[0], { y: -20, opacity: 0, duration: 0.5, ease: 'power2.out' });
+                    }
+
                     contactForm[0].reset();
-
-                    // Scroll to success message
                     successMessage[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-                    // Hide success message after 5 seconds
                     setTimeout(() => {
-                        gsap.to(successMessage[0], {
-                            opacity: 0,
-                            duration: 0.5,
-                            onComplete: () => {
-                                successMessage.addClass('hidden');
-                                gsap.set(successMessage[0], { opacity: 1 });
-                            }
-                        });
+                        if (typeof window.gsap !== 'undefined') {
+                            window.gsap.to(successMessage[0], {
+                                opacity: 0, duration: 0.5,
+                                onComplete: () => { successMessage.addClass('hidden'); window.gsap.set(successMessage[0], { opacity: 1 }); }
+                            });
+                        } else {
+                            successMessage.addClass('hidden');
+                        }
                     }, 5000);
+
                 } else {
                     errorMessageText.text(response.message || '{{ __("contact.an_error_occurred") }}');
                     errorMessage.removeClass('hidden');
-                    
-                    gsap.from(errorMessage[0], {
-                        y: -20,
-                        opacity: 0,
-                        duration: 0.5,
-                        ease: 'power2.out'
-                    });
+                    if (typeof window.gsap !== 'undefined') {
+                        window.gsap.from(errorMessage[0], { y: -20, opacity: 0, duration: 0.5, ease: 'power2.out' });
+                    }
                 }
             },
-            error: function(xhr) {
+
+            error: function (xhr) {
                 if (xhr.status === 422) {
-                    // Validation errors
                     const errors = xhr.responseJSON.errors;
-                    
-                    $.each(errors, function(key, value) {
-                        const input = $('#' + key);
+                    $.each(errors, function (key, value) {
+                        const input     = $('#' + key);
                         const errorSpan = input.parent().find('.error-message');
-                        
                         errorSpan.text(value[0]).removeClass('hidden');
                         input.addClass('border-red-500 dark:border-red-500');
-                        
-                        // Shake animation
-                        gsap.to(input[0], {
-                            x: [-10, 10, -10, 10, 0],
-                            duration: 0.4,
-                            ease: 'power2.inOut'
-                        });
+                        if (typeof window.gsap !== 'undefined') {
+                            window.gsap.to(input[0], { x: [-10, 10, -10, 10, 0], duration: 0.4, ease: 'power2.inOut' });
+                        }
                     });
-
                     errorMessageText.text('{{ __("contact.please_fill_all_required_fields") }}');
                 } else {
                     errorMessageText.text(xhr.responseJSON?.message || '{{ __("contact.unexpected_error_occurred") }}');
                 }
-                
-                errorMessage.removeClass('hidden');
-                
-                gsap.from(errorMessage[0], {
-                    y: -20,
-                    opacity: 0,
-                    duration: 0.5,
-                    ease: 'power2.out'
-                });
 
+                errorMessage.removeClass('hidden');
+                if (typeof window.gsap !== 'undefined') {
+                    window.gsap.from(errorMessage[0], { y: -20, opacity: 0, duration: 0.5, ease: 'power2.out' });
+                }
                 errorMessage[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
             },
-            complete: function() {
-                // Reset button state
+
+            complete: function () {
                 submitBtn.prop('disabled', false);
                 btnLoading.addClass('hidden').removeClass('flex');
                 btnText.removeClass('hidden');
             }
         });
     });
+
 });
 </script>
 @endpush

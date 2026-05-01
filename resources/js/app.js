@@ -11,6 +11,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 window.ScrollTrigger = ScrollTrigger;
 window.MorphSVGPlugin = MorphSVGPlugin;
+window.gsap = gsap;
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, MorphSVGPlugin);
 const pinia = createPinia();
 createApp(App).mixin(Permissions).component("v-select", vSelect).use(pinia).use(router).mount("#app");

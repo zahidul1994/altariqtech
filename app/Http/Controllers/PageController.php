@@ -45,15 +45,15 @@ class PageController extends Controller
             'subject' => 'required|string|max:255|min:3',
             'message' => 'required|string|min:10|max:1000',
         ], [
-            'name.required' => 'নাম প্রয়োজন',
-            'name.min' => 'নাম কমপক্ষে ২ অক্ষরের হতে হবে',
-            'email.required' => 'ইমেইল ঠিকানা প্রয়োজন',
-            'email.email' => 'বৈধ ইমেইল ঠিকানা প্রদান করুন',
-            'subject.required' => 'বিষয় প্রয়োজন',
-            'subject.min' => 'বিষয় কমপক্ষে ৩ অক্ষরের হতে হবে',
-            'message.required' => 'বার্তা প্রয়োজন',
-            'message.min' => 'বার্তা কমপক্ষে ১০ অক্ষরের হতে হবে',
-            'message.max' => 'বার্তা সর্বোচ্চ ১০০০ অক্ষরের হতে পারে',
+            'name.required' => 'Name is required',
+            'name.min' => 'Name must be at least 2 characters',
+            'email.required' => 'Email is required',
+            'email.email' => 'Please provide a valid email address',
+            'subject.required' => 'Subject is required',
+            'subject.min' => 'Subject must be at least 3 characters',
+            'message.required' => 'Message is required',
+            'message.min' => 'Message must be at least 10 characters',
+            'message.max' => 'Message may not be greater than 1000 characters',
         ]);
 
         if ($validator->fails()) {
@@ -77,7 +77,7 @@ class PageController extends Controller
             $contact->save();
             return response()->json([
                 'success' => true,
-                'message' => 'আপনার বার্তা সফলভাবে পাঠানো হয়েছে! আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।'
+                'message' => 'Your message has been sent successfully! We will get back to you soon.'
             ], 200);
 
         } catch (Exception $e) {
@@ -85,7 +85,7 @@ class PageController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'বার্তা পাঠাতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।'
+                'message' => 'Failed to send the message. Please try again.'
             ], 500);
         }
     }

@@ -20,8 +20,8 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification?.title || 'New Notification';
   const notificationOptions = {
     body: payload.notification?.body || '',
-    icon: payload.notification?.icon || '/backend/assets/img/agency.ico',
-    badge: '/backend/assets/img/agency.ico',
+    icon: payload.notification?.icon || '/backend/assets/img/logo.ico',
+    badge: '/backend/assets/img/logo.ico',
     vibrate: [200, 100, 200],
     data: payload.data || {},
     requireInteraction: false,
@@ -29,7 +29,7 @@ messaging.onBackgroundMessage((payload) => {
       {
         action: 'open',
         title: 'Open',
-        icon: '/backend/assets/img/agency.ico'
+        icon: '/backend/assets/img/logo.ico'
       },
       {
         action: 'close',

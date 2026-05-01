@@ -250,9 +250,9 @@
                         </a>
                         <div class="mt-auto flex gap-3">
                             @php
-                                $waMsg = urlencode(__('home.wa_message', ['title' => $service->title]));
+                                $waMsg = $service->title;
                                 $waBase = @Helper::setting()->whatsapp ?? 'https://wa.me/';
-                                $waLink = rtrim($waBase, '/') . '?text=' . $waMsg;
+                                $waLink = $waBase . '?text=' . urlencode($waMsg);
                             @endphp
                             <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer"
                                 class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-500 px-3 py-2.5 text-center text-xs font-semibold leading-tight text-white shadow-sm transition-all duration-200 hover:bg-green-600 hover:shadow-green-500/30">
