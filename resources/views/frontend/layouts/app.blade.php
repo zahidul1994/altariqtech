@@ -1,12 +1,13 @@
 <!doctype html>
 <html class="dark" lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+
 <head>
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="apple-touch-icon" sizes="76x76" href="{{ Storage::url(@Helper::setting()->favicon) }}">
     <link rel="icon" type="image/png" href="{{ Storage::url(@Helper::setting()->favicon) }}">
-    <meta property="fb:app_id" content="{{Helper::setting()->fb_page_id }}" />
+    <meta property="fb:app_id" content="{{ Helper::setting()->fb_page_id }}" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="api-base-url" content="{{ url('/') }}" />
     {!! SEO::generate() !!}
@@ -46,8 +47,6 @@
                 localStorage.theme = 'dark';
             }
         }
-
-       
     </script>
     @stack('js')
 </body>

@@ -82,8 +82,13 @@
         }
 
         /* ── Mobile hero min-height fix ── */
-        @media (max-width: 480px) {
-            #heroCarousel { min-height: 220px !important; }
+        @media (max-width: 640px) {
+            #hero { min-height: unset !important; }
+            #heroCarousel {
+                height: 56vw !important;
+                min-height: 200px !important;
+                max-height: 260px !important;
+            }
         }
 
         /* ── Feature icon hover ── */
@@ -96,7 +101,7 @@
 
 @section('content')
 
-    <section id="hero" class="relative w-full overflow-hidden bg-gray-950" style="min-height: 520px;">
+    <section id="hero" class="relative w-full overflow-hidden bg-gray-950">
 
         <div class="pointer-events-none absolute inset-0 overflow-hidden">
             <div class="blob absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl"></div>
@@ -224,9 +229,9 @@
 
                 <div
                     class="service-card reveal group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md hover:shadow-2xl hover:shadow-blue-500/10 dark:border-gray-800 dark:bg-gray-900">
-                    <a href="{{ url('service/' . ($service->slug ?? $service->id)) }}">
+                    <a href="{{ url('service/' . ($service->slug)) }}">
                         <div class="relative h-52 flex-shrink-0 overflow-hidden">
-                            <img src="{{ $service->photo }}" alt="{{ $service->title }}"
+                            <img src="{{ $service->photo }}" alt="{{ $service->service_name }}"
                                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                                 loading="lazy" />
                             <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-transparent">
@@ -239,10 +244,10 @@
                         </div>
                     </a>
                     <div class="flex flex-1 flex-col p-5">
-                        <a href="{{ url('service/' . ($service->slug ?? $service->id)) }}">
+                        <a href="{{ url('service/' . ($service->slug)) }}">
                             <h3
                                 class="mb-2 line-clamp-1 font-display text-lg font-bold text-gray-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
-                                {{ $service->title }}
+                                {{ $service->service_name }}
                             </h3>
                             <p class="mb-5 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
                                 {!! strip_tags($service->description) !!}
@@ -250,7 +255,7 @@
                         </a>
                         <div class="mt-auto flex gap-3">
                             @php
-                                $waMsg = $service->title;
+                                $waMsg = $service->service_name;
                                 $waBase = @Helper::setting()->whatsapp ?? 'https://wa.me/';
                                 $waLink = $waBase . '?text=' . urlencode($waMsg);
                             @endphp
