@@ -59,19 +59,19 @@
                 </button>
 
                 <!-- Language Switcher Dropdown -->
-                <div class="group relative">
-                    <button type="button"
+                <div class="relative" id="langDropdownWrapper">
+                    <button type="button" onclick="toggleLangDropdown()"
                         class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 shadow-sm transition-all hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800">
                         <i class="fas fa-globe text-sm text-blue-600 dark:text-blue-400"></i>
                         <span class="text-sm font-semibold uppercase text-gray-700 dark:text-gray-200">
                             {{ app()->getLocale() == 'ar' ? 'AR' : 'EN' }}
                         </span>
-                        <i
-                            class="fas fa-chevron-down text-xs text-gray-500 transition-transform duration-200 group-hover:rotate-180 dark:text-gray-400"></i>
+                        <i id="langChevron"
+                            class="fas fa-chevron-down text-xs text-gray-500 transition-transform duration-200 dark:text-gray-400"></i>
                     </button>
 
-                    <div
-                        class="invisible absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border border-gray-200 bg-white opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:opacity-100 dark:border-gray-800 dark:bg-gray-900">
+                    <div id="langDropdownMenu"
+                        class="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900 hidden">
                         <div class="border-b border-gray-100 px-3 py-2 dark:border-gray-800">
                             <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                                 Select Language</p>
@@ -149,7 +149,7 @@
             class="bottom-nav-item -mt-6 flex flex-1 flex-col items-center justify-center py-2">
             <div
                 class="mb-1 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-purple-600 shadow-lg">
-                <i class="fas fa-fire text-xl text-white"></i>
+                <i class="fas fa-cogs text-xl text-white"></i>
             </div>
             <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.services') }}</span>
         </a>
@@ -213,6 +213,24 @@
         const isSearchBtn = e.target.closest('[onclick="toggleMobileSearch()"]');
         if (!panel.classList.contains('hidden') && !panel.contains(e.target) && !isSearchBtn) {
             panel.classList.add('hidden');
+        }
+    });
+
+    function toggleLangDropdown() {
+        const menu = document.getElementById('langDropdownMenu');
+        const chevron = document.getElementById('langChevron');
+        menu.classList.toggle('hidden');
+        chevron.classList.toggle('rotate-180');
+    }
+
+    // Close lang dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        const wrapper = document.getElementById('langDropdownWrapper');
+        const menu = document.getElementById('langDropdownMenu');
+        const chevron = document.getElementById('langChevron');
+        if (!wrapper.contains(e.target)) {
+            menu.classList.add('hidden');
+            chevron.classList.remove('rotate-180');
         }
     });
 </script>

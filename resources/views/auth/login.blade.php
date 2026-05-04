@@ -618,7 +618,7 @@
                   <div class="card-footer text-center pt-0 px-sm-4 px-1">
                     <p class="mb-3 mx-auto">
                       Need an account?
-                      <a href="https://www.sohibd.com/page/contact-us" class="text-primary font-weight-bold">Contact Us</a>
+                      <a href="{{ url('/page/contact-us') }}" class="text-primary font-weight-bold">Contact Us</a>
                     </p>
                   </div>
                 </form>

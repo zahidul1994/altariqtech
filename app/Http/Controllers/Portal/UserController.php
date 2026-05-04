@@ -109,11 +109,11 @@ class UserController extends Controller
         $password = Hash::make($request->password);
         $user = new User();
         $user->name = $name;
-        $user->username = IdGenerator::generate(['table' => 'users', 'field' => 'username', 'length' => 8, 'prefix' => '000', 'reset_on_prefix_change' => true]);;
+        $user->username = IdGenerator::generate(['table' => 'users', 'field' => 'username', 'length' => 8, 'prefix' => '000', 'reset_on_prefix_change' => true]);
         $user->status = $request->status;
         $user->language = json_encode($request->language);
         $user->user_type = $request->user_type;
-        $user->hide_number = $request->hide_number;
+        $user->is_notify = $request->is_notify;
         $user->email = $request->email;
         $user->email_verified_at = now();
         $user->phone = $request->phone;
@@ -130,9 +130,10 @@ class UserController extends Controller
             $profile = new Profile();
             $profile->user_id = $user->id;
             $profile->gender = $request->gender;
+            $profile->save();
         }
         $user->assignRole($request->input('roles'));
-        $profile->save();
+        
         Toastr::success("User Created Successfully", "Success");
         return redirect()->route(request()->segment(1) . '.user.index');
     }
@@ -172,7 +173,6 @@ class UserController extends Controller
         $user = User::find($id);
         $name = $request->name;
         $user->name = $name;
-        $user->hide_number = $request->hide_number;
          if ($request->hasfile('image')) {
             $this->validate($request, [
                 'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:8000',
@@ -186,6 +186,7 @@ class UserController extends Controller
         $user->phone = $request->phone;
        $user->status = $request->status;
         $user->user_type = $request->user_type;
+        $user->is_notify = $request->is_notify;
      
         if (!empty($request->password)) {
             $this->validate($request, [

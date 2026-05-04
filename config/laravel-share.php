@@ -2,17 +2,6 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Services
-    |--------------------------------------------------------------------------
-    |
-    | Specify the base uri for each service.
-    |
-    |
-    |
-    */
-
     'services' => [
         'facebook' => [
             'uri' => 'https://www.facebook.com/sharer/sharer.php?u=',
@@ -22,7 +11,7 @@ return [
             'text' => 'Default share text',
         ],
         'linkedin' => [
-            'uri' => 'https://www.linkedin.com/sharing/share-offsite', // oud: http://www.linkedin.com/shareArticle
+            'uri' => 'https://www.linkedin.com/sharing/share-offsite', 
             'extra' => ['mini' => 'true'],
         ],
         'whatsapp' => [
@@ -41,17 +30,6 @@ return [
             'text' => 'Default share text',
         ],
     ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Font Awesome
-    |--------------------------------------------------------------------------
-    |
-    | Specify the version of Font Awesome that you want to use.
-    | We support version 4 and 5.
-    |
-    |
-    */
 
     'fontAwesomeVersion' => 5,
 ];

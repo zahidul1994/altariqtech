@@ -35,20 +35,20 @@
         @if ($errors->has('phone')) <span class="text-danger small">{{ $errors->first('phone') }}</span> @endif
     </div>
 
-    {{-- Hide Number --}}
+    {{-- Enable Notification --}}
     <div class="form-group col-md-4">
-        <label class="form-control-label d-block mb-2">Hide Number *</label>
+        <label class="form-control-label d-block mb-2">Enable Notification *</label>
         <div class="d-flex gap-4 mt-1">
             <div class="form-check">
-                {!! Form::radio('hide_number', '1', null, ['id' => 'hide_number_yes', 'class' => 'form-check-input', 'required']) !!}
-                <label class="form-check-label" for="hide_number_yes">Yes</label>
+                {!! Form::radio('is_notify', '1', null, ['id' => 'is_notify_yes', 'class' => 'form-check-input', 'required']) !!}
+                <label class="form-check-label" for="is_notify_yes">Yes</label>
             </div>
             <div class="form-check">
-                {!! Form::radio('hide_number', '0', null, ['id' => 'hide_number_no', 'class' => 'form-check-input']) !!}
-                <label class="form-check-label" for="hide_number_no">No</label>
+                {!! Form::radio('is_notify', '0', null, ['id' => 'is_notify_no', 'class' => 'form-check-input']) !!}
+                <label class="form-check-label" for="is_notify_no">No</label>
             </div>
         </div>
-        @if ($errors->has('hide_number')) <span class="text-danger small">{{ $errors->first('hide_number') }}</span> @endif
+        @if ($errors->has('is_notify')) <span class="text-danger small">{{ $errors->first('is_notify') }}</span> @endif
     </div>
 
     {{-- Email --}}

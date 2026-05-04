@@ -64,3 +64,4 @@ Route::get('search', [SearchController::class, 'index']);
 
 Route::get('gallery', [GalleryController::class, 'index']);
 Route::get('gallery/{slug}', [GalleryController::class, 'show']);
+

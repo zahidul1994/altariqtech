@@ -140,7 +140,7 @@
                                 </label>
                                 <input type="tel" id="phone" name="phone"
                                     class="w-full px-5 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-white/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 hover:border-blue-400 dark:hover:border-blue-500 backdrop-blur-sm"
-                                    placeholder="+৮৮০ ১৭xxxxxxxx">
+                                    placeholder="+971 55xxxxxxxx">
                                 <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
                             </div>
 
@@ -235,7 +235,7 @@
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">{{ __('contact.phone') }}</h3>
                                     <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-                                       <a href="tel:{{ @Helper::setting()->office_phone ?? 'xxxxxxxx' }}">{{ @Helper::setting()->office_phone ?? '+৮৮০ ১৭xxxxxxxx' }}</a><br>
+                                       <a href="tel:{{ @Helper::setting()->office_phone ?? 'xxxxxxxx' }}">{{ @Helper::setting()->office_phone ?? '+971 xxxxxxxx' }}</a><br>
                                         <span class="text-sm">{{ __('contact.office_hours') }}</span>
                                     </p>
                                 </div>

@@ -37,7 +37,7 @@ class PermissionService
        [
            "name" => " Order",
            "meta" => "order",
-           "icon" => "fas fa-motorcycle",
+           "icon" => "fas fa-shopping-cart",
            "color" => "text-info",
            "permissions" => [
                "order-list",

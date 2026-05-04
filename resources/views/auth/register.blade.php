@@ -14,9 +14,7 @@
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <!-- CSRF Token -->
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <!--============================= Author:Zahidul & Tanzir Nur =============================-->
-  <!--============================= Developer: zahidul1994@developer_link.com =============================-->
-  <!--============================= Email: mjahid1990@gmail.com =============================-->
+
   {!! SEO::generate() !!}
   @laravelPWA
   <!--     Fonts and icons     -->
