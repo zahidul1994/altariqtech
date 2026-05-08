@@ -74,6 +74,28 @@ class PermissionService
 ],
 [
     "path" => "#",
+    "name" => "Review",
+    "meta" => "review",
+    "icon" => "fas fa-thumbs-up",
+    "color" => "text-info",
+    "children" => [
+       [
+           "name" => "Review List",
+           "meta" => "review",
+           "icon" => "fas fa-thumbs-up",
+           "color" => "text-info",
+           "permissions" => [
+               "review-list",
+               "review-create",
+               "review-edit",
+               "review-delete",
+           ]
+       ]
+    ],
+],
+
+[
+    "path" => "#",
     "name" => "User Role",
     "meta" => "roles",
     "icon" => "fas fa-users-cog",

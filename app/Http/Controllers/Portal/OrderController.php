@@ -24,10 +24,10 @@ class OrderController extends Controller
             return $next($request);
         });
 
-        // $this->middleware('permission:order-list', ['only' => ['index', 'show']]);
-        // $this->middleware('permission:order-create', ['only' => ['create', 'store']]);
-        // $this->middleware('permission:order-edit', ['only' => ['edit', 'update']]);
-        // $this->middleware('permission:order-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:order-list', ['only' => ['index', 'show']]);
+        $this->middleware('permission:order-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:order-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:order-delete', ['only' => ['destroy']]);
     }
 
     public function index(Request $request)

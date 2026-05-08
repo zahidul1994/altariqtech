@@ -145,15 +145,15 @@
 
     
 
+@guest
         <a href="{{{ url('/service') }}}"
             class="bottom-nav-item -mt-6 flex flex-1 flex-col items-center justify-center py-2">
             <div
                 class="mb-1 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-purple-600 shadow-lg">
-                <i class="fas fa-cogs text-xl text-white"></i>
+                <i class="fas fa-shopping-cart text-xl text-white"></i>
             </div>
             <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.services') }}</span>
         </a>
-
 
 
         <a href="{{ url('/gallery') }}"
@@ -161,7 +161,21 @@
             <i class="fas fa-image mb-1 text-xl"></i>
             <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.gallery') }}</span>
         </a>
-
+@else
+ <a href="{{{ url('/portal/order') }}}"
+            class="bottom-nav-item -mt-6 flex flex-1 flex-col items-center justify-center py-2">
+            <div
+                class="mb-1 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-purple-600 shadow-lg">
+                <i class="fas fa-shopping-cart text-xl text-white"></i>
+            </div>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.order') }}</span>
+        </a>
+        <a href="{{ url('/portal/dashboard') }}"
+            class="bottom-nav-item flex flex-1 flex-col items-center justify-center py-2 text-blue-600 dark:text-blue-400">
+            <i class="fas fa-user mb-1 text-xl"></i>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ __('navbar.dashboard') }}</span>
+        </a>
+@endguest
 
        
 

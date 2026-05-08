@@ -107,6 +107,14 @@
   path: '/portal/order/:id', 
   component: () => import('@/components/backends/order/Show.vue'),
   meta: { requiresAuth: true }
+},
+{
+    path: "/portal/order-review/:id",
+    component: () => import("../components/backends/order/Review.vue"),
+},
+{
+    path: "/portal/review",
+    component: () => import("../components/backends/review/List.vue"),
 }
 ];
   

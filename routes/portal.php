@@ -18,6 +18,7 @@ use App\Http\Controllers\Portal\NotificationController;
 use App\Http\Controllers\Portal\OrderController;
 use App\Http\Controllers\Portal\PageController;
 use App\Http\Controllers\Portal\ProfileController;
+use App\Http\Controllers\Portal\ReviewController;
 use App\Http\Controllers\Portal\RoleController;
 use App\Http\Controllers\Portal\ServiceController;
 use App\Http\Controllers\Portal\SettingController;
@@ -105,10 +106,12 @@ Route::group(['as' => 'portal.', 'middleware' => ['auth']], function () {
     Route::get('all-customer', [OrderController::class, 'allCustomer']);
     Route::patch('order/{id}/status', [OrderController::class, 'updateStatus']);
 
-        Route::resource('gallery', GalleryController::class);
+    Route::resource('gallery', GalleryController::class);
     Route::get('duplicate-gallery/{id}', [GalleryController::class, 'duplicate'])->name('duplicateGallery');
     Route::post('delete-gallery-photo', [GalleryController::class, 'deleteGalleryPhoto'])->name('deleteGalleryPhoto');
     Route::get('all-gallery', [GalleryController::class, 'allGallery'])->name('allGallery');
 
-
+    Route::resource('review', ReviewController::class);
+    Route::get('review-by-order/{order_id}', [ReviewController::class, 'getReviewByOrder']);
+    Route::patch('review/{id}/status', [ReviewController::class, 'updateStatus']);
 });

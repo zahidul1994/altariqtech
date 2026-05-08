@@ -161,7 +161,7 @@ getResults();
 </script>
 
 <template>
-  <div class="row" v-if="can('order-create')">
+  <div class="row" v-if="can('order-list')">
     <div class="service-container">
       <div class="header-section">
         <div class="row align-items-center">
@@ -359,6 +359,12 @@ getResults();
                         <RouterLink class="dropdown-item text-success" :to="`order/${order?.id}`"
                           @click="closeDropdown">
                           <i class="fas fa-print"></i> Print Invoice
+                        </RouterLink>
+                      </li>
+                      <li v-if="can('order-edit') && order?.status == '2'">
+                        <RouterLink class="dropdown-item text-warning" :to="`order-review/${order?.id}`"
+                          @click="closeDropdown">
+                          <i class="fas fa-star"></i> Add Review
                         </RouterLink>
                       </li>
 

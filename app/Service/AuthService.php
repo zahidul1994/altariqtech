@@ -15,6 +15,10 @@ class AuthService
             $query->where('created_user_id', Auth::id());
         }
 
+        if(Auth::user()->user_type == 'Customer'){
+            $query->where('customer_id', Auth::id());
+        }
+
 
         return $query;
     }

@@ -23,6 +23,7 @@ return new class extends Migration
             $table->integer('clicks')->default(0);
             $table->integer('total_orders')->default(0);
             $table->integer('total_review')->default(0);
+            $table->decimal('average_rating',3,1)->default(0);
             $table->integer('sequence')->default(0);
             $table->unique(['slug', 'language']);
             $table->commonFields();

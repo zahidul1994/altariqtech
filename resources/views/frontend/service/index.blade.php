@@ -120,7 +120,7 @@
                             {{ __('service.select_service') }} <span class="text-red-500">*</span>
                         </label>
                         <select name="service_id" id="service_select" required class="order-input" onchange="updateMinPrice(this.value)">
-                            <option value="" disabled selected>{{ __('service.placeholder_select_service') }}</option>
+                            <option value=" " disabled selected>{{ __('service.placeholder_select_service') }}</option>
                             @foreach($services as $srv)
                                 <option value="{{ $srv->id }}" {{ old('service_id', $service->id) == $srv->id ? 'selected' : '' }}>
                                     {{ $srv->service_name }}

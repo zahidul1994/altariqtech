@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\FcmToken;
 use App\Models\Order;
 use App\Models\Profile;
@@ -14,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-
+use Haruncpi\LaravelIdGenerator\IdGenerator;
 class OrderController extends Controller
 {
    
@@ -59,10 +58,8 @@ class OrderController extends Controller
 
            $order= Order::create([
                 'date'          => date('Y-m-d'),
-                'service_id'          => $request->service_id,
-                'invoice_no'          => 'INV-' . time() . '-' . rand(1000, 9999),
+                'invoice_no'          => IdGenerator::generate(['table' => 'orders', 'field' => 'invoice_no', 'length' => 10, 'prefix' => 'INV-']),
                 'customer_id'          => Auth::id(),
-                'service_id'          => $request->service_id,
                 'customer_name'       => $request->name,
                 'customer_phone'      => $request->phone,
                 'customer_email'      => $request->email,
@@ -76,7 +73,7 @@ class OrderController extends Controller
                     'city' => 'Dubai',
                 ]),
                 'note' => $request->message,
-                'status'      => 'Pending',
+                'status'      => 0,
                 'seen'    => false,
             ]);
             $service= Service::find($request->service_id);
