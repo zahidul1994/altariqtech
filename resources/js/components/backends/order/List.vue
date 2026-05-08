@@ -1,15 +1,25 @@
 <script setup>
-import { reactive, ref, watch, onMounted, onUnmounted, computed } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { reactive, ref, watch, onMounted, onUnmounted } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useOrderStore } from '@/stores/orderStore'
 import { Bootstrap5Pagination } from 'laravel-vue-pagination';
 import NoPermission from '@/pages/NoPermission.vue';
 import { toast } from 'vue3-toastify';
-import Swal from 'sweetalert2'; 
+import Swal from 'sweetalert2';
+
+const STATUS_OPTIONS = ['Paid', 'Due', 'Partial', 'Pending', 'Cancelled'];
+const ORDER_STATUS_OPTIONS = [
+  { value: '0', label: 'Pending', icon: 'fa-clock' },
+  { value: '1', label: 'Processing', icon: 'fa-cog' },
+  { value: '2', label: 'Completed', icon: 'fa-check-circle' },
+  { value: '3', label: 'Cancelled', icon: 'fa-times-circle' },
+];
+const updatingStatusId = ref(null);
+const updatingDeliveryStatusId = ref(null);
 
 const orderStore = useOrderStore();
 const state = reactive({
-  page: 1,  
+  page: 1,
   limit: 20,
   keyword: '',
 });
@@ -18,13 +28,13 @@ const openDropdownId = ref(null);
 const handleClickOutside = (event) => {
   const dropdowns = document.querySelectorAll('.dropdown');
   let clickedInside = false;
-  
+
   dropdowns.forEach(dropdown => {
     if (dropdown.contains(event.target)) {
       clickedInside = true;
     }
   });
-  
+
   if (!clickedInside) {
     openDropdownId.value = null;
   }
@@ -45,6 +55,36 @@ const toggleDropdown = (id, event) => {
 
 const closeDropdown = () => {
   openDropdownId.value = null;
+};
+
+const updateStatus = async (order, newStatus) => {
+  const prevStatus = order.payment_status;
+  order.payment_status = newStatus; // optimistic update
+  updatingStatusId.value = order.id;
+  try {
+    await orderStore.updateOrderStatus(order.id, newStatus);
+    toast.success(`Status changed to "${newStatus}"`);
+  } catch (e) {
+    order.payment_status = prevStatus; // revert on failure
+    toast.error('Failed to update status.');
+  } finally {
+    updatingStatusId.value = null;
+  }
+};
+
+const updateDeliveryStatus = async (order, newStatus) => {
+  const prev = order.status;
+  order.status = newStatus;
+  updatingDeliveryStatusId.value = order.id;
+  try {
+    await orderStore.updateOrderDeliveryStatus(order.id, newStatus);
+    toast.success(`Order status → "${newStatus}"`);
+  } catch (e) {
+    order.status = prev;
+    toast.error('Failed to update order status.');
+  } finally {
+    updatingDeliveryStatusId.value = null;
+  }
 };
 
 const deleteOrder = async (id) => {
@@ -70,15 +110,15 @@ const deleteOrder = async (id) => {
           Swal.showLoading();
         }
       });
-      
+
       await orderStore.deleteOrder(id);
-      
+
       await Swal.fire({
         title: 'Deleted!',
         text: 'Order has been deleted successfully.',
         icon: 'success',
       });
-      
+
       getResults();
       toast.success('Order deleted successfully!');
     } catch (error) {
@@ -94,7 +134,7 @@ const deleteOrder = async (id) => {
 };
 
 const getResults = async () => {
-  await orderStore.getOrder(state.page, state.limit, state.keyword); 
+  await orderStore.getOrder(state.page, state.limit, state.keyword);
 };
 
 const debounce = (func, delay) => {
@@ -107,13 +147,13 @@ const debounce = (func, delay) => {
 
 const search = debounce((e) => {
   state.keyword = e.target.value;
-  state.page = 1; 
+  state.page = 1;
   getResults();
 }, 300);
 
-watch(() => state.page, getResults);  
+watch(() => state.page, getResults);
 watch(() => state.limit, () => {
-  state.page = 1; 
+  state.page = 1;
   getResults();
 });
 
@@ -132,7 +172,7 @@ getResults();
               </div>
               <div class="header-text">
                 <h1 class="service-title">Order</h1>
-               <p class="service-subtitle">Manage and control all order entries</p>
+                <p class="service-subtitle">Manage and control all order entries</p>
               </div>
             </div>
           </div>
@@ -208,18 +248,17 @@ getResults();
                 <th>Customer</th>
                 <th>Date</th>
                 <th>Grand Total</th>
+                <th>Order Status</th>
                 <th>Payment Status</th>
                 <th class="col-actions">Actions</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(order, index) in orderStore.orders?.data"
-                :key="order?.id" 
-                class="table-row"
-                :class="{ 
-                  'dropdown-open': openDropdownId === order?.id,
-                  'new-order-row': order?.is_seen == 0
-                }">
+              <tr v-for="(order, index) in orderStore.orders?.data" :key="order?.id" class="table-row" :class="{
+                'dropdown-open':    openDropdownId === order?.id,
+                'new-order-row':    order?.is_seen == 0,
+                'completed-order-row': order?.status == '2'
+              }">
                 <td class="col-index">
                   <span class="badge-index">
                     {{ orderStore.orders?.from + index }}
@@ -234,72 +273,100 @@ getResults();
                     </span>
                   </div>
                 </td>
-                
+
                 <td>
-                    <strong>{{ order?.customer?.name }}</strong>
+                  <strong>{{ order?.customer?.name }}</strong>
                 </td>
-                
+
                 <td>
                   {{ order?.date }}
                 </td>
                 <td>{{ order?.grand_total }}</td>
+
                 <td class="col-status">
-                  <span class="status-badge" :class="{
-                    'status-inactive': order?.payment_status === 'Due',
-                    'status-active': order?.payment_status === 'Paid',
-                    'status-warning': order?.payment_status === 'Partial'
-                  }">
-                    <i v-if="order?.payment_status === 'Due'" class="fas fa-clock"></i>
-                    <i v-else-if="order?.payment_status === 'Paid'" class="fas fa-check-circle"></i>
-                    <i v-else class="fas fa-star-half-alt"></i>
-                    {{ order?.payment_status }}
-                  </span>
+                  <div class="status-select-wrapper" :class="{ 'is-updating': updatingDeliveryStatusId === order?.id }">
+                    <span class="status-dot" :class="{
+                      'dot-os-pending':    order?.status == null || order?.status == '0',
+                      'dot-os-processing': order?.status == '1',
+                      'dot-os-completed':  order?.status == '2',
+                      'dot-os-cancelled':  order?.status == '3',
+                    }"></span>
+                    <select class="status-select" :class="{
+                      'sel-os-pending':    order?.status == null || order?.status == '0',
+                      'sel-os-processing': order?.status == '1',
+                      'sel-os-completed':  order?.status == '2',
+                      'sel-os-cancelled':  order?.status == '3',
+                    }" :value="order?.status ?? '0'" :disabled="updatingDeliveryStatusId === order?.id"
+                      @change="updateDeliveryStatus(order, $event.target.value)" v-if="can('order-edit')">
+                      <option v-for="s in ORDER_STATUS_OPTIONS" :key="s.value" :value="s.value">{{ s.label }}</option>
+                    </select>
+                    <span v-else class="status-badge">{{ ORDER_STATUS_OPTIONS.find(s => s.value == (order?.status ?? '0'))?.label ?? 'Pending' }}</span>
+                    <i v-if="updatingDeliveryStatusId === order?.id" class="fas fa-spinner fa-spin status-spinner"></i>
+                  </div>
+                </td>
+                <td class="col-status">
+                  <div class="status-select-wrapper" :class="{ 'is-updating': updatingStatusId === order?.id }">
+                    <span class="status-dot" :class="{
+                      'dot-paid': order?.payment_status === 'Paid',
+                      'dot-due': order?.payment_status === 'Due',
+                      'dot-partial': order?.payment_status === 'Partial',
+                      'dot-pending': order?.payment_status === 'Pending',
+                      'dot-cancelled': order?.payment_status === 'Cancelled',
+                    }"></span>
+                    <select class="status-select" :class="{
+                      'sel-paid': order?.payment_status === 'Paid',
+                      'sel-due': order?.payment_status === 'Due',
+                      'sel-partial': order?.payment_status === 'Partial',
+                      'sel-pending': order?.payment_status === 'Pending',
+                      'sel-cancelled': order?.payment_status === 'Cancelled',
+                    }" :value="order?.payment_status" :disabled="updatingStatusId === order?.id"
+                      @change="updateStatus(order, $event.target.value)" v-if="can('order-edit')">
+                      <option v-for="s in STATUS_OPTIONS" :key="s" :value="s">{{ s }}</option>
+                    </select>
+                    <span v-else class="status-badge" :class="{
+                      'status-inactive': order?.payment_status === 'Due',
+                      'status-active': order?.payment_status === 'Paid',
+                      'status-warning': order?.payment_status === 'Partial'
+                    }">
+                      {{ order?.payment_status }}
+                    </span>
+                    <i v-if="updatingStatusId === order?.id" class="fas fa-spinner fa-spin status-spinner"></i>
+                  </div>
                 </td>
 
                 <td class="col-actions">
                   <div class="dropdown">
-                    <button 
-                      class="btn-actions" 
-                      type="button" 
+                    <button class="btn-actions" type="button"
                       :aria-expanded="openDropdownId === order?.id ? 'true' : 'false'"
                       @click="toggleDropdown(order?.id, $event)">
                       <i class="fas fa-ellipsis-v"></i>
                     </button>
-                    <ul 
-                      class="dropdown-menu dropdown-actions" 
-                      :class="{ 'show': openDropdownId === order?.id }" style="position: absolute; right: 0;">
+                    <ul class="dropdown-menu dropdown-actions" :class="{ 'show': openDropdownId === order?.id }"
+                      style="position: absolute; right: 0;">
                       <li v-if="can('order-create')">
-                        <RouterLink 
-                          :to="`duplicate-order/${order?.id}`" 
-                          class="dropdown-item"
-                          @click="closeDropdown">
+                        <RouterLink :to="`duplicate-order/${order?.id}`" class="dropdown-item" @click="closeDropdown">
                           <i class="fas fa-copy"></i> Duplicate
                         </RouterLink>
                       </li>
                       <li v-if="can('order-edit')">
-                        <RouterLink 
-                          class="dropdown-item" 
-                          :to="`order/${order?.id}/edit`"
-                          @click="closeDropdown">
+                        <RouterLink class="dropdown-item" :to="`order/${order?.id}/edit`" @click="closeDropdown">
                           <i class="fas fa-edit"></i> Edit
                         </RouterLink>
                       </li>
 
-                   
+
                       <li v-if="can('order-list')">
-                        <RouterLink 
-                          class="dropdown-item text-success" 
-                          :to="`order/${order?.id}`"
+                        <RouterLink class="dropdown-item text-success" :to="`order/${order?.id}`"
                           @click="closeDropdown">
                           <i class="fas fa-print"></i> Print Invoice
                         </RouterLink>
                       </li>
 
-                      <li><hr class="dropdown-divider my-1"></li>
+                      <li>
+                        <hr class="dropdown-divider my-1">
+                      </li>
                       <li v-if="can('order-delete')">
-                        <a 
-                          @click.prevent="deleteOrder(order?.id); closeDropdown()" 
-                          class="dropdown-item text-danger" 
+                        <a @click.prevent="deleteOrder(order?.id); closeDropdown()" class="dropdown-item text-danger"
                           role="button">
                           <i class="fas fa-trash"></i> Delete
                         </a>
@@ -309,7 +376,7 @@ getResults();
                 </td>
               </tr>
               <tr v-if="!orderStore.orders?.data || !orderStore.orders?.data?.length">
-                <td colspan="7">
+                <td colspan="8">
                   <div class="empty-state">
                     <div class="empty-icon">
                       <i class="fas fa-inbox"></i>
@@ -323,9 +390,7 @@ getResults();
         </div>
 
         <div class="pagination-section">
-          <Bootstrap5Pagination 
-            :limit="4" 
-            :data="orderStore.orders"
+          <Bootstrap5Pagination :limit="4" :data="orderStore.orders"
             @pagination-change-page="page => { state.page = page; }" />
         </div>
       </div>
@@ -586,12 +651,29 @@ getResults();
   border-top-right-radius: 12px;
 }
 
-.col-index { width: 5%; }
-.col-creator { width: 15%; }
-.col-org { width: 25%; }
-.col-type { width: 12%; }
-.col-status { width: 12%; }
-.col-actions { width: 10%; }
+.col-index {
+  width: 5%;
+}
+
+.col-creator {
+  width: 15%;
+}
+
+.col-org {
+  width: 25%;
+}
+
+.col-type {
+  width: 12%;
+}
+
+.col-status {
+  width: 12%;
+}
+
+.col-actions {
+  width: 10%;
+}
 
 .table-row {
   border-bottom: 1px solid #f1f5f9;
@@ -697,30 +779,30 @@ getResults();
 }
 
 .dropdown-menu {
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    border: none;
-    padding: 0.5rem 0;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: none;
+  padding: 0.5rem 0;
 }
 
 .dropdown-item {
-    padding: 0.5rem 1.5rem;
-    font-weight: 500;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s;
+  padding: 0.5rem 1.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
 }
 
 .dropdown-item:hover {
-    background-color: #f8f9fa;
-    color: #667eea;
+  background-color: #f8f9fa;
+  color: #667eea;
 }
 
 .dropdown-item.text-danger:hover {
-    background-color: #fee2e2;
-    color: #ef4444;
+  background-color: #fee2e2;
+  color: #ef4444;
 }
 
 .dropdown-item.text-success:hover {
@@ -736,6 +818,16 @@ getResults();
 .new-order-row:hover {
   background: linear-gradient(90deg, #fef3c7 0%, #fefce8 100%) !important;
   box-shadow: inset 4px 0 0 #f59e0b !important;
+}
+
+.completed-order-row {
+  background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf9 100%) !important;
+  border-left: 4px solid #10b981 !important;
+}
+
+.completed-order-row:hover {
+  background: linear-gradient(90deg, #d1fae5 0%, #ecfdf5 100%) !important;
+  box-shadow: inset 4px 0 0 #10b981 !important;
 }
 
 .badge-new {
@@ -755,8 +847,202 @@ getResults();
 }
 
 @keyframes pulse-new {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
-  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+}
+
+/* ── Inline status select ─────────────────────────────────────────── */
+.status-select-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-paid {
+  background: #10b981;
+}
+
+.dot-due {
+  background: #f59e0b;
+}
+
+.dot-partial {
+  background: #3b82f6;
+}
+
+.dot-pending {
+  background: #8b5cf6;
+}
+
+.dot-cancelled {
+  background: #ef4444;
+}
+
+.status-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1.5px solid transparent;
+  border-radius: 20px;
+  padding: 0.3rem 1.6rem 0.3rem 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.55rem center;
+  background-size: 8px;
+  min-width: 96px;
+}
+
+.status-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-select:focus {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, .15);
+}
+
+/* per-status colour palette */
+.sel-paid {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+.sel-due {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.sel-partial {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.sel-pending {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+}
+
+.sel-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.sel-paid:hover {
+  background: #a7f3d0;
+}
+
+.sel-due:hover {
+  background: #fde68a;
+}
+
+.sel-partial:hover {
+  background: #bfdbfe;
+}
+
+.sel-pending:hover {
+  background: #ddd6fe;
+}
+
+.sel-cancelled:hover {
+  background: #fecaca;
+}
+
+.status-spinner {
+  font-size: 0.8rem;
+  color: #667eea;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.is-updating {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Order / fulfilment status colours */
+.dot-os-pending {
+  background: #8b5cf6;
+}
+
+.dot-os-processing {
+  background: #3b82f6;
+}
+
+.dot-os-completed {
+  background: #10b981;
+}
+
+.dot-os-cancelled {
+  background: #ef4444;
+}
+
+.sel-os-pending {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+}
+
+.sel-os-processing {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.sel-os-completed {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+.sel-os-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.sel-os-pending:hover {
+  background: #ddd6fe;
+}
+
+.sel-os-processing:hover {
+  background: #bfdbfe;
+}
+
+.sel-os-completed:hover {
+  background: #a7f3d0;
+}
+
+.sel-os-cancelled:hover {
+  background: #fecaca;
 }
 
 .stats-card-new {

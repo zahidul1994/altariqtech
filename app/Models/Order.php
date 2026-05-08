@@ -10,6 +10,7 @@ class Order extends Model
         'invoice_no',
         'customer_id',
         'date',
+        'status',
         'payment_status',
         'note',
         'discount',

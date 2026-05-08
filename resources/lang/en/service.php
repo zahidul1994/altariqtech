@@ -36,7 +36,7 @@ return [
     'placeholder_name'      => 'Enter your full name',
     'placeholder_phone'     => '01XXXXXXXXX',
     'placeholder_email'     => 'example@email.com',
-    'placeholder_budget'    => 'e.g. ৳5,000 – ৳10,000',
+    'placeholder_budget'    => ' 50 – 10000',
     'placeholder_location'  => 'Enter your location',
     'placeholder_message'   => 'Describe your project in detail...',
     'placeholder_location'  => 'Enter your location',

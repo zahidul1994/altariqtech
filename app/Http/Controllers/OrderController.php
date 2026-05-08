@@ -20,7 +20,7 @@ class OrderController extends Controller
    
     public function store(Request $request)
     {
-    //  dd($request->all());
+    
         $validator = Validator::make($request->all(), [
             'service_id'   => 'required|exists:services,id',
             'name'         => 'required|string|max:255',
@@ -52,7 +52,8 @@ class OrderController extends Controller
                 $profile->user_id = $customer->id;
                 $profile->gender = 'Male';
                 $profile->save();
-               
+               $customer->assignRole('Customer');
+        
             }
             Auth::login($customer);
 

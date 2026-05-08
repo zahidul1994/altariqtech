@@ -29,6 +29,16 @@ export const useOrderStore = defineStore("order", {
         await axios.delete(`order/${id}`);
       },
 
+      async updateOrderStatus(id, status) {
+        const response = await axios.patch(`order/${id}/status`, { payment_status: status });
+        return response.data;
+      },
+
+      async updateOrderDeliveryStatus(id, status) {
+        const response = await axios.patch(`order/${id}/status`, { status: status });
+        return response.data;
+      },
+
       async getAllOrder() {
         const response = await axios.get(`all-order`);
           this.allOrderData= await response.data;

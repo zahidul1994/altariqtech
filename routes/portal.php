@@ -103,6 +103,7 @@ Route::group(['as' => 'portal.', 'middleware' => ['auth']], function () {
     Route::get('duplicate-order/{id}', [OrderController::class, 'duplicate']);
     Route::get('all-order', [OrderController::class, 'allOrder']);
     Route::get('all-customer', [OrderController::class, 'allCustomer']);
+    Route::patch('order/{id}/status', [OrderController::class, 'updateStatus']);
 
         Route::resource('gallery', GalleryController::class);
     Route::get('duplicate-gallery/{id}', [GalleryController::class, 'duplicate'])->name('duplicateGallery');

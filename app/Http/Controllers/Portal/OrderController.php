@@ -172,6 +172,37 @@ class OrderController extends Controller
         }
     }
 
+    public function updateStatus(Request $request, $id)
+    {
+        $this->validate($request, [
+            'payment_status' => 'sometimes|in:Paid,Due,Partial,Pending,Cancelled',
+            'status'         => 'sometimes|in:0,1,2,3',
+        ]);
+
+        try {
+            $order = Order::findOrFail($id);
+
+            if ($request->has('payment_status')) {
+                $order->payment_status = $request->payment_status;
+            }
+            if ($request->has('status')) {
+                $order->status = $request->status;
+            }
+
+            $order->updated_user_id = Auth::id();
+            $order->save();
+
+            return response()->json([
+                'success'        => true,
+                'payment_status' => $order->payment_status,
+                'status'         => $order->status,
+            ]);
+        } catch (Exception $e) {
+            Log::error($e->getMessage());
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
     public function destroy($id)
     {
         try {
