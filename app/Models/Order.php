@@ -9,6 +9,7 @@ class Order extends Model
     protected $fillable = [
         'invoice_no',
         'customer_id',
+        'service_id',
         'date',
         'status',
         'payment_status',
@@ -42,9 +43,13 @@ class Order extends Model
         return $this->belongsTo(User::class, 'customer_id');
     }
 
+    public function service()
+    {
+        return $this->belongsTo(Service::class, 'service_id')->select('id', 'service_name', 'minimum_price', 'photo');
+    }
     public function user()
     {
-        return $this->belongsTo(User::class, 'created_user_id');
+        return $this->belongsTo(User::class, 'created_user_id')->select('id', 'name','user_type', 'phone','email', 'image');
     }
 
     public function review()

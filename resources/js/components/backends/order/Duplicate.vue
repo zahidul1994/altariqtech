@@ -6,10 +6,12 @@ import { useRouter, useRoute } from 'vue-router';
 import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
 import NoPermission from '@/pages/NoPermission.vue';
 import { useOrderStore } from '@/stores/orderStore'
-
+import { useServiceStore } from '@/stores/serviceStore'
 const router = useRouter();
 const route = useRoute();
 const orderStore = useOrderStore();
+const serviceStore = useServiceStore();
+serviceStore.getAllService();
 
 const customers = ref([]);
 
@@ -27,7 +29,7 @@ onMounted(() => {
 });
 
 const form = reactive(new Form({
-    invoice_no: '',
+    service_id: '',
     customer_id: '',
     date: '',
     payment_status: 'Due',
@@ -50,22 +52,24 @@ const form = reactive(new Form({
     is_seen: 0
 }));
 
+
 orderStore.editOrder(route.params.id).then(() => {
-    form.fill(orderStore.singleOrder);
-    if (orderStore.singleOrder.payment_details) {
+    form.fill(orderStore.order);
+
+    if (orderStore.order.payment_details) {
         try {
-            const pd = typeof orderStore.singleOrder.payment_details === 'string' 
-                ? JSON.parse(orderStore.singleOrder.payment_details) 
-                : orderStore.singleOrder.payment_details;
+            const pd = typeof orderStore.order.payment_details === 'string' 
+                ? JSON.parse(orderStore.order.payment_details) 
+                : orderStore.order.payment_details;
             if (pd) form.payment_details = pd;
         } catch(e) { console.error(e); }
     }
     
-    if (orderStore.singleOrder.working_address) {
+    if (orderStore.order.working_address) {
         try {
-            const wa = typeof orderStore.singleOrder.working_address === 'string' 
-                ? JSON.parse(orderStore.singleOrder.working_address) 
-                : orderStore.singleOrder.working_address;
+            const wa = typeof orderStore.order.working_address === 'string' 
+                ? JSON.parse(orderStore.order.working_address) 
+                : orderStore.order.working_address;
             if (wa) form.working_address = wa;
         } catch(e) { console.error(e); }
     }
@@ -111,9 +115,9 @@ const duplicateOrder = async () => {
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
-                                            <label for="invoice_no" class="form-label">Invoice No <span class="text-danger">*</span></label>
-                                            <input v-model="form.invoice_no" type="text" class="form-control" id="invoice_no" placeholder="Enter Invoice No" required>
-                                            <HasError :form="form" field="invoice_no" />
+                                            <label for="service_id" class="form-label">Service <span class="text-danger">*</span></label>
+                                            <v-select v-model="form.service_id" :options="serviceStore.allService" label="service_name" :reduce="service => service.id" id="service_id" :class="{ 'is-invalid': form.errors.has('service_id') }" />
+                                            <HasError :form="form" field="service_id" />
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="customer_id" class="form-label">Customer <span class="text-danger">*</span></label>

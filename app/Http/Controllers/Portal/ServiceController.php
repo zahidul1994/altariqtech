@@ -266,4 +266,18 @@ class ServiceController extends Controller
 
         return json_encode($schema);
     }
+
+public function allService()
+    {
+        try {
+            $services = Service::select('id', 'service_name')->get();
+            return response()->json($services, 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 404);
+        }
+    }
+
 }

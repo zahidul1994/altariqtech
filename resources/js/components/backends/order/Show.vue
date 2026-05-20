@@ -4,13 +4,17 @@ import { useRoute, useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/orderStore'
 import { useSettingStore } from '@/stores/settingStore'
 import moment from 'moment'
+import html2canvas from 'html2canvas-pro'
+import jsPDF from 'jspdf'
 
 const settingStore = useSettingStore()
 const route = useRoute()
 const router = useRouter()
 const orderStore = useOrderStore()
 const isLoading = ref(true)
+const isDownloading = ref(false)
 const order = ref({})
+const invoicePage = ref(null)
 
 const setting = computed(() => settingStore.setting ?? {})
 
@@ -26,6 +30,53 @@ onMounted(async () => {
 const fmtDate = (d) => d ? moment(d).format('MMM DD, YYYY') : '-'
 const printInvoice = () => window.print()
 const fmt = (val) => parseFloat(val ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+const downloadPdf = async () => {
+  if (!invoicePage.value || isDownloading.value) return
+  isDownloading.value = true
+  try {
+    const el = invoicePage.value
+    const canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#ffffff',
+      scrollX: 0,
+      scrollY: 0,
+      width: el.scrollWidth,
+      height: el.scrollHeight,
+    })
+
+    const imgData = canvas.toDataURL('image/png')
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+
+    const pageW = pdf.internal.pageSize.getWidth()
+    const pageH = pdf.internal.pageSize.getHeight()
+    const imgW = pageW
+    const imgH = (canvas.height * pageW) / canvas.width
+
+    let heightLeft = imgH
+    let position = 0
+
+    pdf.addImage(imgData, 'PNG', 0, position, imgW, imgH)
+    heightLeft -= pageH
+
+    while (heightLeft > 0) {
+      position -= pageH
+      pdf.addPage()
+      pdf.addImage(imgData, 'PNG', 0, position, imgW, imgH)
+      heightLeft -= pageH
+    }
+
+    const prefix = setting.value.prefix ?? 'INV'
+    const invoiceNo = order.value?.invoice_no ?? 'invoice'
+    pdf.save(`${prefix}-${invoiceNo}.pdf`)
+  } catch (err) {
+    console.error('PDF generation failed:', err)
+  } finally {
+    isDownloading.value = false
+  }
+}
 </script>
 
 <template>
@@ -35,9 +86,24 @@ const fmt = (val) => parseFloat(val ?? 0).toLocaleString('en-US', { minimumFract
       <button @click="router.back()" class="btn btn-outline-secondary btn-sm px-3">
         <i class="fas fa-arrow-left me-1"></i> Back
       </button>
-      <button @click="printInvoice" class="btn btn-primary btn-sm px-3">
-        <i class="fas fa-print me-1"></i> Print Invoice
-      </button>
+      <div class="d-flex gap-2">
+        <button
+          @click="downloadPdf"
+          class="btn btn-success btn-sm px-3"
+          :disabled="isDownloading || isLoading"
+        >
+          <span v-if="isDownloading">
+            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+            Generating...
+          </span>
+          <span v-else>
+            <i class="fas fa-file-pdf me-1"></i> Download PDF
+          </span>
+        </button>
+        <button @click="printInvoice" class="btn btn-primary btn-sm px-3">
+          <i class="fas fa-print me-1"></i> Print Invoice
+        </button>
+      </div>
     </div>
 
     <!-- Loading -->
@@ -47,7 +113,7 @@ const fmt = (val) => parseFloat(val ?? 0).toLocaleString('en-US', { minimumFract
     </div>
 
     <div v-else class="a4-wrap">
-      <div class="a4-page">
+      <div class="a4-page" ref="invoicePage">
 
         <!-- ── Header ── -->
         <div class="inv-header">
@@ -100,7 +166,7 @@ const fmt = (val) => parseFloat(val ?? 0).toLocaleString('en-US', { minimumFract
             <p class="info-line fw-bold">{{ order?.customer?.name }}</p>
             <p class="info-line">
               <i class="fas fa-id-badge me-1 text-muted"></i>
-              {{ order?.customer?.username }}
+              {{ order?.customer?.name }}
             </p>
             <p class="info-line">
               <i class="fas fa-phone me-1 text-muted"></i>
@@ -117,20 +183,16 @@ const fmt = (val) => parseFloat(val ?? 0).toLocaleString('en-US', { minimumFract
             </p>
           </div>
 
-          <div class="bill-col">
-            <p class="info-label">CREATED BY</p>
-            <p class="info-line fw-bold">{{ order?.user?.name }}</p>
-            <p class="info-line">
-              <i class="fas fa-id-badge me-1 text-muted"></i>
-              {{ order?.user?.username }}
-            </p>
-            <p class="info-line">
-              <i class="fas fa-phone me-1 text-muted"></i>
-              {{ order?.user?.phone }}
-            </p>
-            <p class="info-line">
-              <i class="fas fa-envelope me-1 text-muted"></i>
-              {{ order?.user?.email }}
+          <!-- Service Info -->
+          <div class="bill-col" v-if="order?.service">
+            <p class="info-label">SERVICE</p>
+            <div v-if="order.service.photo" class="mb-2">
+              <img :src="order.service.photo" :alt="order.service.service_name" style="max-height:50px;max-width:120px;object-fit:contain;border-radius:6px;">
+            </div>
+            <p class="info-line fw-bold">{{ order?.service?.service_name }}</p>
+            <p class="info-line" v-if="order?.service?.minimum_price">
+              <i class="fas fa-tag me-1 text-muted"></i>
+              Min. Price: {{ setting.currency_icon }} {{ fmt(order.service.minimum_price) }}
             </p>
           </div>
 
@@ -449,10 +511,268 @@ const fmt = (val) => parseFloat(val ?? 0).toLocaleString('en-US', { minimumFract
 
 <style>
 @media print {
-  .no-print { display: none !important; }
-  .a4-wrap  { background: white !important; padding: 0 !important; }
-  .a4-page  { box-shadow: none !important; width: 100% !important; padding: 20px !important; }
-  nav, aside, header, footer, .sidebar,
-  .navbar, .main-sidebar { display: none !important; }
+  /* ─── Hide UI chrome ─── */
+  .no-print,
+  nav, aside, header, footer,
+  .sidebar, .navbar, .main-sidebar,
+  .topbar, #sidebar, #app > *:not(.a4-wrap) {
+    display: none !important;
+  }
+
+  /* ─── Page setup ─── */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* ─── Wrapper & Page ─── */
+  .a4-wrap {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: unset !important;
+  }
+
+  .a4-page {
+    box-shadow: none !important;
+    width: 100% !important;
+    min-height: unset !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif !important;
+    font-size: 11.5pt !important;
+    color: #1a1a2e !important;
+  }
+
+  /* ─── Header accent bar ─── */
+  .inv-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    padding: 14pt 0 12pt 0 !important;
+    border-top: 5pt solid #2d6a9f !important;
+    border-bottom: 1.5pt solid #2d6a9f !important;
+    margin-bottom: 12pt !important;
+  }
+
+  .company-logo {
+    max-height: 56pt !important;
+    max-width: 160pt !important;
+  }
+
+  .company-name {
+    font-size: 16pt !important;
+    font-weight: 900 !important;
+    color: #1a1a2e !important;
+    margin: 0 0 3pt 0 !important;
+  }
+
+  .company-info {
+    font-size: 9pt !important;
+    color: #4a4a6a !important;
+    margin: 1.5pt 0 !important;
+    line-height: 1.5 !important;
+  }
+
+  /* ─── Invoice title ─── */
+  .inv-title {
+    font-size: 26pt !important;
+    font-weight: 900 !important;
+    letter-spacing: 5pt !important;
+    color: #2d6a9f !important;
+    margin: 0 0 5pt 0 !important;
+  }
+
+  .print-headline {
+    font-size: 8.5pt !important;
+    color: #6a6a8a !important;
+    margin: 0 0 8pt 0 !important;
+  }
+
+  /* ─── Status badge ─── */
+  .inv-badge {
+    display: inline-block !important;
+    padding: 3pt 12pt !important;
+    border-radius: 20pt !important;
+    font-size: 8.5pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 1pt !important;
+    border: 1.5pt solid currentColor !important;
+  }
+  .badge-paid    { background: #d1fae5 !important; color: #065f46 !important; }
+  .badge-due     { background: #fee2e2 !important; color: #991b1b !important; }
+  .badge-partial { background: #fef3c7 !important; color: #92400e !important; }
+
+  /* ─── Divider ─── */
+  .h-divider {
+    border: none !important;
+    border-top: 1pt solid #c8d8e8 !important;
+    margin: 10pt 0 !important;
+  }
+
+  /* ─── Info section (Bill To / Service / Meta) ─── */
+  .info-section {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 12pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .bill-col { flex: 1 !important; }
+  .meta-col { flex: 1.2 !important; text-align: right !important; }
+
+  .info-label {
+    font-size: 7.5pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5pt !important;
+    color: #2d6a9f !important;
+    margin: 0 0 5pt 0 !important;
+    text-transform: uppercase !important;
+    border-bottom: 1pt solid #c8d8e8 !important;
+    padding-bottom: 3pt !important;
+  }
+
+  .info-line {
+    margin: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.8 !important;
+    color: #1a1a2e !important;
+  }
+
+  /* ─── Meta table ─── */
+  .meta-table { border-collapse: collapse !important; margin-left: auto !important; }
+  .meta-table td { padding: 2.5pt 5pt !important; font-size: 10pt !important; vertical-align: top !important; }
+  .ml {
+    color: #4a4a6a !important;
+    text-align: left !important;
+    padding-right: 16pt !important;
+    white-space: nowrap !important;
+  }
+  .mv {
+    color: #1a1a2e !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    font-weight: 600 !important;
+  }
+
+  /* ─── Items table ─── */
+  .items-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 6pt !important;
+  }
+
+  .items-table thead tr {
+    background: #2d6a9f !important;
+    border: none !important;
+  }
+
+  .items-table th {
+    font-size: 9pt !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5pt !important;
+    color: #ffffff !important;
+    padding: 8pt 7pt !important;
+    text-align: left !important;
+  }
+
+  .items-table td {
+    padding: 7pt 7pt !important;
+    vertical-align: top !important;
+    font-size: 10.5pt !important;
+    border-bottom: 0.5pt solid #dce8f5 !important;
+    color: #1a1a2e !important;
+  }
+
+  .items-table tbody tr:nth-child(even) td {
+    background: #f5f9ff !important;
+  }
+
+  /* ─── Totals ─── */
+  .totals-section {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-top: 8pt !important;
+  }
+
+  .totals-table { border-collapse: collapse !important; min-width: 240pt !important; }
+  .totals-table td { padding: 5pt 7pt !important; font-size: 11pt !important; }
+  .tl { color: #4a4a6a !important; text-align: left !important; padding-right: 24pt !important; }
+  .tv { color: #1a1a2e !important; text-align: right !important; font-weight: 600 !important; }
+
+  .total-row td {
+    background: #2d6a9f !important;
+    color: #ffffff !important;
+    font-size: 12.5pt !important;
+    font-weight: 800 !important;
+    padding: 8pt 7pt !important;
+    border: none !important;
+  }
+
+  /* ─── Notes ─── */
+  .notes-section {
+    margin-top: 14pt !important;
+    padding: 10pt 12pt !important;
+    background: #f0f7ff !important;
+    border-radius: 5pt !important;
+    border-left: 4pt solid #2d6a9f !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-notes {
+    margin-top: 10pt !important;
+    padding: 8pt 12pt !important;
+    background: #fffbeb !important;
+    border-radius: 5pt !important;
+    border-left: 4pt solid #f59e0b !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-note-line {
+    margin: 0 !important;
+    font-size: 9.5pt !important;
+    color: #7a5000 !important;
+    line-height: 1.8 !important;
+  }
+
+  /* ─── Signature line ─── */
+  .inv-footer::before {
+    content: '' !important;
+    display: block !important;
+    margin: 0 auto 16pt auto !important;
+    width: 60% !important;
+  }
+
+  /* ─── Footer ─── */
+  .inv-footer {
+    text-align: center !important;
+    margin-top: 24pt !important;
+    color: #4a4a6a !important;
+    font-size: 9pt !important;
+    border-top: 2pt solid #2d6a9f !important;
+    padding-top: 10pt !important;
+    line-height: 1.8 !important;
+    background: transparent !important;
+  }
+
+  /* ─── Color helpers ─── */
+  .text-success { color: #065f46 !important; }
+  .text-danger  { color: #991b1b !important; }
+  .text-warning { color: #92400e !important; }
+  .text-muted   { color: #6a6a8a !important; }
+  .fw-bold, .fw-semibold { font-weight: 700 !important; }
+
+  /* ─── Page breaks ─── */
+  .items-table { page-break-inside: auto !important; }
+  .items-table tr { page-break-inside: avoid !important; }
 }
 </style>

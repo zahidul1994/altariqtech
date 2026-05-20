@@ -73,7 +73,8 @@ class ReviewController extends Controller
         $order->review_id = $review->id;
         $order->save();
         $service=Service::find($order->service_id);
-        $service->total_review++;
+
+        $service->total_review+=1;
         $service->average_rating=($service->average_rating+$request->rating)/$service->total_review;
         $service->save();
 

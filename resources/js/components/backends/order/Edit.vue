@@ -6,11 +6,12 @@ import { useRouter, useRoute } from 'vue-router';
 import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
 import NoPermission from '@/pages/NoPermission.vue';
 import { useOrderStore } from '@/stores/orderStore'
-
+import { useServiceStore } from '@/stores/serviceStore'
 const router = useRouter();
 const route = useRoute();
 const orderStore = useOrderStore();
-
+const serviceStore = useServiceStore();
+serviceStore.getAllService();
 const customers = ref([]);
 
 const getCustomers = async () => {
@@ -27,14 +28,14 @@ onMounted(() => {
 });
 
 const form = reactive(new Form({
-    invoice_no: '',
+   service_id: '',
     customer_id: '',
     date: '',
-    payment_status: 'Due',
+    payment_status: '',
     note: '',
-    discount: 0,
-    sub_total: 0,
-    payment_method: 'Cash',
+    discount: '',
+    sub_total: '',
+    payment_method: '',
     payment_details: {
         transaction_id: '',
         bank_name: ''
@@ -43,17 +44,16 @@ const form = reactive(new Form({
         address: '',
         city: ''
     },
-    paid: 0,
-    due: 0,
-    total_days: 0,
-    grand_total: 0,
-    is_seen: 0
+    paid: '',
+    due: '',
+    total_days: '',
+    grand_total: '',
+    
 }));
 
 orderStore.editOrder(route.params.id).then(() => {
     form.fill(orderStore.order);
-    
-    // Parse JSON fields if they come as strings, or use directly if they are already parsed
+
     if (orderStore.order.payment_details) {
         try {
             const pd = typeof orderStore.order.payment_details === 'string' 
@@ -113,9 +113,10 @@ const updateOrder = async () => {
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
-                                            <label for="invoice_no" class="form-label">Invoice No <span class="text-danger">*</span></label>
-                                            <input v-model="form.invoice_no" type="text" class="form-control" id="invoice_no" placeholder="Enter Invoice No" required>
-                                            <HasError :form="form" field="invoice_no" />
+                                            <label for="service_id" class="form-label">Service <span class="text-danger">*</span></label>
+                                             <v-select v-model="form.service_id" :options="serviceStore.allService" label="service_name" :reduce="service => service.id" id="service_id" :class="{ 'is-invalid': form.errors.has('service_id') }" />
+                                            <HasError :form="form" field="service_id" />
+                                          
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="customer_id" class="form-label">Customer <span class="text-danger">*</span></label>

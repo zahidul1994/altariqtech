@@ -60,6 +60,7 @@ class OrderController extends Controller
                 'date'          => date('Y-m-d'),
                 'invoice_no'          => IdGenerator::generate(['table' => 'orders', 'field' => 'invoice_no', 'length' => 10, 'prefix' => 'INV-']),
                 'customer_id'          => Auth::id(),
+                'service_id'       => $request->service_id,
                 'customer_name'       => $request->name,
                 'customer_phone'      => $request->phone,
                 'customer_email'      => $request->email,

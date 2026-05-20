@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('invoice_no');
             $table->unsignedBigInteger('customer_id');
             $table->foreign('customer_id')->references('id')->on('users')->onDelete('cascade');
+            $table->unsignedBigInteger('service_id');
+            $table->foreign('service_id')->references('id')->on('services')->onDelete('cascade');
             $table->string('date');
             $table->string('payment_status')->default('Due');
             $table->string('note',500)->nullable();

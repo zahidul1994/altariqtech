@@ -1,13 +1,14 @@
 <?php
 
 namespace App\Http\Controllers\Portal;
-
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Service;
 use App\Models\User;
 use App\Service\AuthService;
 use Brian2694\Toastr\Facades\Toastr;
 use Exception;
+use Haruncpi\LaravelIdGenerator\IdGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
+       
         try {
             if ($request->ajax()) {
                 $query = Order::with('customer', 'user');
@@ -65,8 +67,9 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'invoice_no' => 'required|unique:orders,invoice_no',
+            
             'customer_id' => 'required|exists:users,id',
+            'service_id' => 'required|exists:services,id',
             'date' => 'required',
             'payment_status' => 'required',
             'payment_method' => 'required',
@@ -77,8 +80,9 @@ class OrderController extends Controller
         try {
             DB::beginTransaction();
             $order = new Order();
-            $order->invoice_no = $request->invoice_no;
+            $order->invoice_no =  IdGenerator::generate(['table' => 'orders', 'field' => 'invoice_no', 'length' => 10, 'prefix' => 'INV-']);
             $order->customer_id = $request->customer_id;
+            $order->service_id = $request->service_id;
             $order->date = $request->date;
             $order->payment_status = $request->payment_status;
             $order->note = $request->note;
@@ -87,6 +91,7 @@ class OrderController extends Controller
             $order->payment_method = $request->payment_method;
             $order->payment_details = $request->payment_details;
             $order->working_address = $request->working_address; 
+            $order->is_seen = 1;
             $order->paid = $request->paid ?? 0;
             $order->due = $request->due ?? 0;
             $order->total_days = $request->total_days ?? 0;
@@ -95,6 +100,7 @@ class OrderController extends Controller
             $order->created_user_id = Auth::id();
             $order->updated_user_id = Auth::id();
             $order->save();
+            Service::find($request->service_id)->increment('total_orders');
 
             DB::commit();
             return response()->json(['success' => true], 201);
@@ -111,7 +117,9 @@ class OrderController extends Controller
     public function edit(Request $request, $id)
     {
         if ($request->ajax()) {
-            $data = Order::findOrFail($id);
+            $data = Order::with('customer', 'user','service')->findOrFail($id);
+            $data->is_seen = 1;
+            $data->save();
             return response()->json($data);
         }
 
@@ -120,7 +128,9 @@ class OrderController extends Controller
     public function show(Request $request, $id)
     {
         if ($request->ajax()) {
-            $data = Order::with('customer', 'user')->findOrFail($id);
+            $data = Order::with('customer', 'user','service')->findOrFail($id);
+            $data->is_seen = 1;
+            $data->save();
             return response()->json($data);
         }
 
@@ -130,8 +140,7 @@ class OrderController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'invoice_no' => 'required|unique:orders,invoice_no,' . $id,
-            'customer_id' => 'required|exists:users,id',
+            'service_id' => 'required|exists:services,id',
             'date' => 'required',
             'payment_status' => 'required',
             'payment_method' => 'required',
@@ -142,8 +151,11 @@ class OrderController extends Controller
         try {
             DB::beginTransaction();
             $order = Order::findOrFail($id);
-            $order->invoice_no = $request->invoice_no;
-            $order->customer_id = $request->customer_id;
+            if ($order->service_id != $request->service_id) {
+                Service::find($order->service_id)->decrement('total_orders');
+                Service::find($request->service_id)->increment('total_orders');
+            }
+            $order->service_id = $request->service_id;
             $order->date = $request->date;
             $order->payment_status = $request->payment_status;
             $order->note = $request->note;
@@ -153,6 +165,7 @@ class OrderController extends Controller
             $order->payment_details = $request->payment_details;
             $order->working_address = $request->working_address;
             $order->paid = $request->paid ?? 0;
+            $order->is_seen = 1;
             $order->due = $request->due ?? 0;
             $order->total_days = $request->total_days ?? 0;
             $order->grand_total = $request->grand_total ?? 0;
@@ -220,7 +233,7 @@ class OrderController extends Controller
     public function allCustomer()
     {
         try {
-            $customers = User::select('id', 'name')->get();
+            $customers = User::whereStatus(1)->whereUserType('Customer')->select('id', 'name')->get();
             return response()->json($customers, 200);
         } catch (Exception $e) {
             return response()->json([

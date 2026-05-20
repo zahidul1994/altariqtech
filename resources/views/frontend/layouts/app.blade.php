@@ -11,7 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="api-base-url" content="{{ url('/') }}" />
     {!! SEO::generate() !!}
-    @laravelPWA
+    {{-- @laravelPWA --}}
     @vite('resources/css/app.css')
     @stack('css')
     @if (filled(Helper::setting()->google_tag_script))

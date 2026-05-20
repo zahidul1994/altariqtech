@@ -5,11 +5,11 @@ import { toast } from 'vue3-toastify';
 import { useRouter } from 'vue-router';
 import { Button, HasError, AlertError } from 'vform/src/components/bootstrap5';
 import NoPermission from '@/pages/NoPermission.vue';
-
+import { useServiceStore } from '@/stores/serviceStore'
 const router = useRouter();
-
+const serviceStore = useServiceStore();
 const customers = ref([]);
-
+serviceStore.getAllService();
 const getCustomers = async () => {
     try {
         const response = await axios.get('all-customer');
@@ -23,8 +23,11 @@ onMounted(() => {
     getCustomers();
 });
 
+
+   
+    
 const form = reactive(new Form({
-    invoice_no: '',
+    service_id: '',
     customer_id: '',
     date: '',
     payment_status: 'Due',
@@ -87,9 +90,9 @@ const createOrder = async () => {
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
-                                            <label for="invoice_no" class="form-label">Invoice No <span class="text-danger">*</span></label>
-                                            <input v-model="form.invoice_no" type="text" class="form-control" id="invoice_no" placeholder="Enter Invoice No" required>
-                                            <HasError :form="form" field="invoice_no" />
+                                            <label for="service_id" class="form-label">Service <span class="text-danger">*</span></label>
+                                            <v-select v-model="form.service_id" :options="serviceStore.allService" label="service_name" :reduce="service => service.id" id="service_id" :class="{ 'is-invalid': form.errors.has('service_id') }" />
+                                            <HasError :form="form" field="service_id" />
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="customer_id" class="form-label">Customer <span class="text-danger">*</span></label>

@@ -399,7 +399,58 @@
             @endif
         </div>
     </section>
-        
+
+    {{-- ═══ Testimonials Section ═══ --}}
+    <section class="bg-gray-50 px-4 py-20 dark:bg-gray-900">
+        <div class="mx-auto max-w-7xl">
+            <div class="reveal mb-14 text-center">
+                <span class="mb-4 inline-block rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                   Our Clients Say
+                </span>
+                <h2 class="font-display text-3xl font-bold leading-tight text-gray-900 dark:text-white md:text-4xl">
+                    our clients 
+                    <span class="gradient-text">latest review</span>
+                </h2>
+            </div>
+
+            @if($latestReviews->count())
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($latestReviews as $review)
+                        <div class="reveal rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800 text-center">
+                            <img loading="lazy"
+                                 src="https://ui-avatars.com/api/?name={{ urlencode($review->customer->name) }}&background=random&color=fff&size=128"
+                                 class="w-16 h-16 rounded-full object-cover shadow mx-auto mb-4 ring-4 ring-blue-500/20"
+                                 alt="{{ $review->customer->name }}" />
+                            <h3 class="font-display text-lg font-bold text-gray-900 dark:text-white">{{ $review->customer->name }}</h3>
+                            <h4 class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-3">{{ $review->customer->position }}</h4>
+                            <div class="flex justify-center gap-1 mb-4">
+                                @for($i = 0; $i < $review->rating; $i++)
+                                    <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                @endfor
+                            </div>
+                            <p class="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                                <span class="text-blue-500 text-2xl font-serif leading-none">"</span>
+                                {{ $review->comment }}
+                                <span class="text-blue-500 text-2xl font-serif leading-none">"</span>
+                            </p>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="py-20 text-center">
+                    <div class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30">
+                        <svg class="h-12 w-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </div>
+                    <p class="text-lg text-gray-500 dark:text-gray-400">{{ __('home.testimonials_empty') }}</p>
+                </div>
+            @endif
+        </div>
+    </section>
 
     <section id="ctaSection" class="relative overflow-hidden bg-gray-950 px-4 py-24">
 
