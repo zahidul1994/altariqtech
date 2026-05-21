@@ -7,7 +7,7 @@ return [
     'views'                 => 'المشاهدات',
     'reviews'               => 'التقييمات',
     'orders'                => 'الطلبات',
-
+    'rating'                => 'التقييم',
     // WhatsApp CTA
     'wa_cta_heading'        => 'هل تريد الطلب بسرعة؟',
     'wa_cta_sub'            => 'راسلنا على واتساب، نرد فورًا.',

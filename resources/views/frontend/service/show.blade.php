@@ -74,12 +74,9 @@
                     <span class="text-white/70">{{ __('service.starting_from') }}</span>
                 </div>
                 <div class="flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm">
-                    <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                    <span class="font-bold">{{ number_format($service->views) }}</span>
-                    <span class="text-white/70">{{ __('service.views') }}</span>
-                </div>
-                <div class="flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm">
-                    <svg class="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    @for($i = 0; $i < 5; $i++)
+                         <i class="fa fa-star {{ $i < $service->average_rating ? 'text-yellow-400' : 'text-gray-400' }}"></i>
+                    @endfor
                     <span class="font-bold">{{ $service->total_review }}</span>
                     <span class="text-white/70">{{ __('service.reviews') }}</span>
                 </div>
@@ -236,7 +233,72 @@
                 </button>
             </form>
         </div>
-         @php $faqs = json_decode($service->faqs, true); @endphp
+        {{-- ═══ Latest Reviews (this service) ═══ --}}
+        @if($latestReviews->count())
+        <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                <span class="inline-block w-1 h-6 rounded-full bg-gradient-to-b from-yellow-400 to-orange-500"></span>
+                {{ __('service.client_reviews') }}
+                <span class="ml-auto text-sm font-normal text-gray-400 dark:text-gray-500">{{ $latestReviews->count() }} {{ __('service.reviews') }}</span>
+            </h2>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                @foreach($latestReviews as $review)
+                <div class="group relative flex flex-col rounded-2xl border border-gray-100 bg-gray-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+
+                    {{-- Decorative quote --}}
+                    <div class="pointer-events-none absolute right-4 top-4 select-none text-5xl font-serif leading-none text-blue-100 dark:text-blue-900/40">&rdquo;</div>
+
+                    {{-- Stars --}}
+                    <div class="mb-3 flex items-center gap-1">
+                        @for($i = 1; $i <= 5; $i++)
+                            <svg class="h-4 w-4 flex-shrink-0 fill-current {{ $i <= $review->rating ? 'text-yellow-400' : 'text-gray-200 dark:text-gray-600' }}" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        @endfor
+                        <span class="ml-1.5 text-xs font-bold text-yellow-500">{{ number_format($review->rating, 1) }}/5</span>
+                    </div>
+
+                    {{-- Comment --}}
+                    <p class="mb-5 flex-1 text-sm italic leading-relaxed text-gray-600 dark:text-gray-400">
+                        &ldquo;{{ $review->comment }}&rdquo;
+                    </p>
+
+                    {{-- Divider --}}
+                    <div class="mb-4 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent dark:via-gray-700"></div>
+
+                    {{-- Reviewer --}}
+                    <div class="flex items-center gap-3">
+                        <img loading="lazy"
+                             src="https://ui-avatars.com/api/?name={{ urlencode($review->customer->name ?? 'User') }}&background=3b82f6&color=fff&size=128&bold=true"
+                             class="h-10 w-10 flex-shrink-0 rounded-full object-cover ring-2 ring-blue-500/30 transition-transform duration-300 group-hover:scale-105"
+                             alt="{{ $review->customer->name ?? 'Customer' }}" />
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-bold text-gray-900 dark:text-white">{{ $review->customer->name ?? 'Anonymous' }}</p>
+                            <p class="text-xs text-gray-400 dark:text-gray-500">{{ $review->created_at->diffForHumans() }}</p>
+                        </div>
+                        <span class="ml-auto inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                            <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            Verified
+                        </span>
+                    </div>
+
+                    {{-- Reply from admin --}}
+                    @if(!empty($review->reply))
+                    <div class="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 dark:border-blue-900/30 dark:bg-blue-900/10">
+                        <p class="mb-1 text-xs font-bold text-blue-700 dark:text-blue-400">💬 {{ __('service.reply_label') ?? 'Our Reply' }}</p>
+                        <p class="text-xs leading-relaxed text-blue-600 dark:text-blue-300">{{ $review->reply }}</p>
+                    </div>
+                    @endif
+                </div>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
+        @php $faqs = json_decode($service->faqs, true); @endphp
         @if(!empty($faqs))
         <div class="mb-8 reveal rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm p-8">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">

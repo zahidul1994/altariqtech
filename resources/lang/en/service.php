@@ -7,7 +7,7 @@ return [
     'views'                 => 'Views',
     'reviews'               => 'Reviews',
     'orders'                => 'Orders',
-
+    'rating'                => 'Rating',
     // WhatsApp CTA
     'wa_cta_heading'        => 'Want to order quickly?',
     'wa_cta_sub'            => 'Message us on WhatsApp, we reply instantly.',
@@ -61,5 +61,7 @@ return [
     'need_help_sub'     => 'Contact us, we are ready to help 24/7',
     'contact_us'        => 'Contact Us',
     'order_sub'         => 'Fill in the form below and we will get back to you shortly',
+    'reply_label'       => 'Our Reply',
+    'client_reviews'    => 'Client Reviews',
 
 ];

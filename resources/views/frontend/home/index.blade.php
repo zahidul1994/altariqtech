@@ -400,47 +400,90 @@
         </div>
     </section>
 
-    {{-- ═══ Testimonials Section ═══ --}}
-    <section class="bg-gray-50 px-4 py-20 dark:bg-gray-900">
-        <div class="mx-auto max-w-7xl">
+    {{-- ═══ Latest Reviews Section ═══ --}}
+    <section id="reviewsSection" class="relative overflow-hidden bg-white px-4 py-20 dark:bg-gray-950">
+
+        {{-- Decorative blobs --}}
+        <div class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-blue-100/60 blur-3xl dark:bg-blue-900/20"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-purple-100/60 blur-3xl dark:bg-purple-900/20"></div>
+
+        <div class="relative mx-auto max-w-7xl">
+
+            {{-- Section header --}}
             <div class="reveal mb-14 text-center">
-                <span class="mb-4 inline-block rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
-                   Our Clients Say
+                <span class="mb-4 inline-block rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                    {{ __('home.reviews_badge') }}
                 </span>
-                <h2 class="font-display text-3xl font-bold leading-tight text-gray-900 dark:text-white md:text-4xl">
-                    our clients 
-                    <span class="gradient-text">latest review</span>
+                <h2 class="font-display text-3xl font-bold leading-tight text-gray-900 dark:text-white md:text-4xl lg:text-5xl">
+                    {{ __('home.reviews_heading') }}
+                    <span class="gradient-text">{{ __('home.reviews_heading_span') }}</span>
                 </h2>
+                <p class="mx-auto mt-4 max-w-xl text-base text-gray-500 dark:text-gray-400">
+                    {{ __('home.reviews_subtext') }}
+                </p>
+                <div class="mt-5 flex justify-center gap-2">
+                    <span class="block h-1 w-10 rounded-full bg-blue-500"></span>
+                    <span class="block h-1 w-4 rounded-full bg-purple-500"></span>
+                    <span class="block h-1 w-2 rounded-full bg-pink-500"></span>
+                </div>
             </div>
 
             @if($latestReviews->count())
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($latestReviews as $review)
-                        <div class="reveal rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800 text-center">
-                            <img loading="lazy"
-                                 src="https://ui-avatars.com/api/?name={{ urlencode($review->customer->name) }}&background=random&color=fff&size=128"
-                                 class="w-16 h-16 rounded-full object-cover shadow mx-auto mb-4 ring-4 ring-blue-500/20"
-                                 alt="{{ $review->customer->name }}" />
-                            <h3 class="font-display text-lg font-bold text-gray-900 dark:text-white">{{ $review->customer->name }}</h3>
-                            <h4 class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-3">{{ $review->customer->position }}</h4>
-                            <div class="flex justify-center gap-1 mb-4">
-                                @for($i = 0; $i < $review->rating; $i++)
-                                    <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 24 24">
+                        <div class="reveal group relative flex flex-col rounded-2xl border border-gray-100 bg-white p-7 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10 dark:border-gray-700 dark:bg-gray-800">
+
+                            {{-- Quote decoration --}}
+                            <div class="pointer-events-none absolute right-5 top-5 text-6xl font-serif leading-none text-blue-100 dark:text-blue-900/40 select-none">&rdquo;</div>
+
+                            {{-- Stars --}}
+                            <div class="mb-4 flex gap-1">
+                                @for($i = 1; $i <= 5; $i++)
+                                    <svg class="h-4 w-4 flex-shrink-0 {{ $i <= $review->rating ? 'text-yellow-400' : 'text-gray-200 dark:text-gray-600' }} fill-current" viewBox="0 0 24 24">
                                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                                     </svg>
                                 @endfor
+                                <span class="ml-1 text-xs font-semibold text-yellow-500">{{ number_format($review->rating, 1) }}/5</span>
                             </div>
-                            <p class="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                                <span class="text-blue-500 text-2xl font-serif leading-none">"</span>
-                                {{ $review->comment }}
-                                <span class="text-blue-500 text-2xl font-serif leading-none">"</span>
+
+                            {{-- Comment --}}
+                            <p class="mb-6 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400 italic">
+                                &ldquo;{{ $review->comment }}&rdquo;
                             </p>
+
+                            {{-- Divider --}}
+                            <div class="mb-5 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent dark:via-gray-700"></div>
+
+                            {{-- Reviewer info --}}
+                            <div class="flex items-center gap-3">
+                                <img loading="lazy"
+                                     src="https://ui-avatars.com/api/?name={{ urlencode($review->customer->name ?? 'User') }}&background=3b82f6&color=fff&size=128&bold=true"
+                                     class="h-11 w-11 flex-shrink-0 rounded-full object-cover ring-2 ring-blue-500/30 transition-transform duration-300 group-hover:scale-105"
+                                     alt="{{ $review->customer->name ?? 'Customer' }}" />
+                                <div class="min-w-0">
+                                    <p class="truncate font-display text-sm font-bold text-gray-900 dark:text-white">{{ $review->customer->name ?? 'Anonymous' }}</p>
+                                    @if(!empty($review->customer->position))
+                                        <p class="truncate text-xs text-blue-600 dark:text-blue-400">{{ $review->customer->position }}</p>
+                                    @endif
+                                    <p class="text-xs text-gray-400 dark:text-gray-500">{{ $review->created_at->diffForHumans() }}</p>
+                                </div>
+                                {{-- Verified badge --}}
+                                <div class="ml-auto flex-shrink-0">
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                                        <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        Verified
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     @endforeach
                 </div>
             @else
                 <div class="py-20 text-center">
-                    <div class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30">
+                    <div
+                        class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30">
                         <svg class="h-12 w-12 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -449,6 +492,125 @@
                     <p class="text-lg text-gray-500 dark:text-gray-400">{{ __('home.testimonials_empty') }}</p>
                 </div>
             @endif
+        </div>
+    </section>
+
+    {{-- ═══ FAQ Section ═══ --}}
+    <section id="faqSection" class="relative overflow-hidden bg-gray-50 px-4 py-20 dark:bg-gray-900">
+
+        {{-- Background pattern --}}
+        <div class="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.06]" aria-hidden="true">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="faqGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#faqGrid)" />
+            </svg>
+        </div>
+
+        <div class="relative mx-auto max-w-3xl">
+
+            {{-- Section header --}}
+            <div class="reveal mb-12 text-center">
+                <span class="mb-4 inline-block rounded-full bg-purple-100 px-4 py-1.5 text-sm font-semibold uppercase tracking-widest text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
+                    {{ __('home.faq_badge') }}
+                </span>
+                <h2 class="font-display text-3xl font-bold leading-tight text-gray-900 dark:text-white md:text-4xl">
+                    {{ __('home.faq_heading') }}
+                    <span class="gradient-text">{{ __('home.faq_heading_span') }}</span>
+                </h2>
+                <p class="mx-auto mt-4 max-w-xl text-base text-gray-500 dark:text-gray-400">
+                    {{ __('home.faq_subtext') }}
+                </p>
+                <div class="mt-5 flex justify-center gap-2">
+                    <span class="block h-1 w-10 rounded-full bg-purple-500"></span>
+                    <span class="block h-1 w-4 rounded-full bg-blue-500"></span>
+                    <span class="block h-1 w-2 rounded-full bg-pink-500"></span>
+                </div>
+            </div>
+
+            {{-- FAQ Accordion --}}
+            <div class="reveal space-y-3" id="faqAccordion">
+                @php
+                    $faqs = [
+                        [
+                            'q' => __('home.faq_q1'),
+                            'a' => __('home.faq_a1'),
+                            'icon' => '🤝',
+                        ],
+                        [
+                            'q' => __('home.faq_q2'),
+                            'a' => __('home.faq_a2'),
+                            'icon' => '⚡',
+                        ],
+                        [
+                            'q' => __('home.faq_q3'),
+                            'a' => __('home.faq_a3'),
+                            'icon' => '🔍',
+                        ],
+                        [
+                            'q' => __('home.faq_q4'),
+                            'a' => __('home.faq_a4'),
+                            'icon' => '💰',
+                        ],
+                        [
+                            'q' => __('home.faq_q5'),
+                            'a' => __('home.faq_a5'),
+                            'icon' => '🛡️',
+                        ],
+                    ];
+                @endphp
+
+                @foreach($faqs as $fi => $faq)
+                    <div class="faq-item overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-purple-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 dark:hover:border-purple-600">
+                        <button
+                            type="button"
+                            class="faq-trigger flex w-full items-center gap-4 px-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-500"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-{{ $fi }}"
+                            id="faq-btn-{{ $fi }}"
+                        >
+                            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-purple-100 text-lg dark:bg-purple-900/40">{{ $faq['icon'] }}</span>
+                            <span class="flex-1 font-display text-sm font-semibold text-gray-900 dark:text-white sm:text-base">{{ $faq['q'] }}</span>
+                            <svg class="faq-chevron h-5 w-5 flex-shrink-0 text-gray-400 transition-transform duration-300 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div
+                            id="faq-panel-{{ $fi }}"
+                            role="region"
+                            aria-labelledby="faq-btn-{{ $fi }}"
+                            class="faq-panel max-h-0 overflow-hidden transition-[max-height] duration-500 ease-in-out"
+                        >
+                            <div class="border-t border-gray-100 px-6 pb-6 pt-4 dark:border-gray-700">
+                                <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">{{ $faq['a'] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{-- Bottom CTA inside FAQ --}}
+            <div class="reveal mt-10 flex flex-col items-center gap-3 rounded-2xl border border-purple-100 bg-white p-6 text-center shadow-sm dark:border-purple-900/30 dark:bg-gray-800 sm:flex-row sm:text-left">
+                <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 text-xl text-white shadow">
+                    💬
+                </div>
+                <div class="flex-1">
+                    <p class="font-display text-sm font-bold text-gray-900 dark:text-white">{{ __('home.faq_cta_title') }}</p>
+                    <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{{ __('home.faq_cta_desc') }}</p>
+                </div>
+                @php $waLink = (@Helper::setting()->whatsapp ?? 'https://wa.me/') . '?text=' . urlencode('Hi, I have a question about your services.'); @endphp
+                <a href="{{ $waLink }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex flex-shrink-0 items-center gap-2 rounded-xl bg-green-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-green-600 hover:shadow-green-500/30 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        <path d="M12.004 2.003C6.465 2.003 2 6.468 2 12.007c0 1.76.455 3.442 1.243 4.914L2 22l5.236-1.208A9.978 9.978 0 0012.004 22c5.539 0 10.004-4.465 10.004-10.003S17.543 2.003 12.004 2.003zm0 18.33a8.297 8.297 0 01-4.232-1.158l-.303-.18-3.106.816.83-3.037-.197-.312A8.3 8.3 0 013.7 12.007c0-4.584 3.72-8.307 8.304-8.307 4.582 0 8.303 3.723 8.303 8.307 0 4.586-3.721 8.326-8.303 8.326z"/>
+                    </svg>
+                    {{ __('home.faq_cta_btn') }}
+                </a>
+            </div>
         </div>
     </section>
 
@@ -574,6 +736,40 @@
         nextBtn?.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
         dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.dot); resetAuto(); }));
         startAuto();
+
+        /* ── 5. FAQ Accordion ── */
+        document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const panel   = document.getElementById(btn.getAttribute('aria-controls'));
+                const chevron = btn.querySelector('.faq-chevron');
+                const isOpen  = btn.getAttribute('aria-expanded') === 'true';
+
+                // Close all others
+                document.querySelectorAll('.faq-trigger').forEach(function (other) {
+                    if (other !== btn) {
+                        const op = document.getElementById(other.getAttribute('aria-controls'));
+                        const oc = other.querySelector('.faq-chevron');
+                        other.setAttribute('aria-expanded', 'false');
+                        if (op)  { op.style.maxHeight = '0px'; }
+                        if (oc)  { oc.style.transform = ''; }
+                        other.closest('.faq-item').classList.remove('border-purple-400', 'dark:border-purple-500');
+                    }
+                });
+
+                // Toggle current
+                if (!isOpen) {
+                    btn.setAttribute('aria-expanded', 'true');
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                    chevron.style.transform = 'rotate(180deg)';
+                    btn.closest('.faq-item').classList.add('border-purple-400', 'dark:border-purple-500');
+                } else {
+                    btn.setAttribute('aria-expanded', 'false');
+                    panel.style.maxHeight = '0px';
+                    chevron.style.transform = '';
+                    btn.closest('.faq-item').classList.remove('border-purple-400', 'dark:border-purple-500');
+                }
+            });
+        });
     });
     </script>
 @endpush

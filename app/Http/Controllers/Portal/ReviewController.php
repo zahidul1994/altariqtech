@@ -63,6 +63,7 @@ class ReviewController extends Controller
             ['order_id' => $request->order_id],
             [
                 'customer_id' => $order->customer_id,
+                'service_id' => $order->service_id,
                 'rating' => $request->rating,
                 'comment' => $request->comment,
                 'status' => 0,

@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 use App\Models\Page;
+use App\Models\Review;
+use App\Models\Service;
 use App\Service\SeoService;
 use Illuminate\Http\Request;
-use App\Models\Service;
 
 class ServiceController extends Controller
 {
@@ -37,8 +38,8 @@ class ServiceController extends Controller
             ->inRandomOrder()
             ->take(4)
             ->get();
-
-        return view('frontend.service.show', compact('data', 'relatedServices'))
+        $latestReviews = Review::with('customer')->whereStatus(1)->whereServiceId($data->id)->latest()->take(6)->get();
+        return view('frontend.service.show', compact('data', 'relatedServices', 'latestReviews'))
             ->with('service', $data);
     }
 
