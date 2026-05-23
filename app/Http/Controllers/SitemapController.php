@@ -1,8 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
-
+use Illuminate\Support\Facades\Route;
 use App\Models\Service;
 use Illuminate\Http\Request;
 
@@ -27,11 +26,11 @@ class SitemapController extends Controller
 
     public function service()
     {
-        $services = Service::whereStatus(1)
+        $services = Service::whereStatus(1)->whereLanguage('en')
             ->select('id','language','service_name', 'slug', 'photo', 'created_at')
             ->orderBy('created_at', 'desc')
             ->get()
-            ->unique('slug')
+           
             ->map(function ($service) {
                 return [
                     'loc'      => url('service/' . $service->slug),

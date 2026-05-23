@@ -252,7 +252,7 @@ getResults();
                 <td class="col-org">
                   <div class="org-info">
                     <div class="org-avatar">
-                      <i class="fas fa-heading"></i>
+                      <img :src="gallery?.photo" alt="Gallery Image" class="img-fluid" />
                     </div>
                     <span class="org-name"><a target="_blank" :href="`${'/gallery/' + gallery?.slug}`" class="link-text">{{ gallery?.title }}</a></span>
                   </div>

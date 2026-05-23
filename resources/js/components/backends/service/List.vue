@@ -254,20 +254,20 @@ getResults();
                 <td class="col-org">
                   <div class="org-info">
                     <div class="org-avatar">
-                      <i :class="service?.icon_name || 'fas fa-cog'"></i>
+                      <img :src="service?.photo" alt="Service Image" class="img-fluid" />
                     </div>
                     <div class="org-details">
                       <a target="_blank" :href="`/service/${service?.slug}`" class="link-text">
                         {{ service?.service_name }}
                       </a>
-                      <small class="text-muted">{{ service?.slug }}</small>
+                      <small class="text-muted"></small>
                     </div>
                   </div>
                 </td>
 
                 <td class="col-type">
                   <span class="badge bg-info text-white">
-                    {{ service?.language === 'bn' ? 'Bengali' : 'English' }}
+                    {{ service?.language === 'bn' ? 'Arabic' : 'English' }}
                   </span>
                 </td>
 
