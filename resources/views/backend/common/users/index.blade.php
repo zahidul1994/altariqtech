@@ -4,6 +4,26 @@
 <link rel="stylesheet" href="{{asset('backend/assets/js/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css')}}">
 <link rel="stylesheet" href="{{asset('backend/assets/js/plugins/datatables-responsive/css/responsive.bootstrap4.min.css')}}">
     <link href="{{ asset('lightbox/css/lightbox.css') }}" rel="stylesheet" />
+<style>
+    #datatable-basic thead th,
+    #datatable-basic tfoot th {
+        color: #fff !important;
+        border-color: rgba(255,255,255,0.2) !important;
+        padding: 12px 10px;
+    }
+    #datatable-basic tbody tr:hover {
+        background-color: #f0f4ff !important;
+        transition: background 0.2s;
+    }
+    #datatable-basic tbody td {
+        padding: 10px;
+        vertical-align: middle;
+        font-size: 0.875rem;
+    }
+    #datatable-basic tbody tr {
+        border-bottom: 1px solid #e9ecef;
+    }
+</style>
 @endpush
 @section('content')
     <div class="container-fluid py-4">
@@ -30,33 +50,32 @@
                             </div>
                         </div>
                         <div class="card-body px-0 pb-0">
-                            <div class="table table-responsive">
-                                <table class="table table-bordered align-items-center mb-0" id="datatable-basic">
-                                    <thead class="thead-light">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped align-middle mb-0" id="datatable-basic">
+                                    <thead style="background: linear-gradient(195deg, #42424a, #191919); color: #fff;">
                                         <tr>
-                                            <th>Sl</th>
-                                            <th>Name</th>
-                                            <th>Type</th>
-                                            <th>Email</th>
-                                            <th>Phone</th>
-                                            <th>Photo</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
+                                            <th class="text-center text-uppercase text-xs font-weight-bolder ps-3">#Sl</th>
+                                            <th class="text-uppercase text-xs font-weight-bolder">Name</th>
+                                            <th class="text-uppercase text-xs font-weight-bolder">Type</th>
+                                            <th class="text-uppercase text-xs font-weight-bolder">Email</th>
+                                            <th class="text-uppercase text-xs font-weight-bolder">Phone</th>
+                                            <th class="text-center text-uppercase text-xs font-weight-bolder">Photo</th>
+                                            <th class="text-center text-uppercase text-xs font-weight-bolder">Status</th>
+                                            <th class="text-center text-uppercase text-xs font-weight-bolder pe-3">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-
                                     </tbody>
-                                    <tfoot>
+                                    <tfoot style="background: linear-gradient(195deg, #42424a, #191919); color: #fff;">
                                         <tr>
-                                            <th>Sl</th>
-                                            <th>Name</th>
-                                            <th>Email</th>
-                                            <th>Type</th>
-                                            <th>Phone</th>
-                                            <th>Photo</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
+                                            <th class="text-center text-xs ps-3">#Sl</th>
+                                            <th class="text-xs">Name</th>
+                                            <th class="text-xs">Type</th>
+                                            <th class="text-xs">Email</th>
+                                            <th class="text-xs">Phone</th>
+                                            <th class="text-center text-xs">Photo</th>
+                                            <th class="text-center text-xs">Status</th>
+                                            <th class="text-center text-xs pe-3">Action</th>
                                         </tr>
                                     </tfoot>
                                 </table>

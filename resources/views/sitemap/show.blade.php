@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 <?php foreach ($items as $item) : ?>
 	<url>
-	<loc><?= $item['loc'] ?></loc>
+	<loc><?= htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8') ?></loc>
 <?php
 
 if (! empty($item['translations'])) {
@@ -33,15 +33,15 @@ if ($item['freq'] !== null) {
 if (! empty($item['images'])) {
     foreach ($item['images'] as $image) {
         echo "\t\t".'<image:image>'."\n";
-        echo "\t\t\t".'<image:loc>'.$image['url'].'</image:loc>'."\n";
+        echo "\t\t\t".'<image:loc>'.htmlspecialchars($image['url'], ENT_XML1, 'UTF-8').'</image:loc>'."\n";
         if (isset($image['title'])) {
-            echo "\t\t\t".'<image:title>'.$image['title'].'</image:title>'."\n";
+            echo "\t\t\t".'<image:title>'.htmlspecialchars($image['title'], ENT_XML1, 'UTF-8').'</image:title>'."\n";
         }
         if (isset($image['caption'])) {
-            echo "\t\t\t".'<image:caption>'.$image['caption'].'</image:caption>'."\n";
+            echo "\t\t\t".'<image:caption>'.htmlspecialchars($image['caption'], ENT_XML1, 'UTF-8').'</image:caption>'."\n";
         }
         if (isset($image['geo_location'])) {
-            echo "\t\t\t".'<image:geo_location>'.$image['geo_location'].'</image:geo_location>'."\n";
+            echo "\t\t\t".'<image:geo_location>'.htmlspecialchars($image['geo_location'], ENT_XML1, 'UTF-8').'</image:geo_location>'."\n";
         }
         if (isset($image['license'])) {
             echo "\t\t\t".'<image:license>'.$image['license'].'</image:license>'."\n";
